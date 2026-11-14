@@ -1,6 +1,7 @@
 # ChemSafe
-Programa desenvolvido na cadeira de IESI que terá como objetivo gerir produtos químicos existentes numa indústria ou laboratório, com consulta das suas carateristicas e fichas de segurança. O sistema deve verificar compatibilidade entre produtos quimicos antes de permitir o seu armazenamento conjunto
-------------------------------------------------------------------------------------------------------------------
+
+*Programa desenvolvido na cadeira de IESI que terá como objetivo gerir produtos químicos existentes numa indústria ou laboratório, com consulta das suas carateristicas e fichas de segurança. O sistema deve verificar compatibilidade entre produtos quimicos antes de permitir o seu armazenamento conjunto*
+
 ## Regras para o projeto
 Link do trabalho/relatorio de IESI: https://elearning.ua.pt/pluginfile.php/976122/mod_resource/content/0/IESI%20—%20Trabalho%20Prático%20Individual%20%28E3%29%20Lista%20de%20Projetos.pdf 
 
