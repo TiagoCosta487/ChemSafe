@@ -4,15 +4,15 @@
 
 | Código (ID) | Descrição |
 | :--- | :--- |
-| RFO1 | |
-| RFO2 | |
-| RFO3 | |
-| RFO4 | |
-| RFO5 | |
-| RFO6 | |
-| RFO7 | |
-| RFO8 | |
-| RFO9 | |
+| RF01 | |
+| RF02 | |
+| RF03 | |
+| RF04 | |
+| RF05 | |
+| RF06 | |
+| RF07 | |
+| RF08 | |
+| RF09 | |
 | RF10 | |
 | RF11 | |
 | RF12 | |
@@ -29,15 +29,15 @@ Esta tabela será expandida ao longo do tempo.
 
 | Código (ID) | Descrição |
 | :--- | :--- |
-| RNFO1 | |
-| RNFO2 | |
-| RNFO3 | |
-| RNFO4 | |
-| RNFO5 | |
-| RNFO6 | |
-| RNFO7 | |
-| RNFO8 | |
-| RNFO9 | |
+| RNF01 | |
+| RNF02 | |
+| RNF03 | |
+| RNF04 | |
+| RNF05 | |
+| RNF06 | |
+| RNF07 | |
+| RNF08 | |
+| RNF09 | |
 | RNF10 | |
 
 Esta tabela será expandida ao longo do tempo.
