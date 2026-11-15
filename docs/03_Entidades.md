@@ -1,4 +1,4 @@
-# **Descrição das entidades do sistema, e respetivas entradas e saídas do sistema**
+# **Descrição das entidades do sistema**
 
 ## Diferentes entidades do ChemSafe
 Entidades consideradas para o programa ChemSafe são conta (permissão do utilizador de aceder ao sistema), produto químico (demais caraterísticas dum composto químico),
@@ -134,3 +134,18 @@ Informações relativas a incompatibilidades entre agentes químicos diferentes.
 |**data_validacao**	|Data da validação do registo|
 
 Estas regras de compatibilidade devem exigir real documentação e não dedução de regras sem lógica.
+
+
+
+## Tabela global das diferentes entidades com respectivos atributos e breve descrição
+| Entidade | Atributos | Descrição |
+| :---|:---|:---|
+|**Conta**|||
+|**Perfil**|||
+|**ProdutoQuimico**|||
+|**Perigo**|||
+|**ProdutoPerigo**|||
+|**LocalArmazenamento**|||
+|**Armazenamento**|||
+|**FichaSeguranca**|||
+|**Incompatibilidade**|||
