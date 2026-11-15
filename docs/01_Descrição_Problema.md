@@ -21,6 +21,7 @@ Existem mais funcionalidades que podem ser implementadas, sonretudo associadas a
 
 ## Necessidades e objetivos
 Estes podem ser resumidos pelos seguintes pontos:
+
 **Necessidades:**  
 - Centralizar a informação sobre produtos químicos
 - Facilitar a consulta de propriedades e perigos
