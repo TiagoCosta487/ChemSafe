@@ -23,6 +23,7 @@
 
 Esta tabela será expandida ao longo do tempo.
 
+
 # Requisitos não funcionais
 
 *Associados a caraterísticas inerentes ao sistema, incluindo segurança e desempenho do mesmo*
@@ -41,3 +42,6 @@ Esta tabela será expandida ao longo do tempo.
 | RNF10 | |
 
 Esta tabela será expandida ao longo do tempo.
+
+
+# Requesitos de integridade
