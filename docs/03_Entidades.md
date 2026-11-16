@@ -214,8 +214,8 @@ Dica de implementação em SQL: Como a relação é não-direcional (se A for in
 |**Conta**|	conta_ID | email|	email, password_hash, papel, data_criacao	| -|
 |**Perfil**| perfil_ID |	conta_ID (garante a 1:1)|	conta_ID, nome_utilizador, idioma|	avatar|
 |**ProdutoQuimico**|	produto_ID | CAS, pubchem_CID|	nome_comum, formula_quimica, massa_molar, estado_fisico|	nome_IUPAC, CAS, pubchem_CID, massa_volumica|
-|**Lista**| lista_ID|||
-| **ListaProduto**| |||
+|**Lista**| lista_ID | (conta_ID, nome) (composta) | conta_ID, nome, data_criacao | descricao |
+| **ListaProduto**| (lista_ID, produto_ID) (composta) | (garantido pela PK composta) | lista_ID, produto_ID, data_adicao | - |
 |**Perigo**|	perigo_ID | codigo_H	|codigo_H, classe_perigo, categoria_perigo, descricao	|pictograma_GHS, palavra_sinal|
 |**ProdutoPerigo**|	(produto_ID, perigo_ID) (composta) | (garantido pela PK composta)|	produto_ID, perigo_ID| fonte, data_validacao	|
 |**LocalArmazenamento**| local_ID|	nome|	nome, tipo_local	|local_pai_ID, capacidade_maxima, temperatura_min, temperatura_max, descricao|
@@ -230,9 +230,10 @@ Dica de implementação em SQL: Como a relação é não-direcional (se A for in
 | Relação | Cardinalidade | A -> B | B -> A |
 | :---|:---|:---|:---|
 | Conta - Perfil | 1:1 | 1..1 | 1.. 1|
-| Conta - Lista |1:N | | |
-| Lista - ListaProduto| 1:N| | |
-| ListaProduto - ProdutoQuimico | N:1 | | |
+| Conta - Lista |1:N | 0..N | 1..1 |
+| Lista - ListaProduto| 1:N| 0..N | 1..1 |
+| ListaProduto - ProdutoQuimico | N:1 | 1..1 | 0..N |
+| Lista - ProdutoQuimico | N:M | 0..N | 0..N |
 |Perigo — ProdutoPerigo|	1:N| 0..N	|1..1|
 |ProdutoQuimico — ProdutoPerigo|	1:N| 0..N	|1..1|
 | ProdutoQuimico - Perigo | N:M | 0..N | 0..N |
