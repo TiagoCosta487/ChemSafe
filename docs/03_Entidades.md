@@ -3,23 +3,30 @@
 *Cada entidade seguinte será representada por uma tabela com 2 colunas, uma destas respectiva aos atributos 
 e a outra a uma pequena descrição dos mesmos. Posteriormente, serão referidas as relações de cardinalidade entre as diferentes entidades*
 
+# Tabela global das entidades
+| Entidade | Finalidade |
+| :---|:---|
+|**Conta**|Gerir a autenticação, as permissões e dados de acesso dos utilizadores|
+|**Perfil**|Armazenar as informações de identificação e personalização dos utilizadores|
+|**ProdutoQuimico**|Registar as substâncias químicas e as respetivas propriedades de identificação e caracterização|
+|**Perigo**|Catálogo de classificações de perigo (GHS/CLP), com código H, classe e categoria|
+|**ProdutoPerigo**|Associar cada substância química às classificações de perigo atribuídas|
+|**LocalArmazenamento**|Representar e organizar os espaços físicos destinados ao armazenamento de produtos químicos|
+|**Armazenamento**|Registar a quantidade de cada substância armazenada em cada local|
+|**FichaSeguranca**|Registar as fichas de segurança de cada substância, por fornecedor, versão e idioma|
+|**Incompatibilidade**|Registar incompatibilidades entre substâncias, com fonte documental e estado de validação|
+
+Resumo global das entidades existentes no programa ChemSafe.
+
+
 ## Decisões importantes a tomar em relação ao trabalho
-1. Conta e Perfil: manter as duas entidades?
-Separar autenticação de personalização é uma decisão válida. Garante apenas a relação 1:1 através de uma restrição UNIQUE.
-
-2. ProdutoQuimico: substâncias puras ou produtos comerciais?
-Tens de definir se o sistema pretende gerir substâncias químicas individuais, produtos comerciais ou ambos. Isto afeta a associação às fichas de segurança e classificações GHS.
-
-3. ProdutoPerigo: chave primária composta?
-A combinação produto_ID + perigo_ID é suficiente para identificar cada associação, desde que só exista uma classificação daquele tipo por produto.
-
-4. Incompatibilidade: apenas registos validados?
-Podes permitir que sejam introduzidas sugestões, mas apenas as incompatibilidades sustentadas por documentação e validadas devem ser utilizadas como informação confirmada pelo sistema.
-
+Questão dos produtos quimicos e compostos comerciais:
+- SOMENTE se vai trabalhar com substâncias puras (isto é, qualquer composto com composição fixa e bem definida, incluindo elementos isolados como carbono e oxigenio e compostos quimicos como dióxido de carbono e afins
+- NÃO estão incluidas misturas como ar, lixívia, ou 'etanol a 70/75%'
 
 
 ## 1. Conta
-Esta entidade conta inclui a autenticação e entrada a utilizadores comuns e administradores do programa.
+Esta entidade inclui a autenticação e entrada a utilizadores comuns e administradores do programa.
 
 | Atributos | Descrição |
 | :--- | :--- |
@@ -27,11 +34,14 @@ Esta entidade conta inclui a autenticação e entrada a utilizadores comuns e ad
 | **email** |  Endereço de correio eletrónico do utilizador  |
 | **password_hash** |  Hash da palavra passe |
 | **papel** |  Define se utilizador é comum ou administrador  |
-|  **idioma** | Preferência de idioma para a interface |
+| **data_criacao**| Data à qual a conta foi criada |
+
+Atributos email e conta_ID devem ser UNIQUE e NOT NULL (duas contas NÃO podem estar associadas a um mesmo email)
+Atributo papel terá valores fixos de 'utilizador' e 'administrador'
 
 
 ## 2. Perfil
-Esta entidade diz respeito a possíveis mudanças que um utilizador possa fazer ao seu perfil, após este já ter criado conta na aplicação.
+Esta entidade diz respeito a dados de identificação e personalização que um utilizador possa fazer ao seu perfil, após este já ter criado conta na aplicação.
 
 | Atributos | Descrição |
 | :--- | :--- |
@@ -39,45 +49,55 @@ Esta entidade diz respeito a possíveis mudanças que um utilizador possa fazer 
 | **conta_ID** | Identificador único da conta associada (FK) |
 | **nome_utilizador** |  Nome apresentado no programa |
 | **avatar** | Avatar do perfil (opcional) |
+|  **idioma** | Preferência de idioma para a interface |
 
-Aqui existe uma relação de 1:1 entre conta e perfil, à qual uma conta está associada a obrigatoriamente a um único perfil.
+Aqui existe uma relação de 1:1 entre conta e perfil, à qual uma conta está associada obrigatoriamente a um único perfil. Atributo conta_ID será UNIQUE, garantindo a cardinalidade Conta-Perfil de 1:1.
+Atributo idioma terá diversos valores fixos como 'pt', 'en', 'es', etc.
 
 
 ## 3. ProdutoQuímico
-Informações gerais sobre os demais compostos químicos existentes na Natureza.
+Informações gerais sobre as demais substancias químicas (elementos e compostos, naturais ou sintéticos), com composição química fixa e bem definida.
 
 | Atributos | Descrição |
 | :--- | :--- |
 | **produto_ID** | Identificador único do composto (PK) |
 | **nome_comum** | Nome comum do composto |
-| **nome_IUPAC** | Nome do elemento segundo a nomenclatura IUPAC |
+| **nome_IUPAC** | Nome do composto segundo a nomenclatura IUPAC |
 | **CAS** | Número de registo CAS, quando disponível |
+| **pubchem_ID**| Identificador do PubChem |
 | **formula_quimica**| Fórmula molecular |
 | **massa_molar** | Massa molar, em g/mol |
 | **massa_volumica** | Densidade do composto, em g/cm^3 |
-| **estado_fisico** | Estado físico às condições de armazenamento |
+| **estado_fisico** | Estado físico à temperatura ambiente |
 
-O valor da massa volúmica para cada composto poderia não existir para certos compostos, à qual o valor também poderia depender das condiçoes armazenamento composto --> ver se se coloca ou não
+Atributo CAS é UNIQUE, mas pode ser NULL. Atributo nome_comum NOT NULL.
+O valor da massa volúmica é dado a 20ºC e P = 1 atm (condições ambiente), valor pode ser NULL.
 
    DADOS ESTES VISTO NO PUBCHEM: https://pubchem.ncbi.nlm.nih.gov/docs/pug-rest (key com limitações) 
    
    Ou então no NIST: https://webbook.nist.gov/index.html.en-us.en
 
+Atributo estado_fisico pode ser 'solido', 'liquido' ou 'gasoso', somente estes tres
 
 ## 4. Perigo
-Informações sobre possíveis perigos associados aos diferentes compostos químicos.
+Informações sobre possíveis perigos associados aos diferentes compostos químicos. Daqui é importante se perceber que: O perigo é um catálogo, a tabela seguinte deste não guarda 'os perigos dum composto', mas sim guarda uma lista de todos os tipos de perigo que existem no sistema GHS/CLP (regulamentação europeia). A descrição deste perigo será feita:
+  - **Classe de perigo**: o tipo geral deste (ex: Líquidos inflamáveis, corrosão cutânea, etc.)
+  - **Categoria**: a gravidade dentro da classe. quanto menor o número, mais grave será o perigo
+  - **Código H e frase H**: o código oficial e texto que aparece na ficha de segurança (ex: H225 = 'Líquido e vapor facilmente inflamáveis)
 
 | Atributos | Descrição |
 | :--- | :--- |
 | **perigo_ID** | Identificador único do possível perigo (PK) |
-| **designacao** | Designação da categoria de perigo |
+| **codigo_H** | Código H oficial (ex: H225) (UNIQUE) |
 | **classe_perigo** | Classe de perigo |
-| **categoria_perigo** | Categoria associada |
+| **categoria_perigo** | Categoria associada (tipo VARCHAR) |
 | **pictograma_GHS** | Referência ao pictograma aplicável |
-| **descricao** | Informação adicional e descrição do perigo |
+|**palavra_sinal**| Palavra associada (Perigo ou Atenção) |
+| **descricao** | Frase H associada na ficha de segurança |
 
 Ideia de se propor uma tabela intermédia chamada ProdutoPerigo, dado que um produto pode estar associado a várias classificações de perigo e uma classificação a vários produtos (relação esta N:M)
 
+Daqui basta escolher uns 15-25 codigos H comuns, escolher alguns produtos, associá-los e testar. O codigo H não é necessariamente UNIQUE, mas pode ser caso se definir a categoria do tipo escrita (VARCHAR).
 
 
 ## 5. ProdutoPerigo
@@ -86,11 +106,10 @@ Representa a associação entre um produto químico e os perigos que lhe estão 
 |:---|:---|
 |**produto_ID**|	Identificador do produto químico associado (FK)|
 |**perigo_ID**|	Identificador da classificação de perigo associada (FK)|
-|**palavra_sinal**|	Indica a palavra de advertência aplicável, como Perigo ou Atenção|
 |**fonte**|	Referência documental que sustenta a classificação|
 |**data_validacao**|	Data em que a classificação foi validada|
 
-Aqui a chave primária é composta pelo conjunto do produto_ID e do perigo_ID, ambas estas chaves estrangeiras (produto_ID + perigo_ID será uma chave primária composta)
+Aqui a chave primária é composta pelo conjunto do produto_ID e do perigo_ID, ambas estas chaves estrangeiras (produto_ID + perigo_ID será uma chave primária composta). Só pode existir uma associação do mesmo perigo ao mesmo produto
 
 
 ## 6. LocalArmazenamento
@@ -102,10 +121,12 @@ Especificidade no armazenamento de compostos químicos, incluindo local e temper
 | **nome** | Nome do local de armazenamento |
 | **tipo_local** | Armazém, sala, armário, hotte, etc. |
 | **capacidade_maxima** | Capacidade máxima definida de armazenamento composto |
+|**temperatura_min**| Valor mínimo de temperatura recomendada para o armazenamento |
+|**temperatura_max**| Valor máximo de temperatura recomendada para o armazenamento |
 | **descricao** | Informação adicional sobre o composto |
 | **local_pai_ID** | Referência a um local/ambiente superior, opcional (FK) |
 
-O atributo local_pai_ID permite criar uma hierarquia (de locais neste caso), por exemplo um armazem que se divide em duas salas diferentes (ou requisitos ambientes associados a ambientes/locais especificos)
+O atributo local_pai_ID permite criar uma hierarquia (de locais neste caso), por exemplo um armazem que se divide em duas salas diferentes (ou requisitos ambientes associados a ambientes/locais especificos). Este possui CHECK (local_pai_ID <> local_ID), para um local não ser pai dele proprio.
 
 
 ## 7. Armazenamento
@@ -113,14 +134,15 @@ Esta entidade faz a ligação entre as entidade ProdutoQuimico e LocalArmazename
 
 |Atributo|	Descrição|
 | :--- |:---|
-|armazenamento_ID|	Identificador único (PK)|
-|produto_ID|	Produto armazenado (FK)|
-|local_ID	|Local onde se encontra (FK)|
-|quantidade|	Quantidade registada|
-|unidade|	Unidade de quantidade|
-|data_registo|	Data do registo|
+|**armazenamento_ID**|	Identificador único (PK)|
+|**produto_ID**|	Produto armazenado (FK)|
+|**local_ID**	|Local onde se encontra (FK)|
+|**quantidade**|	Quantidade registada|
+|**unidade**|	Unidade de quantidade|
+|**data_registo**|	Data do registo|
+|**data_validade**| Data da validade do registo |
 
-
+Atributo quantidade deve ter um CHECK de ser >= 0
 
 ## 8. FichaSeguranca
 Ficha de segurança associada a cada composto químico conhecido.
@@ -135,9 +157,8 @@ Ficha de segurança associada a cada composto químico conhecido.
 |**idioma**	|Idioma da ficha|
 |**fornecedor**|	Entidade responsável pela ficha|
 |**documento**|	Localização do ficheiro|
-|**fonte**	|Origem da documentação|
 
-Aqui a relação não é necessariamente 1:1 (um composto associado a uma só ficha), dado que um produto quimico comercial pode ter diversas fichas de segurança consoante fornecedor, etc. Logo relação será 1:N
+Aqui a relação será 1:N, um único produto quimico pode possuir diferentes fichas de seguranças vindas de diferentes fornecedores. Deve haver um CHECK (data_revisao >= data_emissao)
 
 
 ## 9. Incompatibilidade
@@ -153,36 +174,40 @@ Informações relativas a incompatibilidades entre agentes químicos diferentes.
 |**data_validacao**	|Data da validação do registo|
 
 Estas regras de compatibilidade devem exigir real documentação e não dedução de regras sem lógica. Aspeto a considerar para esta entidade:
-- Impedir a duplicação de compostos (produto_A_ID tem de ser obrigatoriamente diferente de produto_B_ID)
+- Impedir a duplicação de compostos (produto_A_ID tem de ser obrigatoriamente diferente de produto_B_ID).
+Dica de implementação em SQL: Como a relação é não-direcional (se A for incompatível com B, B também é incompatível com A), deves garantir na aplicação ou via trigger/check que o par (A, B) é normalizado (ex: guardar sempre com produto_A_ID < produto_B_ID por ID) para evitar duplicados invertidos na base de dados.
+
+
+## Tabela da unicidade e nulidade para cada entidade e atributo
+| Entidade | CHAVE PRIMÁRIA (PK) |UNIQUE | NOT NULL | Pode ser NULL |
+| :---|:---|:---|:---|:---|
+|**Conta**|	conta_ID | email|	email, password_hash, papel, data_criacao	| -|
+|**Perfil**| perfil_ID |	conta_ID (garante a 1:1)|	conta_ID, nome_utilizador, idioma|	avatar|
+|**ProdutoQuimico**|	produto_ID | CAS, pubchem_CID|	nome_comum, formula_quimica, massa_molar, estado_fisico|	nome_IUPAC, CAS, pubchem_CID, massa_volumica|
+|**Perigo**|	perigo_ID | codigo_H	|codigo_H, classe_perigo, categoria_perigo, descricao	|pictograma_GHS, palavra_sinal|
+|**ProdutoPerigo**|	(produto_ID, perigo_ID) (composta) | (garantido pela PK composta)|	produto_ID, perigo_ID| fonte, data_validacao	|
+|**LocalArmazenamento**| local_ID|	nome|	nome, tipo_local	|local_pai_ID, capacidade_maxima, temperatura_min, temperatura_max, descricao|
+|**Armazenamento**|	local_ID| produto_ID, local_ID|	produto_ID, local_ID, quantidade, unidade, data_registo	|data_validade|
+|**FichaSeguranca**|ficha_ID|	produto_ID, fornecedor, versao, idioma|	produto_ID, versao, fornecedor, idioma, documento, data_emissao|	data_revisao|
+|**Incompatibilidade**| incompatibilidade_ID| produto_A_ID, produto_B_ID|	produto_A_ID, produto_B_ID, motivo|	fonte, data_validacao |
 
 
 
-
-# Tabela global das entidades
-| Entidade | Finalidade |
-| :---|:---|
-|**Conta**|Gerir a autenticação, permissões e dados de acesso dos utilizadores|
-|**Perfil**|Armazenar as informações de identificação e personalização dos utilizadores|
-|**ProdutoQuimico**|Registar os produtos químicos e as respetivas propriedades de identificação e caracterização|
-|**Perigo**|Definir as classificações de perigo utilizadas na caracterização dos produtos químicos|
-|**ProdutoPerigo**|Associar os produtos químicos às respetivas classificações de perigo|
-|**LocalArmazenamento**|Representar e organizar os espaços físicos destinados ao armazenamento de produtos químicos|
-|**Armazenamento**|Registar os produtos armazenados, respetivas quantidades e localizações|
-|**FichaSeguranca**|Gerir as fichas de segurança associadas aos diferentes produtos químicos|
-|**Incompatibilidade**|Registar incompatibilidades documentadas entre diferentes produtos químicos|
-Resumo global das entidades existentes no ChemSafe.
 
 # Relações de cardinalidade entre as entidades 
-| Relação | Cardinalidade |
-| :---|:---|
-| Conta - Perfil | 1:1 |
-|ProdutoQuimico — ProdutoPerigo|	1:N|
-|Perigo — ProdutoPerigo|	1:N|
-|ProdutoQuimico — Armazenamento|	1:N|
-|LocalArmazenamento — Armazenamento|	1:N|
-|ProdutoQuimico — FichaSeguranca|	1:N|
-|ProdutoQuimico — Incompatibilidade|	1:N|
-| ProdutoQuimico - Perigo | N:M |
-|ProdutoQuimico - LocalArmazenamento | N:M |
+| Relação | Cardinalidade | A -> B | B -> A |
+| :---|:---|:---|:---|
+| Conta - Perfil | 1:1 | 1..1 | 1.. 1|
+|Perigo — ProdutoPerigo|	1:N| 0..N	|1..1|
+|ProdutoQuimico — ProdutoPerigo|	1:N| 0..N	|1..1|
+| ProdutoQuimico - Perigo | N:M | 0..N | 0..N |
+|ProdutoQuimico — Armazenamento|	1:N| 0..N | 1..1|
+|LocalArmazenamento — Armazenamento|	1:N| 0..N | 1..1|
+|ProdutoQuimico - LocalArmazenamento | N:M | 0..N|	0..N	|
+|ProdutoQuimico — FichaSeguranca|	1:N| 0..N | 1..1|
+|ProdutoQuimico — Incompatibilidade (A)|	1:N| 0..N | 1..1|
+|ProdutoQuimico — Incompatibilidade (B)|	1:N| 0..N | 1..1|
+| ProdutoQuimico - ProdutoQuimico | N:M | 0..N | 0..N |
+| LocalArmazenamento (pai) - LocalArmazenamento (filho) | 1:N | 0..N | 0..1|
 
-As relações N:M enumeradas podem ser resolvidas a partir de entidades intermediárias, como o ProdutoPerigo e Armazenamento.
+As relações N:M enumeradas podem ser resolvidas a partir de entidades intermediárias, como o ProdutoPerigo, Armazenamento e Incompatibilidade.
