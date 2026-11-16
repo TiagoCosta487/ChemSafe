@@ -7,13 +7,6 @@ as chaves estrangeiras (FK) e as relações de cardinalidade.
 <img width="1307" height="610" alt="image" src="https://github.com/user-attachments/assets/d80a6a95-fb2a-4f95-ad2e-d3f4f7206304" />
 
 
-## Interpretação das cardinalidades
-
-- `||--||` : relação 1:1 — exatamente um para exatamente um.
-- `||--o{` : relação 1:N — exatamente um para zero ou muitos.
-- `|o--o{` : relação 0..1 para zero ou muitos.
-
-
 ## Observações
 
 - A relação Conta–Perfil é 1:1.
