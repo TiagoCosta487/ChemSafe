@@ -9,6 +9,8 @@ e a outra a uma pequena descrição dos mesmos. Posteriormente, serão referidas
 |**Conta**|Gerir a autenticação, as permissões e dados de acesso dos utilizadores|
 |**Perfil**|Armazenar as informações de identificação e personalização dos utilizadores|
 |**ProdutoQuimico**|Registar as substâncias químicas e as respetivas propriedades de identificação e caracterização|
+|**Lista**|Identifica uma lista pessoal ao utilizador|
+|**ListaProduto**| Associa/remove diferentes compostos químicos da biblioteca a uma lista criada |
 |**Perigo**|Catálogo de classificações de perigo (GHS/CLP), com código H, classe e categoria|
 |**ProdutoPerigo**|Associar cada substância química às classificações de perigo atribuídas|
 |**LocalArmazenamento**|Representar e organizar os espaços físicos destinados ao armazenamento de produtos químicos|
@@ -79,7 +81,35 @@ O valor da massa volúmica é dado a 20ºC e P = 1 atm (condições ambiente), v
 
 Atributo estado_fisico pode ser 'solido', 'liquido' ou 'gasoso', somente estes tres
 
-## 4. Perigo
+
+## 4. Lista
+Permitir criação de listas personalizadas com possível descrição.
+
+| Atributos | Descrição |
+| :--- | :--- |
+| **lista_ID**| Identificador único da lista (PK)|
+| **conta_ID**| Identificador único da conta (FK)|
+| **nome**| Nome da lista criada|
+|**descricao**| Descrição da lista criada|
+|**data_criacao**| Data de criação da lista|
+
+Aqui existe uma relação de 1:N entre conta e lista: uma conta pode ter várias listas e cada lista pertence obrigatoriamente a uma única conta.
+O par (conta_ID, nome) será UNIQUE: o mesmo utilizador não pode ter duas listas com o mesmo nome, mas utilizadores diferentes podem usar o mesmo nome.
+Ao eliminar uma lista, são removidas as respetivas associações em ListaProduto.
+
+
+## 5. ListaProduto
+Permite a atribuição de compostos químicos às listas criadas, ou a remoção destes
+
+| Atributos | Descrição |
+| :--- | :--- |
+| **lista_ID**| Identificador único da lista (PK, FK)|
+| **produto_ID**| Identificador único do produto (PK, FK)|
+| **data_adicao**| Data de adição do composto à lista|
+
+A chave primária é composta pelo conjunto lista_ID e produto_ID (ambas chaves estrangeiras), pelo que um composto só pode constar uma vez na mesma lista. O mesmo composto pode, no entanto, constar em várias listas, e uma lista pode conter vários compostos.
+
+## 6. Perigo
 Informações sobre possíveis perigos associados aos diferentes compostos químicos. Daqui é importante se perceber que: O perigo é um catálogo, a tabela seguinte deste não guarda 'os perigos dum composto', mas sim guarda uma lista de todos os tipos de perigo que existem no sistema GHS/CLP (regulamentação europeia). A descrição deste perigo será feita:
   - **Classe de perigo**: o tipo geral deste (ex: Líquidos inflamáveis, corrosão cutânea, etc.)
   - **Categoria**: a gravidade dentro da classe. quanto menor o número, mais grave será o perigo
@@ -100,7 +130,7 @@ Ideia de se propor uma tabela intermédia chamada ProdutoPerigo, dado que um pro
 Daqui basta escolher uns 15-25 codigos H comuns, escolher alguns produtos, associá-los e testar. O codigo H não é necessariamente UNIQUE, mas pode ser caso se definir a categoria do tipo escrita (VARCHAR).
 
 
-## 5. ProdutoPerigo
+## 7. ProdutoPerigo
 Representa a associação entre um produto químico e os perigos que lhe estão atribuídos (relação N:M)
 |Atributo|	Descrição|
 |:---|:---|
@@ -112,7 +142,7 @@ Representa a associação entre um produto químico e os perigos que lhe estão 
 Aqui a chave primária é composta pelo conjunto do produto_ID e do perigo_ID, ambas estas chaves estrangeiras (produto_ID + perigo_ID será uma chave primária composta). Só pode existir uma associação do mesmo perigo ao mesmo produto
 
 
-## 6. LocalArmazenamento
+## 8. LocalArmazenamento
 Especificidade no armazenamento de compostos químicos, incluindo local e temperaturas de armazenamento.
 
 | Atributos | Descrição |
@@ -129,7 +159,7 @@ Especificidade no armazenamento de compostos químicos, incluindo local e temper
 O atributo local_pai_ID permite criar uma hierarquia (de locais neste caso), por exemplo um armazem que se divide em duas salas diferentes (ou requisitos ambientes associados a ambientes/locais especificos). Este possui CHECK (local_pai_ID <> local_ID), para um local não ser pai dele proprio.
 
 
-## 7. Armazenamento
+## 9. Armazenamento
 Esta entidade faz a ligação entre as entidade ProdutoQuimico e LocalArmazenamento, à qual representa a relação N:M entre estas (produtos quimicos e locais de armazenamento)
 
 |Atributo|	Descrição|
@@ -144,7 +174,7 @@ Esta entidade faz a ligação entre as entidade ProdutoQuimico e LocalArmazename
 
 Atributo quantidade deve ter um CHECK de ser >= 0
 
-## 8. FichaSeguranca
+## 10. FichaSeguranca
 Ficha de segurança associada a cada composto químico conhecido.
 
 |Atributo|	Descrição|
@@ -161,7 +191,7 @@ Ficha de segurança associada a cada composto químico conhecido.
 Aqui a relação será 1:N, um único produto quimico pode possuir diferentes fichas de seguranças vindas de diferentes fornecedores. Deve haver um CHECK (data_revisao >= data_emissao)
 
 
-## 9. Incompatibilidade
+## 11. Incompatibilidade
 Informações relativas a incompatibilidades entre agentes químicos diferentes.
 
 |Atributo|	Descrição|
@@ -184,6 +214,8 @@ Dica de implementação em SQL: Como a relação é não-direcional (se A for in
 |**Conta**|	conta_ID | email|	email, password_hash, papel, data_criacao	| -|
 |**Perfil**| perfil_ID |	conta_ID (garante a 1:1)|	conta_ID, nome_utilizador, idioma|	avatar|
 |**ProdutoQuimico**|	produto_ID | CAS, pubchem_CID|	nome_comum, formula_quimica, massa_molar, estado_fisico|	nome_IUPAC, CAS, pubchem_CID, massa_volumica|
+|**Lista**| lista_ID|||
+| **ListaProduto**| |||
 |**Perigo**|	perigo_ID | codigo_H	|codigo_H, classe_perigo, categoria_perigo, descricao	|pictograma_GHS, palavra_sinal|
 |**ProdutoPerigo**|	(produto_ID, perigo_ID) (composta) | (garantido pela PK composta)|	produto_ID, perigo_ID| fonte, data_validacao	|
 |**LocalArmazenamento**| local_ID|	nome|	nome, tipo_local	|local_pai_ID, capacidade_maxima, temperatura_min, temperatura_max, descricao|
@@ -198,6 +230,9 @@ Dica de implementação em SQL: Como a relação é não-direcional (se A for in
 | Relação | Cardinalidade | A -> B | B -> A |
 | :---|:---|:---|:---|
 | Conta - Perfil | 1:1 | 1..1 | 1.. 1|
+| Conta - Lista |1:N | | |
+| Lista - ListaProduto| 1:N| | |
+| ListaProduto - ProdutoQuimico | N:1 | | |
 |Perigo — ProdutoPerigo|	1:N| 0..N	|1..1|
 |ProdutoQuimico — ProdutoPerigo|	1:N| 0..N	|1..1|
 | ProdutoQuimico - Perigo | N:M | 0..N | 0..N |
