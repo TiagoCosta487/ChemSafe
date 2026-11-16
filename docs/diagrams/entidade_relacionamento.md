@@ -1,5 +1,6 @@
+# Diagrama Entidade-Relacionamento
 
-# ChemSafe — Diagrama Entidade-Relacionamento
+É o diagrama que representa a estrutura dos dados e a forma como as entidades se relacionam.
 
 ```mermaid
 %%{init: {
