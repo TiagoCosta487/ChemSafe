@@ -1,17 +1,40 @@
-[ChemSafe_ER.md](https://github.com/user-attachments/files/34921514/ChemSafe_ER.md)
-# ChemSafe — Diagrama E-R
+
+# ChemSafe — Diagrama Entidade-Relacionamento
 
 ```mermaid
+%%{init: {
+  'theme': 'base',
+  'themeVariables': {
+    'background': '#ffffff',
+    'primaryColor': '#ffffff',
+    'primaryTextColor': '#111827',
+    'primaryBorderColor': '#374151',
+    'lineColor': '#374151',
+    'secondaryColor': '#ffffff',
+    'tertiaryColor': '#ffffff'
+  }
+}}%%
+
 erDiagram
+
+    %% RELACOES ENTRE ENTIDADES
+
     Conta ||--|| Perfil : "tem"
+
     Perigo ||--o{ ProdutoPerigo : "classifica"
     ProdutoQuimico ||--o{ ProdutoPerigo : "possui"
-    ProdutoQuimico ||--o{ Armazenamento : "armazenado em"
-    LocalArmazenamento ||--o{ Armazenamento : "contém"
+
+    ProdutoQuimico ||--o{ Armazenamento : "e armazenado"
+    LocalArmazenamento ||--o{ Armazenamento : "contem"
+
     ProdutoQuimico ||--o{ FichaSeguranca : "tem"
+
     ProdutoQuimico ||--o{ Incompatibilidade : "produto A"
     ProdutoQuimico ||--o{ Incompatibilidade : "produto B"
-    LocalArmazenamento |o--o{ LocalArmazenamento : "pai de"
+
+    LocalArmazenamento |o--o{ LocalArmazenamento : "local pai"
+
+    %% ENTIDADES E ATRIBUTOS
 
     Conta {
         int conta_ID PK
@@ -20,6 +43,7 @@ erDiagram
         string papel
         date data_criacao
     }
+
     Perfil {
         int perfil_ID PK
         int conta_ID FK, UK
@@ -27,6 +51,7 @@ erDiagram
         string avatar
         string idioma
     }
+
     ProdutoQuimico {
         int produto_ID PK
         string nome_comum
@@ -34,10 +59,11 @@ erDiagram
         string CAS UK
         string pubchem_ID UK
         string formula_quimica
-        float massa_molar
-        float massa_volumica
+        decimal massa_molar
+        decimal massa_volumica
         string estado_fisico
     }
+
     Perigo {
         int perigo_ID PK
         string codigo_H UK
@@ -47,31 +73,36 @@ erDiagram
         string palavra_sinal
         string descricao
     }
+
     ProdutoPerigo {
         int produto_ID PK, FK
         int perigo_ID PK, FK
         string fonte
         date data_validacao
     }
+
     LocalArmazenamento {
         int local_ID PK
-        string nome UK
+        string nome
         string tipo_local
-        float capacidade_maxima
-        float temperatura_min
-        float temperatura_max
+        decimal capacidade_maxima
+        string unidade_capacidade
+        decimal temperatura_min
+        decimal temperatura_max
         string descricao
         int local_pai_ID FK
     }
+
     Armazenamento {
         int armazenamento_ID PK
         int produto_ID FK
         int local_ID FK
-        float quantidade
+        decimal quantidade
         string unidade
         date data_registo
         date data_validade
     }
+
     FichaSeguranca {
         int ficha_ID PK
         int produto_ID FK
@@ -82,6 +113,7 @@ erDiagram
         string fornecedor
         string documento
     }
+
     Incompatibilidade {
         int incompatibilidade_ID PK
         int produto_A_ID FK
