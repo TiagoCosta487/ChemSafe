@@ -3,7 +3,21 @@
 Este diagrama representa a estrutura da base de dados do ChemSafe, incluindo as entidades, os respetivos atributos, as chaves primárias (PK),
 as chaves estrangeiras (FK) e as relações de cardinalidade.
 
+
 ```mermaid
+%%{init: {
+  "theme": "base",
+  "themeVariables": {
+    "background": "transparent",
+    "primaryColor": "transparent",
+    "primaryTextColor": "#000000",
+    "primaryBorderColor": "#555555",
+    "lineColor": "#555555",
+    "secondaryColor": "transparent",
+    "tertiaryColor": "transparent"
+  }
+}}%%
+
 erDiagram
 
     Conta ||--|| Perfil : "tem"
@@ -12,7 +26,7 @@ erDiagram
     Perigo ||--o{ ProdutoPerigo : "classifica"
 
     ProdutoQuimico ||--o{ Armazenamento : "registado em"
-    LocalArmazenamento ||--o{ Armazenamento : "contém"
+    LocalArmazenamento ||--o{ Armazenamento : "contem"
 
     ProdutoQuimico ||--o{ FichaSeguranca : "tem"
 
