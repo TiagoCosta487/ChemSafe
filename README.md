@@ -5,7 +5,7 @@
 ## Regras para o projeto
 Link do trabalho/relatorio de IESI: https://elearning.ua.pt/pluginfile.php/976122/mod_resource/content/0/IESI%20—%20Trabalho%20Prático%20Individual%20%28E3%29%20Lista%20de%20Projetos.pdf 
 
-***Entrega final: até 22 de dezembro de 2026***
+***Entrega final e apresentação: 14 de dezembro de 2026***
 
 Requisitos de informação para o relatorio, duma forma genérica:
 |N.º Projeto |31|  
