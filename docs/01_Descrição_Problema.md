@@ -16,7 +16,8 @@ A não existência dum programa que consegue buscar toda esta informação difer
 - Gestão de fichas de segurança
 - Registo de incompatibilidades documentadas
 - Gestão de locais de armazenamento
-Existem mais funcionalidades que podem ser implementadas, sonretudo associadas a uma melhor automação e otimização do sistema, porém não são o objetivo deste trabalho.
+- 
+Existem mais funcionalidades que podem ser implementadas, sobretudo associadas a uma melhor automação e otimização do sistema, porém não são o objetivo deste trabalho.
 
 
 ## Necessidades e objetivos
