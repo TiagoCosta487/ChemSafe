@@ -30,3 +30,19 @@ Informações e resultados disponibilizados pelo sistema.
 
 
 # Tabela das pré-condições e pós-condições
+| Operações | Pré-condições | Pós-condições |
+|:---|:---|:---|
+|Dados de conta	|||
+|Dados de produto|||
+|Dados de perigo|	||
+|Dados de armazenamento|||	
+|Fichas de segurança|	||
+|Incompatibilidades|	||
+|Dados dos locais|	||
+|Informação dos produtos|||
+|Classificações de perigo|||
+|Fichas de segurança|	||
+|Inventário químico|	||
+|Localização dos produtos|	||
+|Incompatibilidades|	||
+|Gestão de locais|	||
