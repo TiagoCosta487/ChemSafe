@@ -11,13 +11,16 @@ Para cada classe são identificados os respetivos atributos, métodos e relaçõ
 |Código (ID)|	Classe	|Descrição|
 |:---|:---|:---|
 |CL01|	Conta|	Representa uma conta de acesso ao ChemSafe, incluindo os dados de autenticação e o papel atribuído|
-|CL02|	Perfil	Armazena as informações pessoais e as preferências associadas a uma conta|
-CL03	ProdutoQuimico	Representa uma substância química presente na biblioteca geral do sistema.
-CL04	Lista	Representa uma lista pessoal criada por uma conta de utilizador.
-CL05	ListaProduto	Representa a associação entre um produto químico e uma lista pessoal.
-CL06	Perigo	Representa uma classificação de perigo, incluindo os respetivos códigos e elementos GHS.
-CL07	ProdutoPerigo	Regista a associação entre produtos químicos e classificações de perigo.
-CL08	LocalArmazenamento	Representa um local físico destinado ao armazenamento de produtos químicos.
-CL09	Armazenamento	Representa um registo da presença de determinado produto químico num local físico.
-CL10	FichaSeguranca	Representa uma Ficha de Dados de Segurança (FDS) associada a um produto químico.
-CL11	Incompatibilidade	Representa uma relação de incompatibilidade entre dois produtos químicos.
+|CL02|	Perfil|	Armazena as informações pessoais e as preferências associadas a uma conta|
+|CL03|	ProdutoQuimico|	Representa uma substância química presente na biblioteca geral do sistema|
+|CL04| Lista|	Representa uma lista pessoal criada por uma conta de utilizador|
+|CL05|	ListaProduto|	Representa a associação entre um produto químico e uma lista pessoal|
+|CL06|	Perigo|	Representa uma classificação de perigo, incluindo os respetivos códigos e elementos GHS|
+|CL07|	ProdutoPerigo|	Regista a associação entre produtos químicos e classificações de perigo|
+|CL08|	LocalArmazenamento|	Representa um local físico destinado ao armazenamento de produtos químicos|
+|CL09|	Armazenamento|	Representa um registo da presença de determinado produto químico num local físico|
+|CL10|	FichaSeguranca	|Representa uma Ficha de Dados de Segurança (FDS) associada a um produto químico|
+|CL11|	Incompatibilidade	|Representa uma relação de incompatibilidade entre dois produtos químicos|
+
+
+
