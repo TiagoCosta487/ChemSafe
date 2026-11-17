@@ -1,6 +1,6 @@
 # Diagrama de casos de uso
 
-<img width="1056" height="711" alt="image" src="https://github.com/user-attachments/assets/c93775fe-960f-4d0a-8b55-724c3c09aa98" />
+<img width="1268" height="812" alt="image" src="https://github.com/user-attachments/assets/f76027f0-0576-4c63-be80-4ff9ec964e9e" />
 
 
 ## Observações
