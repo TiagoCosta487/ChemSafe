@@ -3,6 +3,8 @@
 
 <img width="1307" height="610" alt="image" src="https://github.com/user-attachments/assets/d80a6a95-fb2a-4f95-ad2e-d3f4f7206304" />
 
+<img width="1241" height="702" alt="image" src="https://github.com/user-attachments/assets/3314763b-8ae1-4c19-8e09-f55bfd745ae9" />
+
 
 ## Observações
 O modelo de dados do ChemSafe organiza-se em torno de uma ideia simples: saber que substâncias químicas existem, que perigos apresentam, onde estão guardadas e que cuidados exigem. Para isso, as nove entidades dividem-se em três blocos que se ligam entre si.
