@@ -33,29 +33,18 @@ O sistema permitirá registar, atualizar, pesquisar e consultar produtos químic
 A aplicação contará com uma interface web desenvolvida em React, procurando proporcionar uma experiência de utilização intuitiva e facilitar o acesso à informação.
 
 
-## 1.4 Utilizadores previstos
+## 1.4 Utilizadores e funcionalidades previstas
 
-O ChemSafe destina-se a utilizadores envolvidos na gestão e utilização de produtos químicos, como alunos, professores, investigadores e técnicos de laboratório, podendo distinguir-se as seguintes funções:
+O ChemSafe destina-se a utilizadores envolvidos na gestão e utilização de produtos químicos em contexto laboratorial e académico — como alunos, professores, investigadores e técnicos de laboratório —, estruturando-se com base num modelo de controlo de acessos por papéis que distingue dois perfis principais:
 
-| Utilizador | Utilização principal |
-|:---|:---|
-| Administrador | Gestão das contas, permissões e informação geral do sistema. |
-| Utilizador comum | Criação de conta, pesquisa de compostos químicos com perigos associados e criação/gestão de listas |
+Utilizador Comum: Focado na vertente operacional do dia a dia, este utilizador interage com o sistema para efetuar a gestão de contas e perfis (criação de conta e autenticação) e realizar a consulta da biblioteca e de listas pessoais, o que inclui a pesquisa de compostos químicos com perigos associados, o acesso às Fichas de Dados de Segurança (FDS) e a consulta de incompatibilidades. Adicionalmente, é responsável pela gestão do armazenamento, executando a associação direta dos produtos aos respetivos locais físicos para o registo e consulta de inventário e localização.
+
+Administrador: Acumula todas as permissões de utilização comum e assume a exclusividade sobre a gestão de contas e papéis e sobre a gestão estrutural do catálogo, que abrange o registo, atualização e remoção de produtos químicos, classificações de perigo GHS, documentação FDS e validação de incompatibilidades químicas. Cabe-lhe também em exclusivo a gestão de locais de armazenamento, assegurando o registo e a organização hierárquica dos espaços físicos da instituição.
 
 
-## 1.5 Funcionalidades previstas
 
-O sistema deverá disponibilizar as seguintes funcionalidades:
 
-- **Gestão de produtos químicos:** registo, consulta, atualização e remoção de produtos, incluindo dados de identificação como nome, fórmula química e número CAS.
-- **Gestão de perigos:** registo e associação das diferentes classificações de perigo aos produtos químicos.
-- **Gestão de Fichas de Dados de Segurança:** associação de FDS aos respetivos produtos, permitindo consultar e atualizar a documentação disponível.
-- **Gestão de locais de armazenamento:** registo e organização hierárquica dos espaços físicos destinados ao armazenamento de produtos químicos.
-- **Gestão do armazenamento:** associação dos produtos aos respetivos locais, permitindo consultar a sua localização.
-- **Gestão de incompatibilidades:** registo e consulta de incompatibilidades documentadas entre produtos químicos, com indicação da respetiva fonte de informação.
-- **Gestão de contas e perfis:** criação e gestão de contas de utilizador, autenticação e organização da informação associada aos respetivos perfis.
-
-## 1.6 Necessidades e objetivos
+## 1.5 Necessidades e objetivos
 
 **Necessidades**
 
@@ -78,10 +67,10 @@ Para responder às necessidades identificadas, o projeto pretende:
 - Permitir identificar incompatibilidades documentadas entre produtos, incluindo aqueles que se encontram associados ao mesmo local de armazenamento;
 - Desenvolver uma interface web intuitiva que facilite a utilização do sistema e o acesso às funcionalidades principais.
 
-## 1.7 Regras e validações previstas
+
+## 1.6 Regras e validações previstas
 
 Durante o desenvolvimento serão consideradas regras destinadas a garantir a integridade, consistência e qualidade da informação:
-
 - O número CAS, quando aplicável, deverá respeitar o formato e as regras de validação correspondentes;
 - Os campos considerados essenciais para a identificação dos produtos deverão ser de preenchimento obrigatório;
 - As associações entre produtos e perigos deverão possuir informação que permita identificar a respetiva fonte documental;
@@ -93,7 +82,7 @@ Durante o desenvolvimento serão consideradas regras destinadas a garantir a int
 Adicionalmente, o sistema deverá permitir identificar situações em que produtos com incompatibilidades documentadas estejam associados ao mesmo local de armazenamento, apresentando essa informação ao utilizador.
 
 
-## 1.8 Âmbito e limitações
+## 1.7 Âmbito e limitações
 
 **Funcionalidades incluídas no âmbito**
 
@@ -119,7 +108,7 @@ A identificação de incompatibilidades será limitada à informação documenta
 
 O ChemSafe constitui uma ferramenta de apoio à consulta e organização da informação, não substituindo as Fichas de Dados de Segurança, os procedimentos de segurança aplicáveis ou a avaliação de profissionais responsáveis.
 
-## 1.9 Glossário
+## 1.8 Glossário
 
 - **Produto químico:** substância ou mistura registada no sistema, identificada através dos respetivos dados de identificação.
 - **Perigo:** característica ou classificação associada a um produto químico que representa um potencial risco para a saúde, segurança ou ambiente.
