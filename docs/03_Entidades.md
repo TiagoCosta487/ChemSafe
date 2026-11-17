@@ -8,9 +8,9 @@ e a outra a uma pequena descrição dos mesmos. Posteriormente, serão referidas
 | :---|:---|
 |**Conta**|Gerir a autenticação, as permissões e dados de acesso dos utilizadores|
 |**Perfil**|Armazenar as informações de identificação e personalização dos utilizadores|
-|**ProdutoQuimico**|Registar as substâncias químicas e as respetivas propriedades de identificação e caracterização|
-|**Lista**|Identifica uma lista pessoal ao utilizador|
-|**ListaProduto**| Associa/remove diferentes compostos químicos da biblioteca a uma lista criada |
+|**ProdutoQuimico**|Armazenar os produtos da biblioteca geral|
+|**Lista**|Registar listas que o utilizador consegue criar, com respectivo nome e descrição|
+|**ListaProduto**| Associar os produtos da biblioteca às listas pessoais |
 |**Perigo**|Catálogo de classificações de perigo (GHS/CLP), com código H, classe e categoria|
 |**ProdutoPerigo**|Associar cada substância química às classificações de perigo atribuídas|
 |**LocalArmazenamento**|Representar e organizar os espaços físicos destinados ao armazenamento de produtos químicos|
@@ -26,6 +26,7 @@ Questão dos produtos quimicos e compostos comerciais:
 - SOMENTE se vai trabalhar com substâncias puras (isto é, qualquer composto com composição fixa e bem definida, incluindo elementos isolados como carbono e oxigenio e compostos quimicos como dióxido de carbono e afins
 - NÃO estão incluidas misturas como ar, lixívia, ou 'etanol a 70/75%'
 
+- Inventário partilhado: como o inventário é partilhado, convém definir quem pode alterar as quantidades e os locais de armazenamento. Se todos os utilizadores puderem fazê-lo, ponderaria registar quem efetuou cada alteração. Não é obrigatório complicar já o modelo com um histórico de movimentos, mas é uma decisão funcional que deves documentar.
 
 ## 1. Conta
 Esta entidade inclui a autenticação e entrada a utilizadores comuns e administradores do programa.
@@ -71,6 +72,7 @@ Informações gerais sobre as demais substancias químicas (elementos e composto
 | **massa_molar** | Massa molar, em g/mol |
 | **massa_volumica** | Densidade do composto, em g/cm^3 |
 | **estado_fisico** | Estado físico à temperatura ambiente |
+|**ativo**| Indica se o produto está atualmente disponível na biblioteca geral|
 
 Atributo CAS é UNIQUE, mas pode ser NULL. Atributo nome_comum NOT NULL.
 O valor da massa volúmica é dado a 20ºC e P = 1 atm (condições ambiente), valor pode ser NULL.
@@ -127,8 +129,7 @@ Informações sobre possíveis perigos associados aos diferentes compostos quím
 
 Ideia de se propor uma tabela intermédia chamada ProdutoPerigo, dado que um produto pode estar associado a várias classificações de perigo e uma classificação a vários produtos (relação esta N:M)
 
-Daqui basta escolher uns 15-25 codigos H comuns, escolher alguns produtos, associá-los e testar. O codigo H não é necessariamente UNIQUE, mas pode ser caso se definir a categoria do tipo escrita (VARCHAR).
-
+Daqui basta escolher uns 15-25 codigos H comuns, escolher alguns produtos, associá-los e testar. 
 
 ## 7. ProdutoPerigo
 Representa a associação entre um produto químico e os perigos que lhe estão atribuídos (relação N:M)
@@ -213,15 +214,15 @@ Dica de implementação em SQL: Como a relação é não-direcional (se A for in
 | :---|:---|:---|:---|:---|
 |**Conta**|	conta_ID | email|	email, password_hash, papel, data_criacao	| -|
 |**Perfil**| perfil_ID |	conta_ID (garante a 1:1)|	conta_ID, nome_utilizador, idioma|	avatar|
-|**ProdutoQuimico**|	produto_ID | CAS, pubchem_CID|	nome_comum, formula_quimica, massa_molar, estado_fisico|	nome_IUPAC, CAS, pubchem_CID, massa_volumica|
+|**ProdutoQuimico**|	produto_ID | CAS, pubchem_ID|	nome_comum, formula_quimica, massa_molar, estado_fisico|	nome_IUPAC, CAS, pubchem_CID, massa_volumica|
 |**Lista**| lista_ID | (conta_ID, nome) (composta) | conta_ID, nome, data_criacao | descricao |
 | **ListaProduto**| (lista_ID, produto_ID) (composta) | (garantido pela PK composta) | lista_ID, produto_ID, data_adicao | - |
 |**Perigo**|	perigo_ID | codigo_H	|codigo_H, classe_perigo, categoria_perigo, descricao	|pictograma_GHS, palavra_sinal|
 |**ProdutoPerigo**|	(produto_ID, perigo_ID) (composta) | (garantido pela PK composta)|	produto_ID, perigo_ID| fonte, data_validacao	|
 |**LocalArmazenamento**| local_ID|	nome|	nome, tipo_local	|local_pai_ID, capacidade_maxima, temperatura_min, temperatura_max, descricao|
-|**Armazenamento**|	local_ID| produto_ID, local_ID|	produto_ID, local_ID, quantidade, unidade, data_registo	|data_validade|
+|**Armazenamento**|	armazenamento_ID| (produto_ID, local_ID)|	produto_ID, local_ID, quantidade, unidade, data_registo	|data_validade|
 |**FichaSeguranca**|ficha_ID|	produto_ID, fornecedor, versao, idioma|	produto_ID, versao, fornecedor, idioma, documento, data_emissao|	data_revisao|
-|**Incompatibilidade**| incompatibilidade_ID| produto_A_ID, produto_B_ID|	produto_A_ID, produto_B_ID, motivo|	fonte, data_validacao |
+|**Incompatibilidade**| incompatibilidade_ID| produto_A_ID, produto_B_ID|	produto_A_ID, produto_B_ID, motivo, fonte, data_validacao|	- |
 
 
 
