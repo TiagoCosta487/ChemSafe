@@ -1,16 +1,13 @@
 # Diagrama das entradas e saídas do ChemSafe
 
-<img width="1210" height="662" alt="image" src="https://github.com/user-attachments/assets/86a552fc-4dd3-4f37-8d2e-c79c8baf6350" />
+<img width="1082" height="665" alt="image" src="https://github.com/user-attachments/assets/48d754cb-377e-4783-be5a-09217bb145bd" />
+
 
 
 ## Observações
+O diagrama de entradas e saídas do ChemSafe representa o sistema como uma caixa única, com a informação que recebe à esquerda e a que disponibiliza à direita. As entradas estão organizadas por papel e não por tema, para tornar explícita a distinção entre o Utilizador e o Administrador. O Administrador herda todas as ações do Utilizador, o que se representa por uma relação de generalização, e dispõe de permissões adicionais.
 
-Este diagrama ilustra de forma clara a fronteira entre o programa e o seu exterior. No centro, o núcleo do sistema ChemSafe concentra todas as operações lógicas e de armazenamento relacionadas com a gestão de substâncias puras, inventário físico, classificações de perigo GHS/CLP, fichas de segurança e controlo rigoroso de incompatibilidades químicas.
+As entradas do Utilizador compreendem a gestão de contas (dados de conta, credenciais e perfil) e a gestão dos seus próprios dados, nomeadamente as listas, a associação de produtos às listas e os registos de armazenamento. As entradas exclusivas do Administrador são a atribuição de papéis e a manutenção da biblioteca geral. Esta inclui produtos químicos e respetivas propriedades, perigos e associações GHS, fichas de segurança, incompatibilidades e locais de armazenamento. O Administrador recolhe esta informação em fontes documentais e junto de fornecedores, pelo que estes figuram como origem dos dados e não como atores do sistema. As remoções estão incluídas nas operações de gestão correspondentes e requerem apenas a identificação do elemento.
 
-Do lado esquerdo, encontram-se os atores humanos divididos pelos seus papéis: o Utilizador Comum, que interage com o sistema para submeter dados operacionais (contas, produtos, registos de stock e upload de FDS) e consultar informações cruciais (propriedades, inventários e alertas); e o Administrador, responsável pelas operações estruturais de alto nível, como a gestão do catálogo global de perigos, a validação de incompatibilidades e a configuração da hierarquia e capacidades dos locais de armazenamento.
-
-Do lado direito, encontram-se os fornecedores de dados externos e normativos que alimentam o rigor científico da aplicação. O motivo de se separarem duas fontes diferentes baseia-se na natureza e na origem distinta dos dados que entram no sistema:
-
-- Fontes Externas / Documentais (PubChem, NIST, Regulamentação GHS/CLP): Representam bases de dados científicas de referência global e quadros regulamentares oficiais. A informação que daqui provém é intrínseca, universal e independente de marcas comerciais (como a massa molar de um composto, a fórmula química, a densidade a 20ºC ou os códigos H regulamentados pela União Europeia). Servem para fundamentar a caraterização físico-química e o catálogo de perigos padrão.
-- Fornecedor (Emissor Oficial de Fichas de Segurança): Representa a entidade comercial específica (o fabricante, laboratório ou distribuidor) que comercializa o produto químico. O fornecedor não dita a ciência universal da molécula, mas é o responsável legal e comercial por emitir a Ficha de Dados de Segurança (FDS) específica do produto, com a versão, o idioma, a data de emissão e os contactos de emergência próprios daquela cadeia de fornecimento.
+As saídas agrupam-se em quatro tipos: informação da biblioteca, informação de inventário, informação pessoal (perfil e listas) e respostas do sistema, que incluem confirmações de operações e mensagens de erro com o respetivo motivo. Todas são consultas que não alteram os dados e têm como destino comum o utilizador autenticado, quer seja Utilizador comum, quer Administrador. A biblioteca geral é, assim, consultável por todos, e a sua alteração é exclusiva do Administrador. O inventário é partilhado, distinto das listas pessoais, que pertencem a cada conta.
 
