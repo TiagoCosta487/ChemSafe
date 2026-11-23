@@ -14,18 +14,18 @@ A tabela e os diagramas apresentados procuram sintetizar estas interações, pro
 | Código (ID) | Caso de uso (Use case) | Ator | Descrição |
 |:---|:---|:---|:---|
 |UC01|	Registar conta|	Utilizador/Administrador| Criação de conta e respectivo perfil inicial |
-|UC02|	Iniciar sessão|	Utilizador/Administrador| Iniciar e terminar sessão |
+|UC02|	Gerir sessão|	Utilizador/Administrador| Iniciar e terminar sessão |
 |UC03|	Gerir perfil pessoal	|Utilizador/Administrador|Consultar e atualizar dados do perfil (nome, avatar, idioma)|
-|UC04|	Consultar biblioteca|	Utilizador / Administrador | Pesquisar/filtrar produtos e visualizar propriedades, perigos GHS, fichas de segurança e incompatibilidades|
+|UC04|	Consultar biblioteca|	Utilizador / Administrador | Pesquisar/filtrar produtos e visualizar propriedades, perigos GHS, fichas de segurança e incompatibilidades registadas|
 |UC05|	Gerir listas pessoais|	Utilizador / Administrador|	Criar, consultar, editar, eliminar listas e associar/remover produto.|
-|UC06|	Consultar inventário e localização|	Utilizador / Administrador|	Visualizar stock total, quantidades e locais onde cada produto está armazenado|
+|UC06|	Consultar inventário e localização|	Utilizador / Administrador|	Consultar os produtos armazenados, as respetivas quantidades e os locais onde se encontram|
 |UC07|	Gerir registos de armazenamento|	Utilizador / Administrador|	Registar, atualizar e remover entradas de stock nos locais físicos|
-|UC08	|Gerir contas e papéis|	Administrador|	Atribuir papéis (utilizador/administrador) e gerir contas do sistema|
-|UC09|	Gerir produtos químicos|	Administrador	|Criar, editar e remover substâncias puras da biblioteca geral|
+|UC08	|Gerir contas e papéis|	Administrador|	Consultar e gerir contas e atribuir ou alterar os respetivos papéis|
+|UC09|	Gerir produtos químicos|	Administrador	|Criar, editar e remover substâncias químicas puras da biblioteca geral|
 |UC10|	Gerir perigos e classificações GHS|	Administrador|	Gerir o catálogo de perigos (códigos H) e associá-los aos produtos|
 |UC11|	Gerir fichas de segurança (FDS)|	Administrador	|Adicionar, atualizar e remover documentos FDS por produto, fornecedor e versão|
-|UC12|	Gerir incompatibilidades e locais	|Administrador|	Validar pares químicos incompatíveis|
-|UC13| Gerir locais de armazenamento | Administrador | Configurar a hierarquia/capacidades de locais |
+|UC12|	Gerir incompatibilidades e locais	|Administrador|	Registar, atualizar e remover incompatibilidades documentadas entre produtos químicos|
+|UC13| Gerir locais de armazenamento | Administrador | Criar, editar e remover locais físicos, incluindo a respetiva hierarquia e capacidades |
 
 
 # Desenvolvimento textual dos casos de uso mais relevantes
@@ -116,7 +116,6 @@ A tabela e os diagramas apresentados procuram sintetizar estas interações, pro
 
 **Pré-condições:**
 - O ator deve encontrar-se autenticado no sistema.
-- A biblioteca deve conter produtos químicos previamente registados.
 
 **Fluxo Principal:**
 1. O ator acede à área da biblioteca de produtos químicos.
@@ -126,7 +125,6 @@ A tabela e os diagramas apresentados procuram sintetizar estas interações, pro
 5. O ator seleciona um produto químico para consultar a respetiva informação.
 6. O sistema apresenta os dados e propriedades do produto, incluindo a informação relativa aos perigos e classificações GHS.
 7. O ator pode consultar as fichas de dados de segurança (FDS) associadas ao produto.
-8. O sistema apresenta também eventuais incompatibilidades químicas registadas, emitindo os alertas correspondentes quando aplicável.
 
 **Pós-condições:**
 - O ator obtém acesso à informação disponível sobre o produto químico selecionado.
@@ -143,7 +141,6 @@ A tabela e os diagramas apresentados procuram sintetizar estas interações, pro
 
 **Pré-condições:**
 - O ator deve encontrar-se autenticado no sistema.
-- Devem existir produtos químicos disponíveis na biblioteca para serem associados às listas.
 
 **Fluxo Principal:**
 1. O ator acede à área de listas pessoais.
@@ -191,9 +188,9 @@ A tabela e os diagramas apresentados procuram sintetizar estas interações, pro
 
 ## UC07 — Gerir Registos de Armazenamento
 
-**Descrição:** Representa a funcionalidade que permite aos utilizadores e administradores gerir os registos de armazenamento dos produtos químicos, através da introdução, atualização ou remoção de entradas de stock associadas aos respetivos locais físicos.
+**Descrição:** Representa a funcionalidade reservada ao administrador que permite gerir os registos de armazenamento dos produtos químicos, através da introdução, atualização ou remoção de entradas de stock associadas aos respetivos locais físicos.
 
-**Ator(es):** Utilizador / Administrador.
+**Ator(es):** Administrador.
 
 **Pré-condições:**
 - O ator deve encontrar-se autenticado no sistema.
@@ -340,12 +337,19 @@ Representa a funcionalidade crítica de prevenção de riscos químicos, permiti
 
 **Fluxo Principal:**
 1. O administrador seleciona dois produtos químicos distintos.
+2. Introduz o motivo da incompatibilidade e a respetiva fonte documental.
+3. Indica a data de validação, quando aplicável.
+4. O sistema verifica se os produtos são distintos e se o par ainda não se encontra registado.
+5. O sistema normaliza o par de identificadores, evitando registos duplicados invertidos.
+6. O sistema guarda a incompatibilidade e a respetiva informação de validação.
+
+1. O administrador seleciona dois produtos químicos distintos.
 2. Descreve o motivo técnico da incompatibilidade e anexa a referência documental que sustenta o risco.
 3. Regista a data de validação da incompatibilidade.
 4. O sistema normaliza o par de identificadores para evitar registos duplicados invertidos.
 5. O sistema guarda a incompatibilidade e associa-lhe o estado de validação correspondente.
 
-**Pós-condições:** A incompatibilidade fica registada e validada, passando a gerar alertas automáticos nas consultas da biblioteca química e na gestão de armazenamento, sempre que sejam identificados os produtos envolvidos. O sistema informa o utilizador do risco, sem impedir a operação de armazenamento.
+**Pós-condições:** A incompatibilidade fica registada, acompanhada do motivo e da fonte documental, bem como da data de validação, quando aplicável. A informação fica disponível para consulta e pode originar alertas informativos nas situações de armazenamento correspondentes.
 
 ----
 
