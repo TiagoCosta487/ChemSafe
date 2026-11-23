@@ -6,9 +6,8 @@ Para cada classe são identificados os respetivos atributos, métodos e relaçõ
 - Atributos: aquilo que o objeto tem ou conhece.
 - Métodos: aquilo que o objeto pode fazer.
 
-Multiplicidade é a designação utilizada habitualmente nos diagramas de classes UML para indicar quantas instâncias de uma classe podem estar associadas a uma instância de outra classe. Esta SOMENTE se aplica a relações entre classes.
+A multiplicidade indica o número de instâncias de uma classe que podem estar associadas a uma instância de outra classe. Os valores mais comuns são:
 
-Os valores mais comuns são:
 |Multiplicidade|	Significado|
 |:---|:---|
 |1|	Exatamente uma instância.|
@@ -48,8 +47,7 @@ Representa uma conta de acesso ao ChemSafe, incluindo os dados de autenticação
 | `registarConta()` (método) | Boolean | Cria uma nova conta no sistema. | — |
 | `iniciarSessao()` (método) | Boolean | Valida as credenciais e permite o acesso ao sistema. | — |
 | `terminarSessao()` (método) | Void | Termina a sessão atual. | — |
-| `atualizarDados()` (método) | Boolean | Atualiza os dados associados à conta. | — |
-| `alterarPapel()` (método) | Boolean | Altera o papel atribuído à conta, mediante autorização administrativa. | — |
+| `alterarPapel()` (método) | Boolean | Altera o papel atribuído à conta, exclusivo para administradores | — |
 | `Perfil` (relação) | Associação | Cada conta possui obrigatoriamente um perfil associado. | 1 ↔ 1 |
 | `Lista` (relação) | Associação | Uma conta pode criar várias listas pessoais. | 1 ↔ 0..* |
 
@@ -70,6 +68,7 @@ Representa os dados de identificação e personalização associados a uma conta
 | `alterarIdioma()` (método) | Boolean | Modifica a preferência de idioma da interface. | — |
 | `Conta` (relação) | Associação | Cada perfil está obrigatoriamente associado a uma única conta. | 1 ↔ 1 |
 
+
 ## 3. ProdutoQuimico
 
 Representa uma substância química, elemento ou composto, natural ou sintético, com composição química fixa e bem definida, registada na biblioteca geral do ChemSafe.
@@ -80,7 +79,7 @@ Representa uma substância química, elemento ou composto, natural ou sintético
 | `nome_comum` (atributo) | String (NOT NULL) | Nome comum do composto. | — |
 | `nome_IUPAC` (atributo) | String | Nome do composto segundo a nomenclatura IUPAC. | — |
 | `CAS` (atributo) | String (UNIQUE, NULL permitido) | Número de registo CAS, quando disponível. | — |
-| `pubchem_ID` (atributo) | Integer | Identificador do composto na base de dados PubChem. | — |
+| `pubchem_ID` (atributo) | String | Identificador do composto na base de dados PubChem. | — |
 | `formula_quimica` (atributo) | String | Fórmula molecular do composto. | — |
 | `massa_molar` (atributo) | Decimal | Massa molar, expressa em g/mol. | — |
 | `massa_volumica` (atributo) | Decimal | Massa volúmica, expressa em g/cm³, nas condições de referência definidas. | — |
@@ -98,6 +97,7 @@ Representa uma substância química, elemento ou composto, natural ou sintético
 | `Armazenamento` (relação) | Associação | Um produto pode possuir vários registos de armazenamento. | 1 ↔ 0..* |
 | `Incompatibilidade` (relação) | Associação | Um produto pode participar em várias incompatibilidades, quer como produto A, quer como produto B. | 1 ↔ 0..* |
 
+
 ## 4. Lista
 
 Representa uma lista pessoal criada por uma conta, permitindo organizar e agrupar produtos químicos existentes na biblioteca geral.
@@ -113,9 +113,11 @@ Representa uma lista pessoal criada por uma conta, permitindo organizar e agrupa
 | `editarLista()` (método) | Boolean | Atualiza o nome ou a descrição da lista. | — |
 | `eliminarLista()` (método) | Boolean | Elimina a lista e as respetivas associações a produtos. | — |
 | `adicionarProduto()` (método) | Boolean | Associa um produto químico à lista. | — |
+| `consultarProdutos()` (método) | Boolean | Consulta dos produtos associados a listas criadas | — |
 | `removerProduto()` (método) | Boolean | Remove a associação de um produto à lista. | — |
 | `Conta` (relação) | Associação | Cada lista pertence obrigatoriamente a uma única conta. | 0..* ↔ 1 |
 | `ListaProduto` (relação) | Associação | Uma lista pode conter várias associações a produtos químicos. | 1 ↔ 0..* |
+
 
 ## 5. ListaProduto
 
@@ -131,13 +133,14 @@ Representa a associação entre uma lista pessoal e um produto químico, permiti
 | `Lista` (relação) | Associação | Cada registo de associação pertence a uma única lista. | 0..* ↔ 1 |
 | `ProdutoQuimico` (relação) | Associação | Cada registo de associação referencia um único produto químico. | 0..* ↔ 1 |
 
+
 ## 6. Perigo
 
 Representa um tipo de perigo incluído no catálogo GHS/CLP, armazenando a respetiva classificação, categoria, código H e informação descritiva.
 
 | Atributo / Método / Relação | Tipo | Descrição | Multiplicidade |
 |---|---|---|---|
-| `perigo_ID` (atributo) | Integer (PK) | Identificador único do possível perigo. | — |
+| `perigo_ID` (atributo) | Integer (PK) | Identificador único do perigo. | — |
 | `codigo_H` (atributo) | String (UNIQUE) | Código H oficial associado ao perigo. | — |
 | `classe_perigo` (atributo) | String | Classe geral de perigo. | — |
 | `categoria_perigo` (atributo) | String | Categoria associada à classe de perigo. | — |
@@ -157,11 +160,12 @@ Representa a associação entre um produto químico e uma classificação de per
 | `produto_ID` (atributo) | Integer (PK, FK) | Identificador do produto químico associado. | — |
 | `perigo_ID` (atributo) | Integer (PK, FK) | Identificador da classificação de perigo associada. | — |
 | `fonte` (atributo) | String | Referência documental que sustenta a classificação. | — |
-| `data_validacao` (atributo) | Date | Data em que a classificação foi validada. | — |
+| `data_validacao` (atributo) | Date | Data em que a classificação foi validada, quando aplicável | — |
 | `validarAssociacao()` (método) | Boolean | Regista a validação da associação entre produto e perigo. | — |
 | `atualizarFonte()` (método) | Boolean | Atualiza a referência documental da classificação. | — |
 | `ProdutoQuimico` (relação) | Associação | Cada registo de associação corresponde a um único produto químico. | 0..* ↔ 1 |
 | `Perigo` (relação) | Associação | Cada registo de associação corresponde a uma única classificação de perigo. | 0..* ↔ 1 |
+
 
 ## 8. LocalArmazenamento
 
@@ -179,10 +183,11 @@ Representa um local físico destinado ao armazenamento de produtos químicos, pe
 | `local_pai_ID` (atributo) | Integer (FK, NULL permitido) | Referência ao local ou ambiente hierarquicamente superior. | — |
 | `consultarCapacidade()` (método) | Decimal | Consulta a capacidade máxima definida para o local. | — |
 | `consultarConteudo()` (método) | List | Obtém os registos de armazenamento associados ao local. | — |
-| `criarSubLocal()` (método) | Boolean | Cria ou associa um novo sublocal na hierarquia. | — |
+| `associarLocalPai()` (método) | Boolean | Define o local hierarquicamente superior de determinado local. | — |
 | `atualizarLocal()` (método) | Boolean | Atualiza as características do local. | — |
 | `LocalArmazenamento` (pai) (relação) | Associação recursiva | Um local pode estar associado a, no máximo, um local superior. | 0..* ↔ 0..1 |
 | `Armazenamento` (relação) | Associação | Um local pode possuir vários registos de armazenamento. | 1 ↔ 0..* |
+
 
 ## 9. Armazenamento
 
@@ -204,6 +209,7 @@ Representa um registo da presença de determinado produto químico num local fí
 | `ProdutoQuimico` (relação) | Associação | Cada registo de armazenamento corresponde a um único produto químico. | 0..* ↔ 1 |
 | `LocalArmazenamento` (relação) | Associação | Cada registo de armazenamento corresponde a um único local físico. | 0..* ↔ 1 |
 
+
 ## 10. FichaSeguranca
 
 Representa uma Ficha de Dados de Segurança (FDS) associada a um produto químico, permitindo armazenar diferentes versões, idiomas e fornecedores.
@@ -218,10 +224,11 @@ Representa uma Ficha de Dados de Segurança (FDS) associada a um produto químic
 | `idioma` (atributo) | String | Idioma em que a ficha está disponível. | — |
 | `fornecedor` (atributo) | String | Entidade responsável pela ficha. | — |
 | `documento` (atributo) | String | Localização ou referência do ficheiro da ficha. | — |
-| `consultarFicha()` (método) | File / String | Permite consultar ou aceder ao documento da ficha. | — |
+| `acederDocumento()` (método) | File / String | Permite consultar ou aceder ao documento da ficha. | — |
 | `atualizarFicha()` (método) | Boolean | Atualiza a informação ou o documento da ficha. | — |
 | `eliminarFicha()` (método) | Boolean | Remove uma ficha de segurança do sistema. | — |
 | `ProdutoQuimico` (relação) | Associação | Cada ficha de segurança está associada a um único produto químico. | 0..* ↔ 1 |
+
 
 ## 11. Incompatibilidade
 
@@ -234,7 +241,7 @@ Representa uma incompatibilidade registada entre dois produtos químicos, permit
 | `produto_B_ID` (atributo) | Integer (FK) | Referência ao segundo produto químico associado. | — |
 | `motivo` (atributo) | String | Justificação documental da incompatibilidade. | — |
 | `fonte` (atributo) | String | Referência documental que sustenta o registo. | — |
-| `data_validacao` (atributo) | Date | Data da validação da incompatibilidade. | — |
+| `data_validacao` (atributo) | Date (NULL permitido) | Data em que a incompatibilidade foi validada, quando aplicável. | — |
 | `consultarIncompatibilidade()` (método) | String | Disponibiliza a informação relativa à incompatibilidade. | — |
 | `validarIncompatibilidade()` (método) | Boolean | Regista a validação da incompatibilidade. | — |
 | `atualizarIncompatibilidade()` (método) | Boolean | Atualiza a justificação ou fonte documental. | — |
