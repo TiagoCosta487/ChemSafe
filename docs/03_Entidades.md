@@ -20,13 +20,7 @@ e a outra a uma pequena descrição dos mesmos. Posteriormente, serão referidas
 
 Resumo global das entidades existentes no programa ChemSafe.
 
-
-## Decisões importantes a tomar em relação ao trabalho
-Questão dos produtos quimicos e compostos comerciais:
-- SOMENTE se vai trabalhar com substâncias puras (isto é, qualquer composto com composição fixa e bem definida, incluindo elementos isolados como carbono e oxigenio e compostos quimicos como dióxido de carbono e afins
-- NÃO estão incluidas misturas como ar, lixívia, ou 'etanol a 70/75%'
-
-- Inventário partilhado: como o inventário é partilhado, convém definir quem pode alterar as quantidades e os locais de armazenamento. Se todos os utilizadores puderem fazê-lo, ponderaria registar quem efetuou cada alteração. Não é obrigatório complicar já o modelo com um histórico de movimentos, mas é uma decisão funcional que deves documentar.
+-----------------------------------------------------------------------------------------------------------------
 
 ## 1. Conta
 Esta entidade inclui a autenticação e entrada a utilizadores comuns e administradores do programa.
@@ -140,7 +134,7 @@ Representa a associação entre um produto químico e os perigos que lhe estão 
 |**fonte**|	Referência documental que sustenta a classificação|
 |**data_validacao**|	Data em que a classificação foi validada|
 
-Aqui a chave primária é composta pelo conjunto do produto_ID e do perigo_ID, ambas estas chaves estrangeiras (produto_ID + perigo_ID será uma chave primária composta). Só pode existir uma associação do mesmo perigo ao mesmo produto
+Aqui a chave primária é composta pelo conjunto do produto_ID e do perigo_ID, ambas estas chaves estrangeiras (produto_ID + perigo_ID será uma chave primária composta). Só pode existir uma associação do mesmo perigo ao mesmo produto.
 
 
 ## 8. LocalArmazenamento
@@ -157,7 +151,7 @@ Especificidade no armazenamento de compostos químicos, incluindo local e temper
 | **descricao** | Informação adicional sobre o composto |
 | **local_pai_ID** | Referência a um local/ambiente superior, opcional (FK) |
 
-O atributo local_pai_ID permite criar uma hierarquia (de locais neste caso), por exemplo um armazem que se divide em duas salas diferentes (ou requisitos ambientes associados a ambientes/locais especificos). Este possui CHECK (local_pai_ID <> local_ID), para um local não ser pai dele proprio.
+O atributo local_pai_ID permite criar uma hierarquia (de locais neste caso), por exemplo um armazem que se divide em duas salas diferentes (ou requisitos ambientes associados a ambientes/locais especificos). Este possui CHECK (local_pai_ID <> local_ID), para um local não ser pai dele proprio. Também CHECK (temperatura_min <= temperatura_max).
 
 
 ## 9. Armazenamento
@@ -214,7 +208,7 @@ Dica de implementação em SQL: Como a relação é não-direcional (se A for in
 | :---|:---|:---|:---|:---|
 |**Conta**|	conta_ID | email|	email, password_hash, papel, data_criacao	| -|
 |**Perfil**| perfil_ID |	conta_ID (garante a 1:1)|	conta_ID, nome_utilizador, idioma|	avatar|
-|**ProdutoQuimico**|	produto_ID | CAS, pubchem_ID|	nome_comum, formula_quimica, massa_molar, estado_fisico|	nome_IUPAC, CAS, pubchem_CID, massa_volumica|
+|**ProdutoQuimico**|	produto_ID | CAS, pubchem_ID|	nome_comum, formula_quimica, massa_molar, estado_fisico|	nome_IUPAC, CAS, pubchem_ID, massa_volumica|
 |**Lista**| lista_ID | (conta_ID, nome) (composta) | conta_ID, nome, data_criacao | descricao |
 | **ListaProduto**| (lista_ID, produto_ID) (composta) | (garantido pela PK composta) | lista_ID, produto_ID, data_adicao | - |
 |**Perigo**|	perigo_ID | codigo_H	|codigo_H, classe_perigo, categoria_perigo, descricao	|pictograma_GHS, palavra_sinal|
@@ -222,9 +216,7 @@ Dica de implementação em SQL: Como a relação é não-direcional (se A for in
 |**LocalArmazenamento**| local_ID|	nome|	nome, tipo_local	|local_pai_ID, capacidade_maxima, temperatura_min, temperatura_max, descricao|
 |**Armazenamento**|	armazenamento_ID| (produto_ID, local_ID)|	produto_ID, local_ID, quantidade, unidade, data_registo	|data_validade|
 |**FichaSeguranca**|ficha_ID|	produto_ID, fornecedor, versao, idioma|	produto_ID, versao, fornecedor, idioma, documento, data_emissao|	data_revisao|
-|**Incompatibilidade**| incompatibilidade_ID| produto_A_ID, produto_B_ID|	produto_A_ID, produto_B_ID, motivo, fonte, data_validacao|	- |
-
-
+|**Incompatibilidade**| incompatibilidade_ID| (produto_A_ID, produto_B_ID) (composta)|	produto_A_ID, produto_B_ID, motivo, fonte|	data_validacao |
 
 
 # Relações de cardinalidade entre as entidades 
@@ -248,3 +240,4 @@ Dica de implementação em SQL: Como a relação é não-direcional (se A for in
 | LocalArmazenamento (pai) - LocalArmazenamento (filho) | 1:N | 0..N | 0..1|
 
 As relações N:M enumeradas podem ser resolvidas a partir de entidades intermediárias, como o ProdutoPerigo, Armazenamento e Incompatibilidade.
+
