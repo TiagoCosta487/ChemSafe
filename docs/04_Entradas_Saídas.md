@@ -55,7 +55,6 @@ As saídas do sistema correspondem à informação disponibilizada durante a con
 |Atribuir papel|	Administrador autenticado; conta existente; papel válido|	Papel da conta atualizado|
 |Atualizar perfil|	Utilizador autenticado; perfil da própria conta; nome_utilizador preenchido|	Perfil atualizado (nome_utilizador, avatar, idioma)|
 |Consultar perfil|	Utilizador autenticado|	Dados do perfil da própria conta apresentados; dados não alterados|
-
 |**Listas**|
 |Criar lista|	Utilizador autenticado; nome fornecido; nome ainda não utilizado noutra lista da mesma conta|	Lista criada e associada à conta, com data_criacao registada|
 |Atualizar lista|	Utilizador autenticado; lista pertencente à conta; nome, se alterado, ainda não utilizado noutra lista da mesma conta|	Lista atualizada|
@@ -63,7 +62,6 @@ As saídas do sistema correspondem à informação disponibilizada durante a con
 |Adicionar produto à lista|	Utilizador autenticado; lista pertencente à conta; produto existente; par (lista, produto) ainda não registado|	Registo criado em ListaProduto com data_adicao|
 |Remover produto da lista|	Utilizador autenticado; lista pertencente à conta; produto presente na lista|	Registo de ListaProduto removido; produto mantido na biblioteca|
 |Consultar listas|	Utilizador autenticado| Listas da conta e respetivos produtos apresentados, ou indicação de que não existem; dados não alterados|
-
 |**Produtos e perigos**|
 |Registar produto|	Administrador autenticado; substância pura (não é mistura); nome_comum, formula_quimica, massa_molar (> 0) e estado_fisico fornecidos; CAS e pubchem_ID, se indicados, ainda não registados|	Produto registado em ProdutoQuimico com produto_ID único; disponível para consulta, inclusão em listas e associação a perigos, locais, fichas e incompatibilidades|
 |Atualizar produto|	Administrador autenticado; produto existente; campos obrigatórios preenchidos; CAS e pubchem_ID, se alterados, não registados noutro produto|	Produto atualizado; alterações refletidas nas consultas, listas, inventário e associações|
@@ -74,7 +72,6 @@ As saídas do sistema correspondem à informação disponibilizada durante a con
 |Associar perigo a produto|	Administrador autenticado; produto e perigo existentes; fonte fornecida; par (produto, perigo) ainda não registado; data_validacao fornecida quando a associação é formalmente validada|	Registo criado em ProdutoPerigo; perigo associado ao produto, com a respetiva fonte e data de validação, quando aplicável|
 |Atualizar associação produto-perigo|	Administrador autenticado; associação existente; fonte e data_validacao fornecidas|	Associação em ProdutoPerigo atualizada; alterações refletidas nas classificações de perigo consultáveis do produto|
 |Remover associação produto-perigo|	Administrador autenticado; associação existente|	Registo de ProdutoPerigo removido; produto e perigo mantidos no catálogo|
-
 |**Locais, fichas de segurança e incompatibilidades**|
 |Registar ficha de segurança|	Administrador autenticado; produto existente; versao, fornecedor, idioma, documento e data_emissao fornecidos; data_revisao ≥ data_emissao, se indicada|	Ficha de segurança registada e associada ao produto, ficando disponível para consulta|
 |Atualizar ficha de segurança|	Administrador autenticado; ficha existente; campos obrigatórios preenchidos; data_revisao ≥ data_emissao, se indicada| Dados e documento da ficha de segurança atualizados; alterações disponíveis na consulta da respetiva ficha|
@@ -85,12 +82,10 @@ As saídas do sistema correspondem à informação disponibilizada durante a con
 |Registar local|	Administrador autenticado; nome ainda não registado; nome e tipo_local fornecidos; temperatura_min ≤ temperatura_max, se indicadas; local_pai_ID, se indicado, referencia um local existente|	Local registado e integrado na hierarquia de locais; disponível para registos de armazenamento|
 |Atualizar local|	Administrador autenticado; local existente; nome e tipo_local preenchidos; temperatura_min ≤ temperatura_max, se indicadas; local_pai_ID, se alterado, referencia um local existente, diferente do próprio e que não seja seu descendente|	Local atualizado; hierarquia de locais atualizada|
 |Remover local|	Administrador autenticado; local existente; sem registos em Armazenamento; sem locais filhos|	Local removido; hierarquia de locais atualizada|
-
 |**Armazenamento**|
 |Registar armazenamento|	Administrador autenticado; produto e local existentes; quantidade ≥ 0; unidade e data_registo fornecidas; data_validade ≥ data_registo, se indicada|	Registo criado em Armazenamento; inventário e localização do produto atualizados|
 |Atualizar armazenamento| Administrador autenticado; registo existente; produto e local, se alterados, existentes; quantidade ≥ 0; unidade preenchida; data_validade ≥ data_registo, se indicada|	Registo atualizado; inventário e localização do produto atualizados|
 |Remover armazenamento|	Administrador autenticado; registo existente|	Registo removido; inventário e localização do produto atualizados|
-
 |**Consultar biblioteca e inventário**|
 |Pesquisar produtos|	Utilizador autenticado; termo de pesquisa ou critérios de filtragem fornecidos, quando aplicável|	Produtos correspondentes aos critérios de pesquisa apresentados, ou indicação de que não foram encontrados resultados; dados não alterados|
 | Consultar informação dos produtos | Utilizador autenticado; produto existente| Informação apresentada de cada produto químico pesquisado|
