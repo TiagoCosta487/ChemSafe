@@ -2,71 +2,87 @@
 
 ## 1.1 Contexto
 
-Laboratórios, instituições de investigação e instalações industriais utilizam diariamente diversos produtos químicos, cada um com características, propriedades, perigos e requisitos de armazenamento específicos.
-A gestão destes produtos exige o acesso a diferentes tipos de informação, nomeadamente dados de identificação, classificações de perigo, Fichas de Dados de Segurança (FDS), incompatibilidades conhecidas e respetivas localizações de armazenamento.
+Laboratórios, instituições de investigação e instalações industriais utilizam diversos produtos químicos, cada um com características, propriedades, perigos e requisitos de armazenamento específicos. A gestão destes produtos exige o acesso a diferentes tipos de informação, nomeadamente dados de identificação, propriedades físico-químicas, classificações de perigo, Fichas de Dados de Segurança (FDS), incompatibilidades conhecidas e respetivas localizações de armazenamento.
 
-Contudo, esta informação encontra-se frequentemente distribuída por documentos, folhas de cálculo e outros registos independentes, dificultando a sua organização, atualização e consulta.
+Esta informação é frequentemente disponibilizada através de diferentes fontes e formatos, como documentos técnicos, ficheiros PDF, folhas de cálculo e registos internos, tornando a sua organização e consulta mais exigentes.
 
 ## 1.2 Problema identificado
 
-A ausência de um sistema centralizado para a gestão de produtos químicos pode originar diversas dificuldades:
+A dispersão da informação relativa aos produtos químicos por diferentes documentos, folhas de cálculo e registos independentes pode originar diversas dificuldades na sua gestão:
 
-- Dificuldade em consultar rapidamente os dados de identificação, propriedades e perigos associados a cada produto;
-- Dificuldade em localizar e identificar as Fichas de Dados de Segurança correspondentes aos produtos;
-- Falta de controlo sobre a localização física dos produtos e a sua distribuição pelos diferentes espaços de armazenamento;
-- Dificuldade em identificar relações de incompatibilidade entre produtos armazenados no mesmo espaço;
-- Maior probabilidade de utilização de informação desatualizada ou incompleta.
+- Consulta pouco eficiente dos dados de identificação, propriedades e perigos associados a cada produto;
+- Dificuldade em localizar e consultar as Fichas de Dados de Segurança correspondentes;
+- Falta de uma visão centralizada da localização física e da distribuição dos produtos pelos diferentes espaços de armazenamento;
+- Dificuldade em identificar incompatibilidades documentadas entre produtos presentes no mesmo espaço de armazenamento;
+- Maior probabilidade de utilização de informação desatualizada, incompleta ou inconsistente.
 
-Estas dificuldades representam não só um problema de organização e eficiência, mas também uma preocupação ao nível da segurança. A ausência de informação acessível sobre os perigos e as incompatibilidades dos produtos pode contribuir para práticas inadequadas de armazenamento e manuseamento.
+Estas limitações representam não só um problema de organização e eficiência, mas também uma preocupação ao nível da segurança. A falta de acesso atempado a informação relevante sobre os perigos e as incompatibilidades dos produtos pode dificultar a identificação de situações de armazenamento potencialmente problemáticas.
 
 Deste modo, torna-se importante dispor de uma solução que permita reunir, organizar e consultar esta informação de forma estruturada e acessível.
 
 
 ## 1.3 Solução proposta
 
-O ChemSafe consiste no desenvolvimento de um sistema de informação destinado à gestão centralizada de produtos químicos e da informação associada à sua utilização e armazenamento.
+O ChemSafe consiste no desenvolvimento de um sistema de informação destinado à gestão centralizada de produtos químicos e da informação associada às suas características, perigos e armazenamento.
 
-A solução assenta numa base de dados relacional, responsável por organizar e relacionar os dados dos produtos químicos, os perigos associados, as respetivas Fichas de Dados de Segurança, os locais de armazenamento e as incompatibilidades documentadas.
+A solução assenta numa base de dados relacional, responsável por organizar e relacionar a informação relativa aos produtos químicos, propriedades físico-químicas, classificações de perigo, Fichas de Dados de Segurança, locais de armazenamento e incompatibilidades documentadas.
 
-O sistema permitirá registar, atualizar, pesquisar e consultar produtos químicos, identificar os respetivos perigos e aceder às fichas de segurança disponíveis. Permitirá igualmente acompanhar a distribuição dos produtos pelos diferentes locais de armazenamento e consultar incompatibilidades documentadas entre produtos.
+O sistema permitirá registar, atualizar, pesquisar e consultar produtos químicos, aceder à informação de segurança disponível e acompanhar as quantidades e localizações registadas no inventário. Adicionalmente, procurará identificar situações potencialmente problemáticas através da consulta de incompatibilidades documentadas entre produtos, apresentando alertas informativos ao utilizador, sem bloquear automaticamente as operações.
 
-A aplicação contará com uma interface web desenvolvida em React, procurando proporcionar uma experiência de utilização intuitiva e facilitar o acesso à informação.
+A aplicação contará com uma interface web desenvolvida em React, procurando proporcionar uma experiência de utilização intuitiva e facilitar o acesso às funcionalidades e à informação disponibilizada pelo sistema.
 
 
 ## 1.4 Utilizadores e funcionalidades previstas
 
 O ChemSafe destina-se a utilizadores envolvidos na gestão e utilização de produtos químicos em contexto laboratorial e académico — como alunos, professores, investigadores e técnicos de laboratório —, estruturando-se com base num modelo de controlo de acessos por papéis que distingue dois perfis principais:
 
-Utilizador Comum: Focado na vertente operacional do dia a dia, este utilizador interage com o sistema para efetuar a gestão de contas e perfis (criação de conta e autenticação) e realizar a consulta da biblioteca e de listas pessoais, o que inclui a pesquisa de compostos químicos com perigos associados, o acesso às Fichas de Dados de Segurança (FDS) e a consulta de incompatibilidades. Adicionalmente, é responsável pela gestão do armazenamento, executando a associação direta dos produtos aos respetivos locais físicos para o registo e consulta de inventário e localização.
+Utilizador Comum: 
+- Focado na vertente operacional do dia a dia, este utilizador interage com o sistema na criação de contas e por consequência perfis, podendo realizar a consulta de produtos químicos na biblioteca e criar listas pessoais.
+- Este também pode pesquisar compostos químicos com perigos associados, acessar as Fichas de Dados de Segurança (FDS) e consultar respetivas incompatibilidades. O acesso do Utilizador Comum aos dados do catálogo e do armazenamento é apenas de leitura.
 
-Administrador: Acumula todas as permissões de utilização comum e assume a exclusividade sobre a gestão de contas e papéis e sobre a gestão estrutural do catálogo, que abrange o registo, atualização e remoção de produtos químicos, classificações de perigo GHS, documentação FDS e validação de incompatibilidades químicas. Cabe-lhe também em exclusivo a gestão de locais de armazenamento, assegurando o registo e a organização hierárquica dos espaços físicos da instituição.
-
+Administrador: 
+- Acumula todas as permissões de utilização comum e assume a exclusividade sobre a gestão das diferentes contas do sistema e gestão estrutural do catálogo, à qual abrange o registo, atualização e remoção de produtos químicos, classificações de perigo GHS/CLP, documentação FDS e validação de incompatibilidades químicas.
+- Cabe-lhe também a gestão dos locais de armazenamento, assegurando o registo e a organização hierárquica dos espaços físicos da instituição, bem como a associação dos produtos a esses locais e a atualização dessas associações.
 
 
 
 ## 1.5 Necessidades e objetivos
 
-**Necessidades**
+### Necessidades
 
 O desenvolvimento do ChemSafe procura responder às seguintes necessidades:
-- Centralizar a informação relativa aos produtos químicos;
-- Facilitar o acesso aos dados de identificação, propriedades e perigos;
-- Permitir a consulta das Fichas de Dados de Segurança;
-- Conhecer a localização dos produtos nos diferentes espaços de armazenamento;
-- Identificar incompatibilidades documentadas entre produtos;
-- Melhorar a organização e a fiabilidade da informação disponível.
 
-**Objetivos**
+- Centralizar a informação relativa aos produtos químicos;
+- Facilitar o acesso aos dados de identificação, propriedades físico-químicas e perigos associados;
+- Permitir a consulta das Fichas de Dados de Segurança (FDS);
+- Conhecer a localização e as quantidades registadas dos produtos nos diferentes espaços de armazenamento;
+- Identificar incompatibilidades químicas documentadas entre produtos;
+- Melhorar a organização, consistência e fiabilidade da informação disponível.
+
+### Objetivos
 
 Para responder às necessidades identificadas, o projeto pretende:
-- Conceber e implementar uma base de dados relacional que represente adequadamente as entidades e relações necessárias à gestão da informação;
-- Desenvolver operações de criação, consulta, atualização e remoção dos registos principais;
-- Implementar mecanismos de validação que assegurem a integridade e a consistência dos dados;
-- Permitir a consulta dos perigos e das FDS associados a cada produto;
-- Disponibilizar mecanismos de pesquisa e consulta da localização dos produtos;
-- Permitir identificar incompatibilidades documentadas entre produtos, incluindo aqueles que se encontram associados ao mesmo local de armazenamento;
-- Desenvolver uma interface web intuitiva que facilite a utilização do sistema e o acesso às funcionalidades principais.
 
+- Conceber e implementar uma base de dados relacional que represente adequadamente as entidades e relações necessárias à gestão da informação;
+- Desenvolver operações de criação, consulta, atualização e remoção dos principais registos do sistema;
+- Implementar mecanismos de validação que contribuam para a integridade e consistência dos dados;
+- Permitir a consulta dos dados de identificação, propriedades, perigos e FDS associados a cada produto;
+- Disponibilizar mecanismos de pesquisa e consulta do inventário, incluindo a localização e as quantidades registadas dos produtos;
+- Implementar mecanismos de identificação de incompatibilidades documentadas entre produtos, incluindo situações em que se encontram associados ao mesmo espaço de armazenamento;
+- Desenvolver uma interface web intuitiva que facilite a utilização do sistema e o acesso às suas funcionalidades principais.
+
+### Tabela de rastreabilidade entre necessidades e objetivos
+
+Tabela que estabelece uma correspondência explícita entre necessidades e objetivos.
+
+| N-ID | Necessidade | O-ID |Objetivo associado |
+|---|---|---|---|
+| N01 | Centralização da informação|	O1 |Implementar uma base de dados relacional|
+| N02|	Acesso facilitado à informação química|	O2 | Implementar mecanismos de consulta|
+|N03|	Consulta de informação de segurança|	O3| Disponibilizar perigos e FDS|
+| N04|	Conhecimento do inventário e armazenamento|	O4 | Consultar quantidades e localizações|
+| N05|	Identificação de incompatibilidades|	O5| Implementar mecanismos de identificação e alerta|
+| N06|	Fiabilidade da informação	|O6| Implementar validação e integridade de dados|
 
 ## 1.6 Regras e validações previstas
 
@@ -88,19 +104,7 @@ Adicionalmente, o sistema deverá permitir identificar situações em que produt
 
 O projeto contempla o desenvolvimento de uma aplicação web funcional, suportada por uma base de dados relacional, incluindo as funcionalidades de gestão de produtos químicos, perigos, Fichas de Dados de Segurança, locais de armazenamento, incompatibilidades e contas de utilizador.
 
-**Funcionalidades excluídas do âmbito**
-
-Não fazem parte dos objetivos da versão atual do projeto, podendo ser consideradas em desenvolvimentos futuros:
-
-- Implementação de alertas automáticos relativos à validade ou atualização das FDS;
-- Gestão avançada de stocks e controlo de quantidades;
-- Leitura de códigos de barras ou códigos QR;
-- Integração com sistemas externos de gestão laboratorial;
-- Determinação automática de compatibilidade química através de cálculos ou análise das propriedades dos produtos.
-
-**Restrições tecnológicas**
-
-A interface da aplicação será desenvolvida utilizando React, sendo a informação armazenada numa base de dados relacional MySQL.
+O ChemSafe permite registar e consultar quantidades e localizações, mas não pretende implementar funcionalidades avançadas de movimentação, aprovisionamento, encomendas ou gestão logística.
 
 **Limitações**
 
@@ -110,9 +114,9 @@ O ChemSafe constitui uma ferramenta de apoio à consulta e organização da info
 
 ## 1.8 Glossário
 
-- **Produto químico:** substância ou mistura registada no sistema, identificada através dos respetivos dados de identificação.
+- **Produto químico:** substância pura registada no sistema, identificada através dos respetivos dados de identificação.
 - **Perigo:** característica ou classificação associada a um produto químico que representa um potencial risco para a saúde, segurança ou ambiente.
 - **Ficha de Dados de Segurança (FDS):** documento que reúne informação sobre as propriedades, perigos, medidas de prevenção, manuseamento, armazenamento e procedimentos de emergência relativos a um produto químico.
-- **Incompatibilidade documentada:** relação entre dois produtos químicos cuja combinação ou armazenamento conjunto é identificado como potencialmente perigoso numa fonte documental.
+- **Incompatibilidade:** relação entre dois produtos químicos cuja combinação ou armazenamento conjunto é identificado como potencialmente perigoso numa fonte documental.
 - **Local de armazenamento:** espaço físico destinado ao armazenamento de produtos químicos, podendo representar diferentes níveis de organização, como edifícios, salas, armários ou prateleiras.
 - **Armazenamento:** associação entre um produto químico e um determinado local físico onde este se encontra guardado.
