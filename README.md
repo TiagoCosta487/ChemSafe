@@ -65,26 +65,31 @@ O ChemSafe procura responder a estas dificuldades através de uma plataforma cen
 ## 3. Funcionalidades principais
 
 **Gestão de produtos químicos:**
+
 -Registo e consulta de produtos químicos numa biblioteca centralizada.
 -Organização da informação relativa a cada produto.
 -Consulta de propriedades físico-químicas relevantes.
 
 **Informação de segurança:**
+
 -Registo e consulta de classificações de perigo.
 -Associação de Fichas de Dados de Segurança (FDS) aos produtos.
 -Registo de fontes de informação e respetivas datas de validação, quando aplicável.
 
 **Inventário e armazenamento:**
+
 -Registo das quantidades existentes de cada produto.
 -Associação dos produtos a locais de armazenamento.
 -Consulta da distribuição dos produtos pelo espaço de armazenamento.
 
 **Incompatibilidades e alertas:**
+
 -Registo de incompatibilidades químicas documentadas.
 -Identificação de situações potencialmente problemáticas relacionadas com o armazenamento.
 -Apresentação de alertas informativos, sem bloqueio automático das operações.
 
 **Contas e perfis:**
+
 -Gestão de contas de utilizador.
 -Organização da utilização através de perfis.
 -Possibilidade de criação e gestão de listas individuais por perfil.
