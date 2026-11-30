@@ -216,7 +216,7 @@ Dica de implementação em SQL: Como a relação é não-direcional (se A for in
 |**LocalArmazenamento**| local_ID|	nome|	nome, tipo_local	|local_pai_ID, capacidade_maxima, temperatura_min, temperatura_max, descricao|
 |**Armazenamento**|	armazenamento_ID| (produto_ID, local_ID)|	produto_ID, local_ID, quantidade, unidade, data_registo	|data_validade|
 |**FichaSeguranca**|ficha_ID|	produto_ID, fornecedor, versao, idioma|	produto_ID, versao, fornecedor, idioma, documento, data_emissao|	data_revisao|
-|**Incompatibilidade**| incompatibilidade_ID| (produto_A_ID, produto_B_ID) (composta)|	produto_A_ID, produto_B_ID, motivo, fonte|	data_validacao |
+|**Incompatibilidade**| incompatibilidade_ID| (produto_A_ID, produto_B_ID) (composta)|	produto_A_ID, produto_B_ID, motivo, fonte, data_validacao|	- |
 
 
 # Relações de cardinalidade entre as entidades 
