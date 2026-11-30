@@ -212,11 +212,11 @@ Dica de implementação em SQL: Como a relação é não-direcional (se A for in
 |**Lista**| lista_ID | (conta_ID, nome) (composta) | conta_ID, nome, data_criacao | descricao |
 | **ListaProduto**| (lista_ID, produto_ID) (composta) | (garantido pela PK composta) | lista_ID, produto_ID, data_adicao | - |
 |**Perigo**|	perigo_ID | codigo_H	|codigo_H, classe_perigo, categoria_perigo, descricao	|pictograma_GHS, palavra_sinal|
-|**ProdutoPerigo**|	(produto_ID, perigo_ID) (composta) | (garantido pela PK composta)|	produto_ID, perigo_ID| fonte, data_validacao	|
+|**ProdutoPerigo**|	(produto_ID, perigo_ID) (composta) | (garantido pela PK composta)|	produto_ID, perigo_ID, fonte, data_validacao| -	|
 |**LocalArmazenamento**| local_ID|	nome|	nome, tipo_local	|local_pai_ID, capacidade_maxima, temperatura_min, temperatura_max, descricao|
 |**Armazenamento**|	armazenamento_ID| (produto_ID, local_ID)|	produto_ID, local_ID, quantidade, unidade, data_registo	|data_validade|
 |**FichaSeguranca**|ficha_ID|	produto_ID, fornecedor, versao, idioma|	produto_ID, versao, fornecedor, idioma, documento, data_emissao|	data_revisao|
-|**Incompatibilidade**| incompatibilidade_ID| (produto_A_ID, produto_B_ID) (composta)|	produto_A_ID, produto_B_ID, motivo, fonte, data_validacao|	- |
+|**Incompatibilidade**| incompatibilidade_ID| (produto_A_ID, produto_B_ID) (composta)|	produto_A_ID, produto_B_ID, motivo, fonte|	data_validacao |
 
 
 # Relações de cardinalidade entre as entidades 
