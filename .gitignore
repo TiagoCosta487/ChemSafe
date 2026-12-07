@@ -1,0 +1,20 @@
+﻿# Credenciais e configurações privadas
+.env
+.env.*
+!.env.example
+
+# Dependências e ficheiros gerados
+node_modules/
+dist/
+dist-ssr/
+*.log
+*.local
+
+# Backups privados da base de dados
+database/backup/
+
+# Sistema operativo e editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*

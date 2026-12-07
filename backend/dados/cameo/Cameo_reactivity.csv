@@ -1,0 +1,39 @@
+Compatibility Chart: Summary
+1. ACETONE,1. ACETONE
+2. ETHANOL,"Caution: Explosive,Unstable when heated",2. ETHANOL
+3. SODIUM HYDROXIDE SOLUTION,Incompatible: Generates heat,"Incompatible: Flammable,Generates gas,Generates heat",3. SODIUM HYDROXIDE SOLUTION
+4. METHANOL,"Caution: Explosive,Unstable when heated",Compatible: ,"Incompatible: Flammable,Generates gas,Generates heat",4. METHANOL
+"5. HYDROCHLORIC ACID, SOLUTION",Compatible: ,Caution: Generates heat,"Incompatible: Corrosive,Generates gas,Generates heat,Intense or explosive reaction,Toxic",Caution: Generates heat,"5. HYDROCHLORIC ACID, SOLUTION"
+
+Compatibility Chart: Gas Products
+1. ACETONE,1. ACETONE
+2. ETHANOL,,2. ETHANOL
+3. SODIUM HYDROXIDE SOLUTION,,H2,3. SODIUM HYDROXIDE SOLUTION
+4. METHANOL,,,H2,4. METHANOL
+"5. HYDROCHLORIC ACID, SOLUTION",,,"Acid Fumes,Base Fumes",,"5. HYDROCHLORIC ACID, SOLUTION"
+
+Compatibility Chart: Hazard Codes
+-,-,1,2,3,4,5
+-,-,ACETONE,ETHANOL,SODIUM HYDROXIDE SOLUTION,METHANOL,"HYDROCHLORIC ACID, SOLUTION"
+1,ACETONE
+2,ETHANOL,"E,R2"
+3,SODIUM HYDROXIDE SOLUTION,R1,"F,G,R1"
+4,METHANOL,"E,R2",NR,"F,G,R1"
+5,"HYDROCHLORIC ACID, SOLUTION",NR,R1,"C,G,R1,R3,T",R1
+
+Key to Hazard Codes
+C,Reaction products may be corrosive
+E,Reaction products may be explosive or sensitive to shock or friction
+F,Reaction products may be flammable
+G,Reaction liberates gaseous products and may cause pressurization
+NR,No known hazardous reaction
+R1,Exothermic reaction at ambient temperatures (releases heat)
+R2,Reaction products may be unstable above ambient temperatures
+R3,"Reaction may be particularly intense, violent, or explosive"
+T,Reaction products may be toxic
+-,Empty cells indicate no reaction.
+
+Key to Gas Products
+Acid Fumes,Acid Fumes
+Base Fumes,Base Fumes
+H2,Hydrogen
