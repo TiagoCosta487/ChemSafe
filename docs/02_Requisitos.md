@@ -1,123 +1,133 @@
 # Descrição dos requisitos do ChemSafe
 
-Os requisitos seguintes definem as funcionalidades e as condições que o ChemSafe deverá cumprir na sua versão final. Foram organizados em requisitos funcionais, não funcionais e de integridade, de forma a descrever o comportamento esperado da aplicação e as regras que devem ser respeitadas na gestão da informação.
+## 1. Requisitos funcionais
 
-# Requisitos funcionais
+Os requisitos funcionais descrevem as funcionalidades que o sistema ChemSafe deve disponibilizar aos seus utilizadores. A plataforma contempla dois papéis principais: o utilizador e o administrador. Ambos podem consultar a biblioteca química e utilizar as funcionalidades gerais da aplicação, enquanto o administrador dispõe de permissões adicionais para gerir os dados, as contas e a informação integrada no sistema.
 
-Os requisitos funcionais descrevem as principais operações que o ChemSafe deverá disponibilizar aos seus utilizadores. Abrangem a gestão de contas, a consulta e gestão de produtos químicos, as Fichas de Dados de Segurança, os locais de armazenamento, as incompatibilidades e as listas pessoais.
+| ID | Requisito funcional | Descrição |
+|:---|:---|:---|
+| RF01 | Registo de contas | O sistema deve permitir o registo de novas contas, solicitando email, palavra-passe e nome de utilizador. Após o registo, deve ser criado um perfil associado à conta, sendo atribuído automaticamente o papel de utilizador. |
+| RF02 | Autenticação | O sistema deve permitir que os utilizadores iniciem e terminem sessão através das respetivas credenciais de acesso. |
+| RF03 | Controlo de permissões | O sistema deve distinguir os papéis de utilizador e administrador, restringindo o acesso às operações de gestão às contas com permissões administrativas. |
+| RF04 | Gestão de perfil | O sistema deve permitir que cada utilizador consulte e atualize os dados do seu perfil, incluindo o nome de utilizador, o avatar e o idioma preferencial. |
+| RF05 | Gestão de produtos químicos | O sistema deve permitir ao administrador registar, consultar, atualizar e remover produtos químicos da biblioteca, incluindo os respetivos identificadores e propriedades físico-químicas. O catálogo destina-se ao registo de substâncias puras, não abrangendo misturas. |
+| RF06 | Consulta da biblioteca química | O sistema deve permitir aos utilizadores pesquisar produtos químicos e consultar a respetiva informação, incluindo propriedades físico-químicas e informação complementar proveniente de fontes externas, quando disponível. |
+| RF07 | Gestão de perigos | O sistema deve permitir ao administrador gerir o catálogo de perigos, incluindo códigos H, classes, categorias, descrições, pictogramas GHS e palavras-sinal. |
+| RF08 | Gestão de fichas de segurança | O sistema deve permitir ao administrador registar, consultar, atualizar e remover fichas de dados de segurança (FDS), associando cada documento ao respetivo produto químico. Os utilizadores devem poder consultar e aceder às fichas disponíveis. |
+| RF09 | Gestão de locais de armazenamento | O sistema deve permitir ao administrador registar, consultar, atualizar e remover locais de armazenamento, incluindo a respetiva hierarquia, capacidade, condições ambientais e descrição. Os utilizadores devem poder consultar os locais registados. |
+| RF10 | Gestão de registos de armazenamento | O sistema deve permitir ao administrador registar, consultar, atualizar e remover registos de armazenamento, associando produtos químicos aos respetivos locais e indicando quantidades, unidades e datas relevantes. Os utilizadores devem poder consultar a informação do inventário e a localização dos produtos. |
+| RF11 | Consulta do inventário químico | O sistema deve permitir aos utilizadores consultar o inventário químico, incluindo os produtos armazenados, as respetivas quantidades e os locais onde se encontram registados. |
+| RF12 | Gestão de incompatibilidades | O sistema deve permitir ao administrador registar, consultar, atualizar e remover incompatibilidades entre produtos químicos, indicando o motivo, a fonte documental e a data de validação, quando aplicável. Os utilizadores devem poder consultar as incompatibilidades registadas, distinguindo as que se encontram validadas das que ainda não foram validadas. |
+| RF13 | Gestão de produtos e respetivas associações | O sistema deve permitir ao administrador gerir os produtos químicos e as respetivas associações a perigos, fichas de segurança, incompatibilidades e registos de armazenamento, respeitando as dependências existentes entre os dados. |
+| RF14 | Gestão de contas | O sistema deve permitir ao administrador consultar as contas registadas, alterar os respetivos papéis e remover contas, respeitando as dependências e os dados associados. |
+| RF15 | Gestão do catálogo de perigos | O sistema deve permitir ao administrador manter atualizado o catálogo de perigos, garantindo a identificação dos respetivos códigos H e a informação necessária à sua consulta e associação aos produtos químicos. |
+| RF16 | Associação de perigos a produtos | O sistema deve permitir ao administrador associar perigos aos produtos químicos, registando a respetiva classificação, fonte documental e data de validação. Deve também permitir atualizar e remover essas associações. |
+| RF17 | Alertas de incompatibilidade | O sistema deve gerar alertas informativos quando forem identificadas incompatibilidades validadas entre produtos presentes nos registos de armazenamento. Os alertas devem ter em consideração a quantidade efetivamente armazenada, não considerando como presença física os registos cuja quantidade seja igual a zero. |
+| RF18 | Consulta de locais e armazenamento | O sistema deve permitir aos utilizadores consultar a distribuição dos produtos pelos locais de armazenamento, incluindo as respetivas quantidades, a hierarquia dos locais e as condições ambientais registadas. |
+| RF19 | Gestão de listas pessoais | O sistema deve permitir aos utilizadores criar, consultar, atualizar e remover listas pessoais, incluindo a definição do nome, descrição e cor de cada lista. |
+| RF20 | Gestão dos produtos nas listas | O sistema deve permitir aos utilizadores adicionar produtos químicos às suas listas pessoais, remover produtos e consultar o respetivo conteúdo, impedindo associações duplicadas na mesma lista. |
+| RF21 | Remoção da própria conta | O sistema deve permitir que um utilizador solicite a remoção da sua própria conta, bem como dos dados pessoais e das listas associadas, respeitando as dependências e a integridade dos restantes registos. |
+| RF22 | Gestão de fontes externas | O sistema deve permitir ao administrador gerir a integração de informação proveniente de fontes externas, nomeadamente PubChem, NIST e ECHA, bem como referências documentais relacionadas com o armazenamento seguro. Esta gestão deve incluir, conforme a fonte, pesquisa, importação, validação, atualização e remoção de informação. |
+| RF23 | Consulta de informação externa | O sistema deve permitir aos utilizadores consultar informação complementar previamente integrada no ChemSafe, incluindo propriedades físico-químicas provenientes do NIST, informação regulamentar da ECHA e referências documentais relacionadas com o armazenamento, quando disponíveis. |
 
-O sistema distingue dois papéis: **utilizador comum** e **administrador**. O administrador dispõe de todas as permissões do utilizador comum, acrescidas das operações de gestão. Assim, sempre que a coluna «Papel» indicar «Utilizador», considera-se que a funcionalidade está disponível para ambos os papéis, salvo indicação em contrário.
+## 2. Requisitos não funcionais
 
-| Código (ID) | Descrição | Papel |
-| :--- | :--- | :--- |
-| RF01 | O sistema deve permitir o registo de novas contas, atribuindo-lhes inicialmente o papel de utilizador comum e criando automaticamente o perfil associado. | Utilizador |
-| RF02 | O sistema deve permitir a autenticação e o encerramento de sessão dos utilizadores. | Utilizador |
-| RF03 | O sistema deve distinguir utilizadores comuns de administradores, atribuindo permissões adequadas a cada papel. O administrador deve dispor de todas as permissões do utilizador comum, acrescidas das permissões de gestão. | Utilizador |
-| RF04 | O sistema deve permitir ao utilizador consultar e editar as informações do seu próprio perfil, nomeadamente o nome de utilizador, o avatar e o idioma. | Utilizador |
-| RF05 | O sistema deve permitir aos administradores registar produtos químicos (substâncias puras) na biblioteca, incluindo os respetivos dados de identificação e caracterização. | Administrador |
-| RF06 | O sistema deve permitir a consulta, pesquisa e filtragem dos produtos químicos registados na biblioteca. | Utilizador |
-| RF07 | O sistema deve permitir a consulta das classificações de perigo associadas a cada produto químico. | Utilizador |
-| RF08 | O sistema deve permitir a consulta das Fichas de Dados de Segurança associadas aos produtos químicos e o respetivo registo por parte dos administradores. | Utilizador (consulta); Administrador (registo) |
-| RF09 | O sistema deve permitir a consulta dos locais de armazenamento e da sua organização hierárquica, bem como o respetivo registo, atualização e remoção pelos administradores. | Utilizador (consulta); Administrador (gestão) |
-| RF10 | O sistema deve permitir aos administradores registar, atualizar e remover os registos de armazenamento, incluindo as quantidades de produtos químicos associadas a cada local. | Administrador |
-| RF11 | O sistema deve permitir a consulta da localização e das quantidades registadas de cada produto químico. | Utilizador |
-| RF12 | O sistema deve permitir a consulta das incompatibilidades documentadas entre produtos químicos, identificando o respetivo estado de validação, e o registo de novas incompatibilidades pelos administradores. | Utilizador (consulta); Administrador (registo) |
-| RF13 | O sistema deve permitir aos administradores atualizar e remover produtos químicos, respeitando as relações e dependências existentes na base de dados. | Administrador |
-| RF14 | O sistema deve permitir aos administradores gerir as contas de utilizador, nomeadamente atribuir papéis e remover contas, bem como validar incompatibilidades registadas, preenchendo a respetiva data de validação. | Administrador |
-| RF15 | O sistema deve permitir aos administradores gerir o catálogo de perigos GHS/CLP, incluindo os códigos H, classes, categorias, pictogramas e palavras-sinal. | Administrador |
-| RF16 | O sistema deve permitir aos administradores associar classificações de perigo aos produtos químicos, indicando a respetiva fonte documental e data de validação. | Administrador |
-| RF17 | O sistema deve alertar o utilizador quando um produto for registado ou atualizado num local onde já se encontre armazenado outro produto com o qual exista uma incompatibilidade validada. | Utilizador |
-| RF18 | O sistema deve permitir consultar o inventário químico por local de armazenamento e no seu conjunto, apresentando os produtos e as respetivas quantidades. | Utilizador |
-| RF19 | O sistema deve permitir ao utilizador criar, atualizar e remover listas pessoais de produtos químicos associadas à sua conta. | Utilizador |
-| RF20 | O sistema deve permitir ao utilizador adicionar e remover produtos químicos das suas listas, bem como consultar as listas e o respetivo conteúdo. | Utilizador |
-| RF21 | O sistema deve permitir ao utilizador eliminar a sua própria conta, removendo também o perfil e as listas pessoais associados. | Utilizador |
+Os requisitos não funcionais definem as características de qualidade, segurança, desempenho e utilização que o sistema deve cumprir.
 
-# Requisitos não funcionais
+| ID | Requisito não funcional | Descrição |
+|:---|:---|:---|
+| RNF01 | Suporte multilingue | A interface do sistema deve disponibilizar conteúdos em diferentes idiomas, permitindo ao utilizador selecionar o idioma preferencial entre os disponibilizados pela aplicação. |
+| RNF02 | Segurança das palavras-passe | As palavras-passe devem ser armazenadas sob a forma de hashes, não podendo ser guardadas ou disponibilizadas em texto simples. |
+| RNF03 | Segurança e controlo de acessos | O sistema deve implementar mecanismos de autenticação e autorização no servidor, garantindo que cada utilizador apenas acede aos dados e operações para os quais possui permissões. Os dados pessoais e as listas devem estar protegidos contra o acesso por outras contas não autorizadas. |
+| RNF04 | Consistência das unidades e propriedades físico-químicas | As propriedades físico-químicas devem ser apresentadas com unidades consistentes e devidamente identificadas. Quando os valores dependerem de condições experimentais, estas devem ser indicadas sempre que a informação esteja disponível na fonte. |
+| RNF05 | Usabilidade | A interface deve permitir localizar a informação principal de um produto químico num máximo de três interações, considerando um percurso normal de consulta a partir da área principal da aplicação. |
+| RNF06 | Desempenho | Em condições normais de utilização e para operações comuns, o sistema deve procurar apresentar respostas num período máximo de dois segundos, excluindo operações dependentes do tempo de resposta de serviços externos. |
+| RNF07 | Cópias de segurança | A base de dados deve permitir a realização de cópias de segurança periódicas, de modo a possibilitar a recuperação da informação em caso de perda ou corrupção de dados. |
+| RNF08 | Compatibilidade | A aplicação deve ser compatível com as versões recentes dos principais navegadores, nomeadamente Google Chrome, Mozilla Firefox e Microsoft Edge. |
+| RNF09 | Proteção de dados pessoais | O sistema deve respeitar os princípios aplicáveis do Regulamento Geral sobre a Proteção de Dados (RGPD), nomeadamente no tratamento, acesso, conservação e eliminação de dados pessoais. |
+| RNF10 | Integridade transacional | As operações que envolvam alterações relacionadas em várias tabelas devem preservar a consistência dos dados. Quando uma operação exigir várias alterações dependentes, estas devem ser executadas de forma atómica, evitando estados parcialmente atualizados. |
+| RNF11 | Feedback ao utilizador | O sistema deve apresentar mensagens claras de confirmação ou de erro após a realização de operações, identificando, sempre que possível, a causa de uma falha e a forma de a corrigir. |
 
-Os requisitos não funcionais definem as características de qualidade e as condições de funcionamento que o ChemSafe deverá cumprir, nomeadamente ao nível da segurança, facilidade de utilização, desempenho, proteção dos dados e compatibilidade.
+## 3. Requisitos de integridade
 
-| Código (ID) | Descrição |
-| :--- | :--- |
-| RNF01 | A interface deve disponibilizar suporte a diferentes idiomas, permitindo ao utilizador selecionar o idioma pretendido. |
-| RNF02 | As palavras-passe devem ser armazenadas através de mecanismos de hash seguros, nunca em texto simples. |
-| RNF03 | O acesso às funcionalidades reservadas a administradores deve ser restringido a contas com esse papel. O acesso aos perfis e às listas pessoais deve ser limitado aos respetivos titulares, sendo estas restrições verificadas no servidor e não apenas na interface. |
-| RNF04 | As propriedades físico-químicas devem ser apresentadas com unidades uniformes em todo o sistema (massa molar em g/mol e massa volúmica em g/cm³, a 20 °C e 1 atm). |
-| RNF05 | Um utilizador sem conhecimentos técnicos avançados deve conseguir consultar a localização de um produto em, no máximo, três interações a partir da página inicial. |
-| RNF06 | As operações de pesquisa, consulta e atualização devem apresentar um tempo de resposta não superior a dois segundos, em condições normais de utilização. |
-| RNF07 | Devem ser realizadas cópias de segurança periódicas da base de dados, de modo a permitir a recuperação da informação em caso de falha. |
-| RNF08 | A aplicação deve ser compatível com versões atuais dos navegadores Chrome, Firefox e Edge. |
-| RNF09 | Os dados pessoais dos utilizadores devem ser tratados em conformidade com o Regulamento Geral sobre a Proteção de Dados (RGPD). |
-| RNF10 | As operações que alteram vários registos em simultâneo, como a criação de uma conta e do respetivo perfil ou a remoção de um produto e dos seus registos dependentes, devem ser atómicas, evitando estados inconsistentes na base de dados. |
-| RNF11 | O sistema deve informar o utilizador do resultado de cada operação, apresentando uma confirmação ou uma mensagem de erro com o respetivo motivo. |
+Os requisitos de integridade definem as regras que devem ser respeitadas para garantir a consistência, validade e coerência da informação armazenada e processada pelo ChemSafe.
 
-# Requisitos de integridade
+### 3.1. Integridade de entidade
 
-Os requisitos de integridade definem as regras que devem ser respeitadas pelos dados armazenados no ChemSafe, garantindo a sua validade, consistência e coerência.
+| ID | Requisito de integridade | Descrição |
+|:---|:---|:---|
+| RI01 | Identificação única das entidades | Cada registo das entidades do sistema deve possuir um identificador único, garantindo a sua identificação inequívoca. |
+| RI02 | Unicidade dos identificadores | Os identificadores primários das entidades não podem ser nulos nem repetidos. |
+| RI03 | Identificação das associações | A entidade ListaProduto deve possuir uma chave primária composta pelos atributos (lista_ID, produto_ID). A entidade ProdutoPerigo deve possuir um identificador próprio e único (produtoPerigo_ID). |
 
-Estes requisitos encontram-se divididos em quatro categorias: integridade de entidade, integridade referencial, integridade de domínio e integridade das regras de negócio.
+### 3.2. Integridade referencial
 
-## Requisitos de integridade de entidade
+| ID | Requisito de integridade | Descrição |
+|:---|:---|:---|
+| RI04 | Associação entre conta e perfil | Cada perfil deve estar associado a uma conta existente, não podendo existir mais do que um perfil associado à mesma conta. O processo de registo deve garantir a criação do perfil correspondente. |
+| RI05 | Associação do armazenamento | Cada registo de armazenamento deve referenciar um produto químico e um local de armazenamento existentes. |
+| RI06 | Associação das fichas de segurança | Cada ficha de segurança deve estar associada a um produto químico existente. |
+| RI07 | Associação dos perigos | Cada registo de ProdutoPerigo deve referenciar um produto químico e um perigo existentes. |
+| RI08 | Associação das incompatibilidades | Cada incompatibilidade deve referenciar dois produtos químicos existentes e distintos. |
+| RI09 | Hierarquia dos locais | Cada local que possua um local_pai_ID deve referenciar um local de armazenamento existente. |
+| RI10 | Associação das listas | Cada lista pessoal deve estar associada a uma conta existente. |
+| RI11 | Associação dos produtos às listas | Cada registo de ListaProduto deve referenciar uma lista e um produto químico existentes. |
+| RI12 | Remoção de produtos com dependências | A remoção de um produto químico deve respeitar as dependências existentes noutras entidades. A operação não pode originar referências inválidas ou registos órfãos. Quando existirem dependências que impeçam a eliminação, esta deve ser recusada, podendo o produto ser desativado no catálogo. |
+| RI13 | Remoção de perigos com dependências | Um perigo apenas pode ser removido do catálogo quando não existirem associações em ProdutoPerigo que dependam desse registo. |
+| RI14 | Remoção de locais com dependências | Um local de armazenamento apenas pode ser removido quando não existirem registos de armazenamento nem locais filhos que dependam dele. As referências documentais associadas podem ser eliminadas automaticamente, de acordo com as regras de eliminação definidas na base de dados. |
+| RI15 | Remoção de contas e dados associados | A remoção de uma conta deve contemplar os respetivos dados de perfil, listas pessoais e associações dos produtos às listas, sem afetar os produtos da biblioteca química. A operação deve preservar a integridade referencial. |
+| RI16 | Associação dos dados NIST | Cada registo em ProdutoNIST deve estar associado a um produto químico existente, não podendo existir mais do que um registo principal NIST por produto. |
+| RI17 | Associação das propriedades NIST | Cada propriedade registada em PropriedadeNIST deve referenciar um registo existente em ProdutoNIST. |
+| RI18 | Associação dos dados regulamentares | Cada registo de ProdutoSVHC, ProdutoAutorizacao ou ProdutoRestricao deve estar associado a um produto químico existente. |
+| RI19 | Associação das referências de armazenamento | Cada referência documental registada em ReferenciaArmazenamento deve estar associada a um local de armazenamento existente. |
+| RI20 | Associação dos candidatos PubChem | Cada candidato PubChem deve possuir um identificador próprio e único. Quando um candidato estiver associado a um produto do catálogo, essa associação deve referenciar um produto existente. |
 
-Garantem que cada registo pode ser identificado individualmente.
+### 3.3. Integridade de domínio
 
-| Código (ID) | Descrição |
-| :--- | :--- |
-| RI01 | Cada conta, perfil, produto químico, perigo, local de armazenamento, registo de armazenamento, ficha de segurança, incompatibilidade e lista deve possuir um identificador único. |
-| RI02 | Os identificadores definidos como chaves primárias não podem assumir valores nulos nem repetir-se. |
-| RI03 | As entidades ProdutoPerigo e ListaProduto devem possuir chaves primárias compostas, respetivamente pelos atributos (produto_ID, perigo_ID) e (lista_ID, produto_ID). |
+| ID | Requisito de integridade | Descrição |
+|:---|:---|:---|
+| RI21 | Unicidade do email | O email de cada conta deve ser único, não podendo estar associado a mais do que uma conta. |
+| RI22 | Unicidade dos identificadores químicos | Os identificadores CAS e PubChem, quando preenchidos, devem ser únicos na biblioteca de produtos químicos. |
+| RI23 | Capacidade dos locais | A capacidade máxima de um local de armazenamento, quando indicada, deve ser superior a zero e expressa através de uma unidade identificável. |
+| RI24 | Validade das propriedades físico-químicas | A massa molar deve ser superior a zero. A massa volúmica, quando indicada, também deve apresentar um valor superior a zero. |
+| RI25 | Coerência das temperaturas | A temperatura mínima de um local de armazenamento não pode ser superior à temperatura máxima, quando ambas se encontram indicadas. |
+| RI26 | Coerência das datas das fichas de segurança | A data de revisão de uma ficha de segurança, quando indicada, não pode ser anterior à respetiva data de emissão. |
+| RI27 | Validade dos domínios predefinidos | Os atributos definidos com domínios restritos devem respeitar os valores permitidos. Os papéis das contas e os estados físicos dos produtos devem corresponder aos valores definidos na base de dados. Os restantes campos de texto devem respeitar os valores e formatos aceites pela aplicação, quando existirem restrições específicas. |
+| RI28 | Unicidade do perfil | Cada conta pode possuir, no máximo, um perfil associado. |
+| RI29 | Coerência das datas de armazenamento | A data de validade de um registo de armazenamento, quando indicada, não pode ser anterior à data de registo. |
+| RI30 | Validade das propriedades NIST | Os valores e unidades das propriedades físico-químicas importadas devem ser registados de acordo com a informação disponibilizada pela fonte, evitando a atribuição de unidades ou condições experimentais não documentadas. |
+| RI31 | Unicidade dos dados NIST | Cada produto deve possuir, no máximo, um registo principal em ProdutoNIST. As propriedades associadas devem ser identificadas através dos respetivos identificadores e referências. |
+| RI32 | Unicidade dos dados regulamentares | Não devem ser introduzidos registos regulamentares duplicados para a mesma combinação de produto e identificador regulamentar, respeitando as restrições de unicidade definidas nas tabelas correspondentes. |
+| RI33 | Validade dos candidatos PubChem | Os candidatos PubChem devem respeitar os estados permitidos: pendente, aceite ou rejeitado. A aprovação ou rejeição deve corresponder a uma decisão administrativa registada. |
 
-## Requisitos de integridade referencial
+### 3.4. Integridade das regras de negócio
 
-Garantem que as relações entre as diferentes entidades são respeitadas.
+| ID | Requisito de integridade | Descrição |
+|:---|:---|:---|
+| RI34 | Proibição de incompatibilidades próprias | Um produto químico não pode ser declarado incompatível consigo próprio. |
+| RI35 | Unicidade das incompatibilidades | A mesma incompatibilidade não pode ser registada mais do que uma vez, independentemente da ordem dos produtos envolvidos. Os identificadores devem ser normalizados de modo a garantir produto_A_ID inferior a produto_B_ID. |
+| RI36 | Identificação da fonte documental | Cada incompatibilidade registada deve possuir uma fonte documental que sustente a informação introduzida. |
+| RI37 | Validação das incompatibilidades | Apenas as incompatibilidades que possuam uma data de validação devem ser consideradas confirmadas para efeitos de alertas. As restantes devem permanecer identificadas como não validadas. |
+| RI38 | Validação das associações de perigo | Cada associação entre um produto químico e um perigo deve possuir uma fonte documental e uma data de validação. |
+| RI39 | Unicidade das fichas de segurança | Não podem existir fichas de segurança duplicadas para a mesma combinação de produto químico, fornecedor, versão e idioma. |
+| RI40 | Validade das quantidades de armazenamento | A quantidade registada para um produto num determinado local deve ser igual ou superior a zero. Uma quantidade igual a zero é válida e representa um produto esgotado naquele local. |
+| RI41 | Coerência da hierarquia dos locais | Um local não pode ser definido como seu próprio local pai, nem pode ser associado a um dos seus descendentes, evitando a criação de ciclos na hierarquia. |
+| RI42 | Natureza dos produtos químicos | A biblioteca do ChemSafe destina-se ao registo de substâncias químicas puras, não devendo ser utilizadas misturas como registos de produtos químicos. |
+| RI43 | Unicidade dos códigos H | Cada código H deve ser único no catálogo de perigos, não podendo existir mais do que um registo com o mesmo código. |
+| RI44 | Unicidade dos nomes das listas | Uma conta não pode possuir duas listas com o mesmo nome. A unicidade é garantida por conta, permitindo que diferentes contas utilizem nomes iguais nas respetivas listas. |
+| RI45 | Unicidade dos candidatos PubChem | O mesmo identificador PubChem (pubchem_CID) não pode originar mais do que um candidato na tabela CandidatoPubChem. |
+| RI46 | Controlo da validação dos candidatos | Apenas candidatos com estado pendente podem ser aprovados ou rejeitados. Cada decisão deve registar o administrador responsável e a respetiva data. |
+| RI47 | Coerência dos registos de armazenamento | Não podem existir dois registos de armazenamento para a mesma combinação de produto químico e local. A alteração de um registo deve respeitar esta restrição. |
+| RI48 | Coerência das referências documentais | As referências de armazenamento devem identificar a entidade responsável, o título, o endereço da fonte e a recomendação correspondente, mantendo a data de consulta. |
 
-| Código (ID) | Descrição |
-| :--- | :--- |
-| RI04 | Cada perfil deve estar obrigatoriamente associado a uma conta existente. |
-| RI05 | Cada registo de armazenamento deve referenciar um produto químico e um local de armazenamento existentes. |
-| RI06 | Cada ficha de segurança deve estar associada a um produto químico existente. |
-| RI07 | Cada associação entre produto químico e perigo deve referenciar registos existentes em ambas as entidades. |
-| RI08 | Cada incompatibilidade deve referenciar dois produtos químicos existentes. |
-| RI09 | Um local de armazenamento subordinado deve referenciar um local pai existente, quando aplicável. |
-| RI10 | Cada lista deve estar obrigatoriamente associada a uma conta existente. |
-| RI11 | Cada associação entre lista e produto químico deve referenciar uma lista e um produto químico existentes. |
-| RI12 | Um produto químico com registos de armazenamento não pode ser removido. A sua remoção deve também considerar as associações a perigos, as fichas de segurança, as incompatibilidades em que intervém e as entradas nas listas, evitando a existência de registos dependentes sem correspondência. |
-| RI13 | Um perigo associado a pelo menos um produto químico não pode ser removido. |
-| RI14 | Um local de armazenamento com registos de armazenamento ou com locais subordinados não pode ser removido. |
-| RI15 | A eliminação de uma conta implica a eliminação do respetivo perfil, das suas listas e das entradas dessas listas. |
+## 4. Considerações sobre a implementação
 
-## Requisitos de integridade de domínio
+Os requisitos apresentados definem o comportamento pretendido para a versão final do ChemSafe. A sua concretização pode envolver restrições da base de dados, validações no backend ou mecanismos disponibilizados pela interface.
 
-Garantem que os valores introduzidos correspondem aos tipos e intervalos de dados admissíveis.
+As restrições de integridade referencial, unicidade, valores permitidos e outras condições definidas diretamente no esquema SQL devem ser respeitadas pela aplicação. As regras que não estejam integralmente garantidas pela base de dados devem ser verificadas pelo backend antes da execução das operações correspondentes.
 
-| Código (ID) | Descrição |
-| :--- | :--- |
-| RI16 | O endereço de email de cada conta deve ser único. |
-| RI17 | O número CAS e o identificador PubChem, quando preenchidos, não devem estar associados a registos duplicados. |
-| RI18 | A capacidade máxima de um local de armazenamento, quando preenchida, deve assumir um valor superior a zero. |
-| RI19 | Os valores de massa molar e massa volúmica, quando preenchidos, devem ser superiores a zero. |
-| RI20 | A temperatura mínima de um local não pode ser superior à respetiva temperatura máxima, quando ambas estão definidas. |
-| RI21 | A data de revisão de uma ficha de segurança não pode anteceder a respetiva data de emissão. |
-| RI22 | Os campos relativos aos papéis de utilizador, estados físicos, idiomas, palavras-sinal, pictogramas GHS, tipos de local e unidades de quantidade devem respeitar os valores previamente definidos pelo sistema. |
-| RI23 | Cada conta só pode ter um perfil associado. |
-| RI24 | A data de validade de um registo de armazenamento não pode anteceder a respetiva data de registo, quando ambas estão preenchidas. |
+A integração de informação externa deve preservar a identificação da fonte e os dados de origem, permitindo distinguir a informação importada daquela que é introduzida ou validada administrativamente.
 
-## Requisitos de integridade das regras de negócio
+A gestão de candidatos do PubChem deve manter o processo de aprovação administrativa antes da integração dos respetivos dados no catálogo principal. Os dados do NIST e da ECHA devem ser associados aos produtos correspondentes, respeitando as estruturas específicas de cada fonte.
 
-Envolvem a coerência da informação relativa à gestão e à segurança química.
-
-| Código (ID) | Descrição |
-| :--- | :--- |
-| RI25 | Um produto químico não pode ser associado a si próprio numa incompatibilidade. |
-| RI26 | Uma mesma incompatibilidade não pode ser registada mais do que uma vez, independentemente da ordem dos produtos associados. |
-| RI27 | Cada incompatibilidade registada deve possuir obrigatoriamente uma fonte documental que sustente a informação apresentada. |
-| RI28 | Apenas as incompatibilidades com data de validação preenchida devem ser apresentadas como informação confirmada pelo sistema. |
-| RI29 | Cada associação entre um produto químico e uma classificação de perigo deve possuir fundamentação documental e uma data de validação. |
-| RI30 | Um produto químico não pode ter duas fichas de segurança com o mesmo fornecedor, versão e idioma. |
-| RI31 | A quantidade registada para um produto num determinado local não pode ser negativa, sendo o valor zero admissível para indicar esgotamento. |
-| RI32 | Um local de armazenamento não pode ser o seu próprio local pai, nem descendente de si próprio. |
-| RI33 | Apenas podem ser registadas substâncias puras, de composição fixa e bem definida, ficando excluídas as misturas (por exemplo, ar, lixívia ou soluções de etanol). |
-| RI34 | O catálogo de perigos não pode conter duas entradas com a mesma combinação de código H, classe e categoria de perigo. |
-| RI35 | O nome de uma lista deve ser único dentro da mesma conta. |
-
-
-
+Por último, os alertas de incompatibilidade têm caráter informativo e não devem impedir automaticamente o registo ou a atualização de operações de armazenamento. Para a sua geração, devem ser consideradas as incompatibilidades validadas e os produtos cuja quantidade registada seja superior a zero.

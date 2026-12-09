@@ -27,10 +27,8 @@ A tabela seguinte apresenta os principais casos de uso identificados para o Chem
 | UC11 | Gerir fichas de dados de segurança | Administrador | Permite registar, atualizar e remover fichas de dados de segurança (FDS). |
 | UC12 | Gerir incompatibilidades | Administrador | Permite registar, consultar e remover incompatibilidades entre produtos químicos. |
 | UC13 | Gerir locais de armazenamento | Administrador | Permite definir e gerir os locais e respetiva organização hierárquica. |
-| UC14 | Gerir candidatos PubChem | Administrador | Permite consultar, validar, aceitar ou rejeitar produtos identificados através do PubChem. |
-| UC15 | Gerir dados provenientes do NIST | Administrador | Permite importar e atualizar propriedades físico-químicas provenientes do NIST. |
-| UC16 | Gerir dados regulamentares da ECHA | Administrador | Permite importar e atualizar informação regulamentar proveniente da ECHA. |
-| UC17 | Gerir referências de armazenamento | Administrador | Permite gerir referências e recomendações associadas aos locais de armazenamento. |
+| UC14 | Gerir fontes externas | Administrador | Permite ao administrador gerir a integração de informação proveniente de fontes externas, incluindo pesquisa, consulta, importação, validação e atualização de dados relevantes para o ChemSafe. |
+
 
 ## 3. Desenvolvimento dos casos de uso principais
 
@@ -188,77 +186,16 @@ Os restantes casos de uso correspondem a funcionalidades complementares, como a 
 - O sistema impede que um local seja associado a si próprio ou que sejam criados ciclos na hierarquia.
 - A remoção de um local tem de respeitar os registos de armazenamento e as referências que lhe estejam associados.
 
-### UC14 — Gerir candidatos PubChem
+### UC14 — Gerir fontes externas
 
 **Ator principal:** Administrador
 
-**Objetivo:** Permitir a validação de informação sobre produtos químicos obtida através do PubChem antes da sua integração no catálogo.
+**Descrição:** Permite ao administrador gerir a integração de informação proveniente de fontes externas, nomeadamente PubChem, NIST e ECHA, bem como referências documentais relacionadas com o armazenamento seguro de produtos químicos. Inclui a pesquisa e consulta de informação, a importação e atualização de dados e a validação de novos registos antes da sua integração no catálogo do ChemSafe.
 
-**Pré-condições:**
-- O administrador tem sessão iniciada.
-- Existe informação obtida através da pesquisa ou importação de dados do PubChem.
+**Pré-condições:** O administrador tem sessão iniciada e dispõe das permissões necessárias.
 
-**Fluxo principal:**
-1. O administrador acede à área de candidatos PubChem.
-2. Consulta os candidatos pendentes de validação.
-3. Seleciona um candidato e analisa os dados disponíveis.
-4. Decide aceitar ou rejeitar o candidato.
-5. Se aceitar, o sistema cria o respetivo produto no catálogo e regista a ligação entre ambos.
-6. Se rejeitar, o sistema guarda a decisão e, opcionalmente, o motivo da rejeição.
+**Pós-condições:** A informação selecionada é registada ou atualizada na base de dados, mantendo a respetiva fonte e informação de validação.
 
-**Pós-condições:**
-- O candidato fica com o estado de validação atualizado.
-- Os candidatos aceites passam a estar representados no catálogo de produtos químicos.
-
-**Alternativas:**
-- O administrador pode consultar candidatos anteriormente analisados.
-- O sistema impede a duplicação de candidatos com o mesmo identificador PubChem.
-
-### UC15 — Gerir dados provenientes do NIST
-
-**Ator principal:** Administrador
-
-**Objetivo:** Permitir a integração e atualização de propriedades físico-químicas provenientes do NIST.
-
-**Pré-condições:**
-- O administrador tem sessão iniciada.
-- O produto correspondente encontra-se registado no catálogo.
-
-**Fluxo principal:**
-1. O administrador acede à área de gestão de dados NIST.
-2. Consulta ou importa os dados disponíveis para um produto.
-3. O sistema processa a informação e associa-a ao respetivo produto.
-4. O administrador verifica os dados importados.
-5. O sistema guarda a informação e os respetivos elementos de referência, como a fonte e a data de consulta.
-
-**Pós-condições:**
-- Os dados provenientes do NIST ficam associados ao produto.
-- A informação fica disponível para consulta na ficha do produto.
-
-**Alternativa:** Caso não seja possível obter ou associar informação, o sistema informa o administrador e não cria uma associação inválida.
-
-### UC16 — Gerir dados regulamentares da ECHA
-
-**Ator principal:** Administrador
-
-**Objetivo:** Permitir a integração e atualização de informação regulamentar proveniente da ECHA.
-
-**Pré-condições:**
-- O administrador tem sessão iniciada.
-- O produto correspondente encontra-se registado no catálogo.
-
-**Fluxo principal:**
-1. O administrador acede à área de gestão de dados regulamentares.
-2. Consulta ou importa a informação disponível na ECHA.
-3. O sistema processa os dados e associa-os ao produto correspondente.
-4. O administrador verifica a informação importada.
-5. O sistema guarda os registos regulamentares e as respetivas fontes e datas de validação.
-
-**Pós-condições:**
-- A informação regulamentar fica associada ao produto.
-- Os dados ficam disponíveis para consulta na ficha do produto.
-
-**Alternativa:** Caso não seja possível identificar ou associar corretamente a substância, o sistema informa o administrador e não regista uma associação inválida.
 
 ## 4. Justificação da seleção
 
@@ -271,6 +208,6 @@ A seleção procura abranger diferentes dimensões do sistema:
 - **Gestão do inventário (UC07 e UC13):** representa a componente operacional do sistema, permitindo organizar os locais e controlar os produtos armazenados.
 - **Manutenção do catálogo (UC09):** assegura a gestão dos produtos químicos que constituem a base de informação do sistema.
 - **Prevenção de riscos (UC12):** corresponde a uma das funcionalidades centrais do ChemSafe, permitindo identificar relações de incompatibilidade e apresentar alertas relevantes.
-- **Integração de informação externa (UC14, UC15 e UC16):** demonstra como o sistema incorpora informação de fontes científicas e regulamentares, distinguindo a validação de candidatos PubChem da gestão de dados provenientes do NIST e da ECHA.
+- **Integração de informação externa (UC14):** demonstra como o sistema incorpora informação de fontes científicas e regulamentares.
 
 Os restantes casos de uso continuam identificados na tabela geral por serem necessários ao funcionamento do sistema, mas não justificam um desenvolvimento textual tão extenso, uma vez que correspondem a operações mais simples ou complementares.

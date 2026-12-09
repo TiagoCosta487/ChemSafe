@@ -2,14 +2,24 @@
 
 ## 1. Introdução às classes do ChemSafe
 
-As classes representam os principais elementos que constituem o sistema ChemSafe, definindo os seus atributos e as operações associadas. Cada classe agrupa informação relacionada com uma determinada funcionalidade do sistema, permitindo organizar a sua estrutura de forma modular.
+O diagrama de classes representa, numa perspetiva orientada a objetos, os principais conceitos do ChemSafe, os seus atributos, as operações relevantes e as relações estabelecidas entre eles. Cada classe agrupa informação e responsabilidades relacionadas com uma determinada área funcional do sistema.
 
-Para cada classe são identificados os principais atributos, métodos e relações com as restantes classes, incluindo as respetivas multiplicidades. Esta representação permite estabelecer uma ligação entre os requisitos funcionais do ChemSafe, a estrutura da base de dados e a implementação do sistema.
+Este modelo é conceptual e complementa, mas não substitui, o modelo entidade-relação nem o esquema físico da base de dados. Por esse motivo, as dependências entre classes são representadas através de associações e multiplicidades, em vez de se reproduzirem sistematicamente as chaves estrangeiras utilizadas na implementação relacional.
 
-- **Atributos:** representam a informação armazenada por cada objeto.
-- **Métodos:** representam as operações associadas a cada classe.
-- **Relações:** representam as ligações estabelecidas entre diferentes classes.
-- **Multiplicidade:** indica o número de instâncias que podem estar associadas numa relação.
+Para cada classe são identificados os principais atributos, operações e relações. Os nomes e tipos apresentados descrevem o domínio da aplicação e não implicam que cada operação corresponda a um método literal de uma classe JavaScript/React ou a uma função SQL.
+
+- **Atributos:** representam as características ou informação associada a cada objeto.
+- **Operações:** representam comportamentos ou responsabilidades conceptualmente associados à classe.
+- **Associações:** representam as relações entre instâncias de diferentes classes.
+- **Multiplicidade:** indica quantas instâncias podem participar numa relação.
+
+### 1.1. Convenções de modelação
+
+- Os identificadores podem ser mencionados na descrição das classes, mas não são assinalados como `PK` ou `FK` no diagrama conceptual.
+- As referências a outras classes são representadas por associações, e não pela repetição de atributos de chave estrangeira.
+- `ListaProduto`, `ProdutoPerigo` e `Armazenamento` são modelados como classes associativas/de ligação, uma vez que representam relações que possuem atributos próprios.
+- As restrições específicas da base de dados, como `PRIMARY KEY`, `FOREIGN KEY`, `UNIQUE` e `NOT NULL`, pertencem sobretudo ao modelo relacional e ao diagrama físico. Só devem surgir no diagrama de classes quando forem relevantes como regra do domínio.
+- Os tipos são apresentados de forma conceptual e uniforme. Tipos próprios de implementação SQL ou JavaScript podem ser detalhados na documentação da base de dados e do código.
 
 As multiplicidades utilizadas são:
 
@@ -51,16 +61,16 @@ O modelo do ChemSafe contempla 18 classes, divididas entre 11 classes principais
 
 Representa uma conta de acesso ao ChemSafe, incluindo os dados de autenticação e o papel atribuído ao utilizador.
 
-| Atributo / Método | Tipo | Descrição |
+| Atributo / Operação | Tipo | Descrição |
 |---|---|---|
-| `conta_ID` | Integer (PK) | Identificador único da conta. |
-| `email` | String (UNIQUE) | Endereço de correio eletrónico. |
+| `conta_ID` | Integer | Identificador único da conta. |
+| `email` | String | Endereço de correio eletrónico. |
 | `password_hash` | String | Hash da palavra-passe. |
 | `papel` | Enum | Define se a conta pertence a um utilizador ou administrador. |
 | `data_criacao` | DateTime | Data de criação da conta. |
 | `registarConta()` | Boolean | Cria uma nova conta. |
 | `iniciarSessao()` | Boolean | Valida as credenciais de acesso. |
-| `terminarSessao()` | Void | Termina a sessão atual. |
+| `terminarSessao()` | void | Termina a sessão atual. |
 | `alterarPapel()` | Boolean | Altera o papel atribuído à conta. |
 
 **Relações:**
@@ -71,10 +81,9 @@ Representa uma conta de acesso ao ChemSafe, incluindo os dados de autenticação
 
 Representa os dados de identificação e personalização associados a uma conta.
 
-| Atributo / Método | Tipo | Descrição |
+| Atributo / Operação | Tipo | Descrição |
 |---|---|---|
-| `perfil_ID` | Integer (PK) | Identificador único do perfil. |
-| `conta_ID` | Integer (FK, UNIQUE) | Identificador da conta associada. |
+| `perfil_ID` | Integer | Identificador único do perfil. |
 | `nome_utilizador` | String | Nome apresentado no sistema. |
 | `avatar` | String | Referência ao avatar do perfil (opcional). |
 | `idioma` | String | Preferência de idioma da interface. |
@@ -89,22 +98,22 @@ Representa os dados de identificação e personalização associados a uma conta
 
 Representa uma substância química, elemento ou composto registado no catálogo geral do ChemSafe.
 
-| Atributo / Método | Tipo | Descrição |
+| Atributo / Operação | Tipo | Descrição |
 |---|---|---|
-| `produto_ID` | Integer (PK) | Identificador único do produto. |
+| `produto_ID` | Integer | Identificador único do produto. |
 | `nome_comum` | String | Nome comum do composto. |
 | `nome_IUPAC` | String | Nome segundo a nomenclatura IUPAC (opcional). |
-| `CAS` | String (UNIQUE) | Número de registo CAS, quando disponível. |
-| `pubchem_ID` | Integer (UNIQUE) | Identificador do composto no PubChem, quando disponível. |
+| `CAS` | String | Número de registo CAS, quando disponível. |
+| `pubchem_ID` | Integer | Identificador do composto no PubChem, quando disponível. |
 | `formula_quimica` | String | Fórmula química do composto. |
 | `massa_molar` | Decimal | Massa molar do composto. |
 | `massa_volumica` | Decimal | Massa volúmica do composto, quando conhecida. |
 | `estado_fisico` | Enum | Estado físico: sólido, líquido ou gasoso. |
 | `ativo` | Boolean | Indica se o produto está disponível no catálogo. |
-| `consultarPropriedades()` | Object | Disponibiliza as propriedades físico-químicas. |
-| `consultarPerigos()` | List | Obtém as classificações de perigo associadas. |
-| `consultarFichasSeguranca()` | List | Obtém as fichas de segurança associadas. |
-| `consultarIncompatibilidades()` | List | Obtém as incompatibilidades registadas. |
+| `consultarPropriedades()` | Objeto estruturado | Disponibiliza as propriedades físico-químicas. |
+| `consultarPerigos()` | Lista | Obtém as classificações de perigo associadas. |
+| `consultarFichasSeguranca()` | Lista | Obtém as fichas de segurança associadas. |
+| `consultarIncompatibilidades()` | Lista | Obtém as incompatibilidades registadas. |
 | `atualizarProduto()` | Boolean | Atualiza os dados do produto. |
 | `desativarProduto()` | Boolean | Desativa o produto sem eliminar necessariamente o registo. |
 
@@ -117,10 +126,9 @@ Representa uma substância química, elemento ou composto registado no catálogo
 
 Representa uma lista pessoal criada por uma conta, permitindo organizar produtos químicos existentes no catálogo.
 
-| Atributo / Método | Tipo | Descrição |
+| Atributo / Operação | Tipo | Descrição |
 |---|---|---|
-| `lista_ID` | Integer (PK) | Identificador único da lista. |
-| `conta_ID` | Integer (FK) | Identificador da conta proprietária. |
+| `lista_ID` | Integer | Identificador único da lista. |
 | `nome` | String | Nome atribuído à lista. |
 | `descricao` | Text | Descrição ou finalidade da lista (opcional). |
 | `data_criacao` | DateTime | Data de criação da lista. |
@@ -137,12 +145,10 @@ Representa uma lista pessoal criada por uma conta, permitindo organizar produtos
 
 ### 3.5. ListaProduto
 
-Representa a associação entre uma lista pessoal e um produto químico, estabelecendo uma relação muitos-para-muitos.
+Representa a associação entre uma lista pessoal e um produto químico. É uma classe associativa/de ligação que materializa a relação muitos-para-muitos e permite registar informação própria da associação, como a data de adição.
 
-| Atributo / Método | Tipo | Descrição |
+| Atributo / Operação | Tipo | Descrição |
 |---|---|---|
-| `lista_ID` | Integer (PK, FK) | Identificador da lista associada. |
-| `produto_ID` | Integer (PK, FK) | Identificador do produto associado. |
 | `data_adicao` | DateTime | Data de adição do produto à lista. |
 | `associarProduto()` | Boolean | Cria uma associação entre produto e lista. |
 | `removerAssociacao()` | Boolean | Remove a associação existente. |
@@ -155,30 +161,28 @@ Representa a associação entre uma lista pessoal e um produto químico, estabel
 
 Representa uma classificação de perigo incluída no sistema GHS/CLP, armazenando o respetivo código e informação descritiva.
 
-| Atributo / Método | Tipo | Descrição |
+| Atributo / Operação | Tipo | Descrição |
 |---|---|---|
-| `perigo_ID` | Integer (PK) | Identificador único do perigo. |
-| `codigo_H` | String (UNIQUE) | Código H associado ao perigo. |
+| `perigo_ID` | Integer | Identificador único do perigo. |
+| `codigo_H` | String | Código H associado ao perigo. |
 | `classe_perigo` | String | Classe geral de perigo. |
 | `categoria_perigo` | String | Categoria associada à classe. |
 | `pictograma_GHS` | String | Referência ao pictograma aplicável (opcional). |
 | `palavra_sinal` | String | Palavra de sinalização, quando aplicável. |
 | `descricao` | Text | Descrição da classificação de perigo. |
 | `consultarDescricao()` | String | Disponibiliza a descrição do perigo. |
-| `consultarProdutosAssociados()` | List | Obtém os produtos associados. |
+| `consultarProdutosAssociados()` | Lista | Obtém os produtos associados. |
 
 **Relação:**
 - Um perigo pode estar associado a vários registos de classificação de produtos através de `ProdutoPerigo`.
 
 ### 3.7. ProdutoPerigo
 
-Representa a associação entre um produto químico e uma classificação de perigo, permitindo guardar informação sobre a classificação e a respetiva fonte documental.
+Representa a associação entre um produto químico e uma classificação de perigo. É uma classe associativa/de ligação porque a relação possui informação própria, nomeadamente o tipo de classificação, a fonte documental e o respetivo período de validade.
 
-| Atributo / Método | Tipo | Descrição |
+| Atributo / Operação | Tipo | Descrição |
 |---|---|---|
-| `produtoPerigo_ID` | BigInt (PK) | Identificador único da associação. |
-| `produto_ID` | Integer (FK) | Identificador do produto químico. |
-| `perigo_ID` | Integer (FK) | Identificador da classificação de perigo. |
+| `produtoPerigo_ID` | BigInt | Identificador único da associação. |
 | `classe_perigo` | String | Classe de perigo específica do registo (opcional). |
 | `categoria_perigo` | String | Categoria de perigo específica do registo (opcional). |
 | `tipo_classificacao` | String | Tipo de classificação, por exemplo, harmonizada ou outra. |
@@ -198,19 +202,18 @@ Representa a associação entre um produto químico e uma classificação de per
 
 Representa um local físico destinado ao armazenamento de produtos químicos, permitindo definir as suas características e uma possível hierarquia entre locais.
 
-| Atributo / Método | Tipo | Descrição |
+| Atributo / Operação | Tipo | Descrição |
 |---|---|---|
-| `local_ID` | Integer (PK) | Identificador único do local. |
-| `nome` | String (UNIQUE) | Nome do local de armazenamento. |
+| `local_ID` | Integer | Identificador único do local. |
+| `nome` | String | Nome do local de armazenamento. |
 | `tipo_local` | String | Tipo de local, como armazém, sala ou armário. |
 | `capacidade_maxima` | Decimal | Capacidade máxima definida (opcional). |
 | `unidade_capacidade` | String | Unidade utilizada para representar a capacidade (opcional). |
 | `temperatura_min` | Decimal | Limite mínimo de temperatura (opcional). |
 | `temperatura_max` | Decimal | Limite máximo de temperatura (opcional). |
 | `descricao` | Text | Informação adicional relativa ao local (opcional). |
-| `local_pai_ID` | Integer (FK) | Referência ao local hierarquicamente superior (opcional). |
 | `consultarCapacidade()` | Decimal | Consulta a capacidade máxima definida. |
-| `consultarConteudo()` | List | Obtém os registos de armazenamento associados. |
+| `consultarConteudo()` | Lista | Obtém os registos de armazenamento associados. |
 | `associarLocalPai()` | Boolean | Define o local hierarquicamente superior. |
 | `atualizarLocal()` | Boolean | Atualiza as características do local. |
 
@@ -222,13 +225,11 @@ Representa um local físico destinado ao armazenamento de produtos químicos, pe
 
 ### 3.9. Armazenamento
 
-Representa um registo da presença de determinado produto químico num local físico, incluindo a quantidade e a informação temporal associada.
+Representa a presença de determinado produto químico num local físico. É uma classe associativa/de ligação com atributos próprios, como a quantidade, a unidade e as datas associadas ao registo.
 
-| Atributo / Método | Tipo | Descrição |
+| Atributo / Operação | Tipo | Descrição |
 |---|---|---|
-| `armazenamento_ID` | Integer (PK) | Identificador único do registo. |
-| `produto_ID` | Integer (FK) | Identificador do produto armazenado. |
-| `local_ID` | Integer (FK) | Identificador do local de armazenamento. |
+| `armazenamento_ID` | Integer | Identificador único do registo. |
 | `quantidade` | Decimal | Quantidade registada do produto. |
 | `unidade` | String | Unidade utilizada para representar a quantidade. |
 | `data_registo` | DateTime | Data de criação do registo. |
@@ -240,23 +241,22 @@ Representa um registo da presença de determinado produto químico num local fí
 
 **Relações:**
 - Cada registo corresponde a um único produto químico e a um único local.
-- Um produto e um local podem estar associados a vários registos, respeitando a restrição de unicidade do par produto/local.
+- Um produto e um local podem estar associados a registos de armazenamento. A eventual regra que impede mais do que um registo para o mesmo par produto/local deve ser confirmada no esquema SQL antes de ser apresentada como restrição efetivamente aplicada.
 
 ### 3.10. FichaSeguranca
 
 Representa uma Ficha de Dados de Segurança (FDS) associada a um produto químico, permitindo armazenar diferentes versões e idiomas.
 
-| Atributo / Método | Tipo | Descrição |
+| Atributo / Operação | Tipo | Descrição |
 |---|---|---|
-| `ficha_ID` | Integer (PK) | Identificador único da ficha. |
-| `produto_ID` | Integer (FK) | Identificador do produto associado. |
+| `ficha_ID` | Integer | Identificador único da ficha. |
 | `versao` | String | Identificação da versão da ficha. |
 | `data_emissao` | Date | Data de emissão da ficha. |
 | `data_revisao` | Date | Data da última revisão (opcional). |
 | `idioma` | String | Idioma em que a ficha está disponível. |
 | `fornecedor` | String | Entidade responsável pela ficha. |
 | `documento` | String | Localização ou referência do ficheiro. |
-| `acederDocumento()` | File / String | Permite consultar o documento. |
+| `acederDocumento()` | String | Permite consultar o documento. |
 | `atualizarFicha()` | Boolean | Atualiza a informação ou o documento. |
 | `eliminarFicha()` | Boolean | Remove uma ficha do sistema. |
 
@@ -268,11 +268,9 @@ Representa uma Ficha de Dados de Segurança (FDS) associada a um produto químic
 
 Representa uma incompatibilidade registada entre dois produtos químicos, permitindo documentar a respetiva justificação e fonte.
 
-| Atributo / Método | Tipo | Descrição |
+| Atributo / Operação | Tipo | Descrição |
 |---|---|---|
-| `incompatibilidade_ID` | Integer (PK) | Identificador único da incompatibilidade. |
-| `produto_A_ID` | Integer (FK) | Identificador do primeiro produto. |
-| `produto_B_ID` | Integer (FK) | Identificador do segundo produto. |
+| `incompatibilidade_ID` | Integer | Identificador único da incompatibilidade. |
 | `motivo` | Text | Justificação da incompatibilidade. |
 | `fonte` | String | Referência documental que sustenta o registo. |
 | `data_validacao` | Date | Data de validação (opcional). |
@@ -280,8 +278,9 @@ Representa uma incompatibilidade registada entre dois produtos químicos, permit
 | `atualizarIncompatibilidade()` | Boolean | Atualiza a justificação ou fonte documental. |
 
 **Relações:**
-- Cada incompatibilidade associa dois produtos químicos distintos.
-- Um produto pode participar em várias incompatibilidades, quer como produto A, quer como produto B.
+- Cada incompatibilidade relaciona dois produtos químicos distintos, identificados pelos papéis «produto A» e «produto B».
+- Um produto pode participar em várias incompatibilidades, em qualquer um dos dois papéis.
+- A regra de não permitir autorrelações deve ser respeitada. A prevenção de duplicados para o mesmo par, independentemente da ordem A/B, deve ser confirmada na implementação antes de ser descrita como restrição garantida pela base de dados.
 
 ## 4. Classes auxiliares
 
@@ -291,35 +290,32 @@ As classes auxiliares complementam as entidades principais e permitem integrar i
 
 Armazena informação sobre produtos químicos obtida através do PubChem, antes da sua integração definitiva no catálogo.
 
-| Atributo principal | Tipo | Descrição |
+| Atributo | Tipo | Descrição |
 |---|---|---|
-| `candidato_ID` | Integer (PK) | Identificador do candidato. |
-| `pubchem_CID` | Integer (UNIQUE) | Identificador do composto no PubChem. |
+| `candidato_ID` | Integer | Identificador do candidato. |
+| `pubchem_CID` | Integer | Identificador do composto no PubChem. |
 | `nome_comum` | String | Nome comum identificado. |
 | `nome_IUPAC` | String | Nome IUPAC, quando disponível. |
 | `CAS` | String | Número CAS, quando disponível. |
 | `formula_quimica` | String | Fórmula química. |
 | `estado` | Enum | Estado do candidato: pendente, aceite ou rejeitado. |
 | `motivo_rejeicao` | String | Justificação da rejeição, quando aplicável. |
-| `administrador_ID` | Integer (FK) | Administrador responsável pela decisão (opcional). |
 | `data_decisao` | DateTime | Data da decisão (opcional). |
-| `produto_ID` | Integer (FK) | Produto criado após aprovação (opcional). |
 | `data_consulta` | DateTime | Data da consulta ao PubChem. |
 | `ultima_atualizacao` | DateTime | Data da última atualização. |
 | `dados_originais` | JSON | Dados originais obtidos da fonte. |
 
 **Relações:**
-- Um candidato pode estar associado a um administrador responsável pela decisão.
-- Um candidato aceite pode ficar associado a um produto do catálogo.
+- Um candidato pode estar associado a uma conta com papel de administrador, responsável pela decisão.
+- Um candidato aceite pode ficar associado ao produto criado no catálogo.
 
 ### 4.2. ProdutoNIST
 
 Regista a associação entre um produto químico do catálogo e a informação de identificação proveniente do NIST.
 
-| Atributo principal | Tipo | Descrição |
+| Atributo | Tipo | Descrição |
 |---|---|---|
-| `nist_ID` | Integer (PK) | Identificador do registo NIST. |
-| `produto_ID` | Integer (FK, UNIQUE) | Produto químico associado. |
+| `nist_ID` | Integer | Identificador do registo NIST. |
 | `identificador_NIST` | String | Identificador atribuído pelo NIST. |
 | `nome_NIST` | String | Nome utilizado na fonte. |
 | `formula_NIST` | String | Fórmula química indicada na fonte. |
@@ -338,10 +334,9 @@ Regista a associação entre um produto químico do catálogo e a informação d
 
 Armazena propriedades físico-químicas obtidas através do NIST, permitindo complementar a informação dos produtos.
 
-| Atributo principal | Tipo | Descrição |
+| Atributo | Tipo | Descrição |
 |---|---|---|
-| `propriedade_NIST_ID` | Integer (PK) | Identificador da propriedade. |
-| `nist_ID` | Integer (FK) | Identificador do registo NIST associado. |
+| `propriedade_NIST_ID` | Integer | Identificador da propriedade. |
 | `secao` | String | Secção da fonte onde se encontra a informação. |
 | `propriedade` | String | Nome da propriedade físico-química. |
 | `valor` | String | Valor da propriedade. |
@@ -360,10 +355,9 @@ Armazena propriedades físico-químicas obtidas através do NIST, permitindo com
 
 Regista informação relativa a substâncias identificadas como SVHC (*Substances of Very High Concern*) pela ECHA.
 
-| Atributo principal | Tipo | Descrição |
+| Atributo | Tipo | Descrição |
 |---|---|---|
-| `produtoSVHC_ID` | Integer (PK) | Identificador do registo. |
-| `produto_ID` | Integer (FK) | Produto químico associado. |
+| `produtoSVHC_ID` | Integer | Identificador do registo. |
 | `nome_substancia` | String | Nome da substância identificada. |
 | `numero_EC` | String | Número EC, quando disponível. |
 | `CAS` | String | Número CAS, quando disponível. |
@@ -381,10 +375,9 @@ Regista informação relativa a substâncias identificadas como SVHC (*Substance
 
 Regista informação regulamentar relativa a substâncias sujeitas ao processo de autorização da ECHA.
 
-| Atributo principal | Tipo | Descrição |
+| Atributo | Tipo | Descrição |
 |---|---|---|
-| `produtoAutorizacao_ID` | Integer (PK) | Identificador do registo. |
-| `produto_ID` | Integer (FK) | Produto químico associado. |
+| `produtoAutorizacao_ID` | Integer | Identificador do registo. |
 | `nome_substancia` | String | Nome da substância. |
 | `descricao` | String | Descrição complementar (opcional). |
 | `numero_EC` | String | Número EC, quando disponível. |
@@ -404,10 +397,9 @@ Regista informação regulamentar relativa a substâncias sujeitas ao processo d
 
 Regista informação relativa a substâncias e condições abrangidas por restrições regulamentares da ECHA.
 
-| Atributo principal | Tipo | Descrição |
+| Atributo | Tipo | Descrição |
 |---|---|---|
-| `produtoRestricao_ID` | Integer (PK) | Identificador do registo. |
-| `produto_ID` | Integer (FK) | Produto químico associado. |
+| `produtoRestricao_ID` | Integer | Identificador do registo. |
 | `nome_substancia` | String | Nome da substância. |
 | `descricao` | String | Descrição complementar (opcional). |
 | `numero_EC` | String | Número EC, quando disponível. |
@@ -425,10 +417,9 @@ Regista informação relativa a substâncias e condições abrangidas por restri
 
 Armazena referências e recomendações técnicas associadas aos locais de armazenamento, permitindo documentar as condições e orientações aplicáveis.
 
-| Atributo principal | Tipo | Descrição |
+| Atributo | Tipo | Descrição |
 |---|---|---|
-| `referencia_ID` | Integer (PK) | Identificador da referência. |
-| `local_ID` | Integer (FK) | Local de armazenamento associado. |
+| `referencia_ID` | Integer | Identificador da referência. |
 | `entidade` | String | Entidade responsável pela informação. |
 | `titulo` | String | Título da referência. |
 | `url` | String | Endereço da fonte. |
@@ -442,17 +433,17 @@ Armazena referências e recomendações técnicas associadas aos locais de armaz
 
 ## 5. Relações e multiplicidades principais
 
-A tabela seguinte resume as relações mais relevantes entre as classes do ChemSafe.
+A tabela seguinte resume as associações mais relevantes entre as classes do ChemSafe. Nas relações que passam por `ListaProduto`, `ProdutoPerigo` e `Armazenamento`, cada instância da classe de ligação corresponde a uma única instância de cada uma das classes participantes; a relação global entre as classes de origem é, assim, muitos-para-muitos.
 
 | Relação | Multiplicidade | Descrição |
 |---|---|---|
 | Conta — Perfil | 1 : 0..1 | Uma conta pode ter, no máximo, um perfil; cada perfil pertence a uma conta. |
 | Conta — Lista | 1 : 0..* | Uma conta pode criar várias listas pessoais. |
+| ProdutoQuimico — FichaSeguranca | 1 : 0..* | Um produto pode possuir várias fichas de segurança. |
 | Lista — ListaProduto | 1 : 0..* | Uma lista pode conter várias associações a produtos. |
 | ProdutoQuimico — ListaProduto | 1 : 0..* | Um produto pode estar presente em várias listas. |
 | ProdutoQuimico — ProdutoPerigo | 1 : 0..* | Um produto pode ter vários registos de classificação de perigo. |
 | Perigo — ProdutoPerigo | 1 : 0..* | Uma classificação pode estar associada a vários produtos. |
-| ProdutoQuimico — FichaSeguranca | 1 : 0..* | Um produto pode possuir várias fichas de segurança. |
 | ProdutoQuimico — Armazenamento | 1 : 0..* | Um produto pode ter vários registos de armazenamento. |
 | LocalArmazenamento — Armazenamento | 1 : 0..* | Um local pode conter vários registos de armazenamento. |
 | LocalArmazenamento — LocalArmazenamento | 0..1 : 0..* | Um local pode pertencer a outro local e possuir vários locais subordinados. |
@@ -464,10 +455,16 @@ A tabela seguinte resume as relações mais relevantes entre as classes do ChemS
 | ProdutoQuimico — ProdutoRestricao | 1 : 0..* | Um produto pode ter vários registos de restrições. |
 | LocalArmazenamento — ReferenciaArmazenamento | 1 : 0..* | Um local pode possuir várias referências técnicas. |
 
-## 6. Considerações finais
+## 6. Relação com os diagramas e validação
+
+O diagrama de classes deve apresentar as classes, os seus atributos conceptuais, as operações relevantes, as associações e as multiplicidades. Não deve ser utilizado como substituto do diagrama entidade-relação ou do esquema físico da base de dados.
+
+Antes da versão final, as classes e relações aqui descritas devem ser confrontadas com os scripts SQL e com as funcionalidades efetivamente implementadas. Em particular, devem ser confirmados os atributos opcionais, as restrições de unicidade, as cardinalidades e as relações com contas de administrador. Quando uma regra ainda não estiver confirmada na implementação, deve ser identificada como regra pretendida ou ponto por validar, e não como garantia já existente.
+
+## 7. Considerações finais
 
 A estrutura de classes do ChemSafe procura representar tanto as funcionalidades principais do sistema como os mecanismos de integração e organização de informação complementar.
 
 As classes principais asseguram a gestão das contas, do catálogo químico, das classificações de perigo, das fichas de segurança, das incompatibilidades e do armazenamento. As classes auxiliares permitem complementar esses dados com informação proveniente de fontes externas, nomeadamente PubChem, NIST e ECHA, mantendo a respetiva origem e rastreabilidade.
 
-Os métodos apresentados representam operações conceptuais associadas às funcionalidades do sistema, não correspondendo necessariamente a métodos implementados diretamente como classes na linguagem utilizada no desenvolvimento.
+As operações apresentadas representam operações conceptuais associadas às funcionalidades do sistema, não correspondendo necessariamente a métodos implementados diretamente como classes na linguagem utilizada no desenvolvimento.

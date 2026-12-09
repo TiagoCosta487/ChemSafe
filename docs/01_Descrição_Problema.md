@@ -41,7 +41,7 @@ A aplicação dispõe de uma interface web desenvolvida em React, concebida para
 
 O ChemSafe destina-se a pessoas envolvidas na utilização e gestão de produtos químicos, nomeadamente alunos, professores, investigadores e técnicos de laboratório. O acesso às funcionalidades é organizado em dois papéis, o que separa as operações de consulta das tarefas de administração. O detalhe das funcionalidades de cada papel é especificado na secção de requisitos.
 
-**Utilizador comum.** Cria e gere a sua conta e perfil, pesquisa e consulta o catálogo (propriedades, perigos, FDS e incompatibilidades), consulta locais e registos de armazenamento e mantém listas pessoais de produtos, que são privadas e visíveis apenas para o próprio utilizador [confirmar]. Tem acesso apenas de consulta ao catálogo e ao armazenamento, não podendo alterar os respetivos registos.
+**Utilizador comum.** Cria e gere a sua conta e perfil, pesquisa e consulta o catálogo (propriedades, perigos, FDS e incompatibilidades), consulta locais e registos de armazenamento e mantém listas pessoais de produtos, que são privadas e visíveis apenas para o próprio utilizador. Tem acesso apenas de consulta ao catálogo e ao armazenamento, não podendo alterar os respetivos registos.
 
 **Administrador.** Dispõe de todas as funcionalidades do utilizador comum e, adicionalmente, gere contas de utilizador, produtos químicos, classificações de perigo GHS/CLP e documentação associada, valida as incompatibilidades registadas, gere os locais de armazenamento (incluindo a sua organização hierárquica) e as associações entre produtos e locais, e analisa e decide sobre os candidatos a produtos provenientes de fontes externas.
 
