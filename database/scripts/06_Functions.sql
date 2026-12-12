@@ -1,11 +1,15 @@
 
 USE chemsafe;
 
--- =========================================================
--- FUNÇÃO 1 - Contar os perigos de um produto químico
--- Devolve o número de perigos GHS associados ao produto.
--- Se não existirem perigos associados, devolve zero.
--- =========================================================
+-- =====================================================
+-- CHEMSAFE
+-- 06 - FUNCOES
+-- MySQL 8.0+
+-- =====================================================
+
+-- =====================================================
+-- 1. TOTAL DE PERIGOS DISTINTOS DE UM PRODUTO
+-- =====================================================
 
 DROP FUNCTION IF EXISTS fn_total_perigos;
 
@@ -19,7 +23,7 @@ READS SQL DATA
 BEGIN
     DECLARE v_total INT DEFAULT 0;
 
-    SELECT COUNT(*)
+    SELECT COUNT(DISTINCT perigo_ID)
     INTO v_total
     FROM ProdutoPerigo
     WHERE produto_ID = p_produto_ID;
@@ -29,12 +33,9 @@ END $$
 
 DELIMITER ;
 
-
--- =========================================================
--- FUNÇÃO 2 - Contar as fichas de segurança de um produto
--- Devolve o número de fichas de segurança registadas
--- para o produto, independentemente do idioma ou fornecedor.
--- =========================================================
+-- =====================================================
+-- 2. TOTAL DE FICHAS DE SEGURANCA DE UM PRODUTO
+-- =====================================================
 
 DROP FUNCTION IF EXISTS fn_total_fichas;
 
@@ -58,12 +59,9 @@ END $$
 
 DELIMITER ;
 
-
--- =========================================================
--- FUNÇÃO 3 - Contar os locais de armazenamento de um produto
--- Devolve o número de locais distintos onde o produto
--- se encontra registado no inventário.
--- =========================================================
+-- =====================================================
+-- 3. TOTAL DE LOCAIS ONDE UM PRODUTO ESTA ARMAZENADO
+-- =====================================================
 
 DROP FUNCTION IF EXISTS fn_total_locais_produto;
 
@@ -86,4 +84,3 @@ BEGIN
 END $$
 
 DELIMITER ;
-

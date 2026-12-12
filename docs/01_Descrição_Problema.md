@@ -1,131 +1,164 @@
 # Descrição do problema
 
-## 1.1 Contexto
+## 1.1. Contexto
 
-Os laboratórios, instituições de investigação e instalações industriais utilizam diversos produtos químicos, cada um com características, propriedades, perigos e requisitos de armazenamento específicos. A sua gestão exige o acesso a dados de identificação, propriedades físico-químicas, classificações de perigo, Fichas de Dados de Segurança (FDS), incompatibilidades conhecidas e respetivas localizações.
+Os laboratórios, instituições de ensino, centros de investigação e instalações industriais utilizam diferentes substâncias químicas, cada uma com propriedades, perigos e necessidades de armazenamento próprias.
 
-Estes dados encontram-se frequentemente dispersos por diferentes fontes e formatos, como documentos técnicos, ficheiros PDF, folhas de cálculo e registos internos, o que dificulta a sua organização e consulta.
+A gestão destes produtos exige o acesso a informação variada: identificação da substância, número CAS, fórmula química, propriedades físico-químicas, classificação de perigo, Fichas de Dados de Segurança (FDS), incompatibilidades conhecidas e localização no espaço de armazenamento.
 
-Considere-se, por exemplo, um laboratório de ensino partilhado por vários docentes e alunos, com dezenas ou centenas de reagentes distribuídos por várias salas e armários [ajustar à escala do vosso cenário]. Nesse contexto, saber rapidamente o que existe, onde está e que cuidados exige cada produto é uma necessidade diária.
+Na prática, esta informação pode estar distribuída por documentos PDF, bases de dados externas, folhas de cálculo e registos internos. Quando não existe um sistema centralizado, torna-se mais difícil manter os dados organizados e consultar rapidamente a informação necessária.
 
+## 1.2. Problema identificado
 
-## 1.2 Problema identificado
+A dispersão da informação relativa aos produtos químicos pode originar várias dificuldades:
 
-A dispersão da informação relativa aos produtos químicos pode originar várias dificuldades na sua gestão, nomeadamente:
+- Dificuldade em consultar os dados de identificação e as propriedades das substâncias;
+- Fichas de Dados de Segurança guardadas em diferentes locais e formatos;
+- Falta de uma visão centralizada dos produtos existentes e das respetivas localizações;
+- Dificuldade em identificar incompatibilidades químicas documentadas;
+- Informação incompleta, desatualizada ou proveniente de fontes diferentes;
+- Dificuldade em distinguir dados confirmados de informação ainda por validar.
 
-- Consulta pouco eficiente dos dados de identificação, propriedades e perigos dos produtos;
-- Dificuldade em localizar e consultar as respetivas Fichas de Dados de Segurança;
-- Falta de uma visão centralizada das localizações e quantidades dos produtos armazenados;
-- Dificuldade em identificar incompatibilidades documentadas entre produtos presentes no mesmo espaço;
-- Maior probabilidade de utilização de dados incompletos, desatualizados ou inconsistentes.
+Estas dificuldades afetam a organização do inventário e podem dificultar a identificação de situações que mereçam atenção durante o armazenamento.
 
-Estas limitações afetam a organização e a eficiência do trabalho e podem também representar uma preocupação de segurança. A falta de acesso atempado a dados sobre perigos e incompatibilidades pode dificultar a identificação de situações de armazenamento potencialmente problemáticas.
+## 1.3. Solução proposta
 
-Torna-se, assim, importante dispor de uma solução que permita reunir, organizar e consultar estes dados de forma centralizada e estruturada.
+O ChemSafe é uma aplicação web desenvolvida para centralizar a consulta e a gestão de informação relativa a substâncias químicas.
 
+A aplicação utiliza uma base de dados relacional MySQL, um backend desenvolvido em Node.js com Express e uma interface frontend desenvolvida em React.
 
-## 1.3 Solução proposta
+O sistema permite consultar um catálogo de substâncias químicas, visualizar propriedades físico-químicas, perigos, FDS e incompatibilidades, bem como consultar os locais e registos de armazenamento.
 
-O ChemSafe consiste no desenvolvimento de um sistema de informação destinado à gestão de produtos químicos e dos dados associados às suas características, perigos e armazenamento.
+Também disponibiliza funcionalidades para criar listas pessoais de produtos, gerir informação de armazenamento e analisar dados provenientes de fontes externas.
 
-A solução assenta numa base de dados relacional que permite organizar e relacionar os produtos, as suas propriedades físico-químicas, classificações de perigo, FDS, locais de armazenamento e incompatibilidades documentadas.
+A aplicação inclui mecanismos de validação e controlo de permissões. Por exemplo, os candidatos provenientes do PubChem não são adicionados automaticamente ao catálogo: ficam sujeitos à análise e decisão de um administrador.
 
-O sistema disponibiliza funcionalidades de registo, atualização, pesquisa e consulta de produtos químicos, permitindo também acompanhar as quantidades e localizações registadas no inventário. Adicionalmente, identifica possíveis situações de incompatibilidade entre produtos através de alertas informativos, sem bloquear automaticamente as operações.
+No caso das incompatibilidades, o sistema apresenta informação e alertas com base nos registos existentes. Estes alertas são informativos e não bloqueiam automaticamente as operações.
 
-Para facilitar o enriquecimento do catálogo, o sistema pode receber candidatos a produtos provenientes de fontes externas (por exemplo, bases de dados públicas de substâncias químicas). Estes candidatos não entram diretamente no catálogo: ficam pendentes até serem analisados e aprovados por um administrador, o que preserva a fiabilidade dos dados.
+## 1.4. Utilizadores e papéis
 
-A aplicação dispõe de uma interface web desenvolvida em React, concebida para facilitar a utilização do sistema e o acesso à informação disponibilizada.
+O ChemSafe distingue dois papéis principais:
 
+**Utilizador comum**
 
-## 1.4 Utilizadores e papéis
+Pode:
+- Criar uma conta e iniciar sessão;
+- Consultar e pesquisar o catálogo de produtos químicos;
+- Consultar propriedades, perigos, FDS e incompatibilidades;
+- Consultar locais de armazenamento e produtos aí registados;
+- Criar, editar e eliminar as suas listas pessoais;
+- Alterar as preferências disponíveis no perfil.
 
-O ChemSafe destina-se a pessoas envolvidas na utilização e gestão de produtos químicos, nomeadamente alunos, professores, investigadores e técnicos de laboratório. O acesso às funcionalidades é organizado em dois papéis, o que separa as operações de consulta das tarefas de administração. O detalhe das funcionalidades de cada papel é especificado na secção de requisitos.
+As listas são associadas à conta que as criou. O utilizador comum não pode gerir os registos gerais de produtos, locais ou armazenamento.
 
-**Utilizador comum.** Cria e gere a sua conta e perfil, pesquisa e consulta o catálogo (propriedades, perigos, FDS e incompatibilidades), consulta locais e registos de armazenamento e mantém listas pessoais de produtos, que são privadas e visíveis apenas para o próprio utilizador. Tem acesso apenas de consulta ao catálogo e ao armazenamento, não podendo alterar os respetivos registos.
+**Administrador**
 
-**Administrador.** Dispõe de todas as funcionalidades do utilizador comum e, adicionalmente, gere contas de utilizador, produtos químicos, classificações de perigo GHS/CLP e documentação associada, valida as incompatibilidades registadas, gere os locais de armazenamento (incluindo a sua organização hierárquica) e as associações entre produtos e locais, e analisa e decide sobre os candidatos a produtos provenientes de fontes externas.
+Dispõe das funcionalidades de consulta do utilizador comum e, adicionalmente, pode:
+- Gerir locais de armazenamento;
+- Criar, editar, eliminar e importar locais;
+- Criar, editar e eliminar registos de armazenamento;
+- Gerir Fichas de Dados de Segurança e o respetivo estado de validação;
+- Registar e validar incompatibilidades;
+- Analisar e aprovar ou rejeitar candidatos provenientes do PubChem;
+- Executar operações administrativas sobre a informação disponibilizada pelo sistema.
 
+As operações de administração são protegidas no backend, não dependendo apenas da apresentação ou ocultação de elementos na interface.
 
-## 1.5 Necessidades e objetivos
+## 1.5. Necessidades e objetivos
 
 ### Necessidades
 
-O desenvolvimento do ChemSafe procura responder às seguintes necessidades:
-
-- **N01** – Centralizar a informação relativa aos produtos químicos;
-- **N02** – Facilitar o acesso aos dados de identificação e às propriedades dos produtos;
-- **N03** – Permitir a consulta de informação de segurança, como perigos e FDS;
-- **N04** – Conhecer as quantidades e localizações registadas dos produtos;
-- **N05** – Identificar incompatibilidades documentadas entre produtos;
-- **N06** – Melhorar a consistência e a fiabilidade da informação;
-- **N07** – Garantir uma utilização simples, com acesso adequado a cada tipo de utilizador.
+- **N01** – Centralizar a informação relativa às substâncias químicas.
+- **N02** – Facilitar a pesquisa e consulta das propriedades físico-químicas.
+- **N03** – Permitir a consulta de perigos e Fichas de Dados de Segurança.
+- **N04** – Consultar os produtos e as respetivas localizações de armazenamento.
+- **N05** – Identificar incompatibilidades químicas documentadas.
+- **N06** – Distinguir informação validada de informação pendente de verificação.
+- **N07** – Separar as funcionalidades de consulta das operações administrativas.
+- **N08** – Facilitar a organização pessoal dos produtos através de listas.
 
 ### Objetivos
 
-Para responder às necessidades identificadas, o projeto estabelece os seguintes objetivos:
+- **O1** – Desenvolver uma base de dados relacional que organize os produtos químicos e a informação associada.
+- **O2** – Implementar operações de consulta, criação, atualização e eliminação de registos, de acordo com as permissões.
+- **O3** – Disponibilizar informação sobre identificação e propriedades físico-químicas.
+- **O4** – Integrar a consulta de perigos, FDS e incompatibilidades.
+- **O5** – Permitir a consulta e gestão do inventário e dos locais de armazenamento.
+- **O6** – Implementar mecanismos de validação e rastreabilidade das fontes.
+- **O7** – Desenvolver uma interface web organizada e adaptada aos diferentes papéis.
+- **O8** – Permitir a organização de produtos através de listas pessoais.
 
-- **O1** – Desenvolver uma base de dados relacional adequada à organização da informação e das respetivas relações;
-- **O2** – Implementar operações de criação, consulta, atualização e remoção dos principais registos;
-- **O3** – Aplicar mecanismos de validação que contribuam para a integridade e consistência dos dados;
-- **O4** – Disponibilizar informação sobre a identificação, propriedades, perigos e FDS dos produtos;
-- **O5** – Permitir a pesquisa e consulta do inventário, incluindo as quantidades e localizações registadas;
-- **O6** – Identificar incompatibilidades documentadas, incluindo situações em que os produtos se encontram associados ao mesmo local de armazenamento;
-- **O7** – Desenvolver uma interface web intuitiva, com funcionalidades diferenciadas por papel.
+### Relação entre necessidades e objetivos
 
-### Tabela de rastreabilidade entre necessidades e objetivos
+| Necessidade | Objetivos associados |
+|---|---|
+| N01 – Centralização da informação | O1, O2 |
+| N02 – Consulta de propriedades | O3 |
+| N03 – Informação de segurança | O4, O6 |
+| N04 – Inventário e armazenamento | O5 |
+| N05 – Incompatibilidades | O4, O6 |
+| N06 – Validação da informação | O6 |
+| N07 – Separação de permissões | O2, O7 |
+| N08 – Listas pessoais | O8 |
 
-A tabela seguinte estabelece a correspondência entre as necessidades identificadas e os objetivos definidos. Todos os objetivos respondem a pelo menos uma necessidade.
+## 1.6. Regras e validações
 
-| N.º | Necessidade | Objetivos associados |
-|---|---|---|
-| N01 | Centralização da informação | O1 – Base de dados relacional; O2 – Operações de criação, consulta, atualização e remoção |
-| N02 | Acesso facilitado aos dados químicos | O4 – Disponibilizar identificação, propriedades, perigos e FDS; O5 – Pesquisa e consulta |
-| N03 | Consulta de informação de segurança | O4 – Disponibilizar identificação, propriedades, perigos e FDS |
-| N04 | Conhecimento do inventário e armazenamento | O5 – Pesquisa e consulta de quantidades e localizações |
-| N05 | Identificação de incompatibilidades | O6 – Identificação de incompatibilidades e alertas |
-| N06 | Fiabilidade da informação | O3 – Validação e integridade dos dados |
-| N07 | Utilização simples e adequada a cada utilizador | O7 – Interface web intuitiva com funcionalidades por papel |
+O funcionamento do ChemSafe considera as seguintes regras:
 
+- Cada conta possui um papel que determina as operações que pode realizar.
+- As palavras-passe são armazenadas através de hashes, não em texto simples.
+- O acesso às rotas protegidas exige autenticação.
+- As operações administrativas são verificadas no backend.
+- Os produtos são identificados através dos seus dados químicos, podendo incluir número CAS e identificador PubChem.
+- Os candidatos provenientes de fontes externas só entram no catálogo após decisão administrativa.
+- As listas pessoais pertencem à conta que as criou.
+- Cada registo de armazenamento deve estar associado a um produto e a um local existentes.
+- As incompatibilidades devem identificar os dois produtos envolvidos, a classificação e a respetiva fonte.
+- A informação das FDS deve indicar o âmbito de aplicação, quando conhecido, para evitar confundir substâncias puras com soluções ou misturas.
+- Os registos pendentes de validação não devem ser apresentados como informação confirmada.
 
-## 1.6 Regras e validações
+O sistema pode apresentar alertas quando existem incompatibilidades registadas entre produtos associados ao mesmo local. Estes alertas são informativos e não substituem a avaliação de segurança.
 
-O funcionamento do ChemSafe considera um conjunto de regras destinadas a garantir a integridade, consistência e qualidade da informação:
+## 1.7. Âmbito e limitações
 
-- O número CAS, quando aplicável, deve respeitar o formato `XXXXXXX-YY-Z` (de dois a sete algarismos, seguidos de dois algarismos e de um dígito de controlo, separados por hífenes) e o dígito de controlo deve ser válido de acordo com o algoritmo oficial do CAS;
-- Os campos essenciais à identificação dos produtos são de preenchimento obrigatório;
-- A informação relativa aos perigos deve permitir identificar a respetiva fonte documental;
-- As incompatibilidades registadas devem identificar os produtos envolvidos e a respetiva fonte de informação;
-- Cada registo de armazenamento deve estar associado a um produto e a um local existentes;
-- Os candidatos a produtos provenientes de fontes externas só são incluídos no catálogo após aprovação de um administrador;
-- As operações de gestão devem respeitar as permissões atribuídas à conta autenticada;
-- A eliminação de registos deve considerar as relações e dependências existentes, evitando inconsistências na base de dados.
+### Âmbito
 
-O sistema deve também identificar situações em que produtos com incompatibilidades documentadas se encontram associados ao mesmo local de armazenamento, apresentando alertas ao utilizador. Estes alertas têm caráter informativo e não impedem automaticamente a realização de operações.
+O ChemSafe contempla:
+- Gestão e consulta do catálogo de substâncias químicas;
+- Consulta de propriedades físico-químicas;
+- Consulta de perigos e classificações GHS/CLP registadas;
+- Gestão e consulta de FDS;
+- Registo e consulta de incompatibilidades;
+- Consulta e gestão de locais de armazenamento;
+- Registo de quantidades e localizações;
+- Gestão de listas pessoais;
+- Autenticação e controlo de permissões;
+- Consulta e integração parcial de informação de fontes externas.
 
+### Limitações
 
-## 1.7 Âmbito e limitações
+O ChemSafe não realiza uma avaliação química autónoma nem determina, por si só, se uma combinação de substâncias é segura.
 
-**Âmbito do projeto**
+A informação sobre incompatibilidades depende dos registos existentes e das respetivas fontes. A ausência de uma incompatibilidade registada não significa que dois produtos sejam compatíveis.
 
-O projeto contempla o desenvolvimento de uma aplicação web suportada por uma base de dados relacional, destinada à gestão e consulta de produtos químicos. Inclui funcionalidades relacionadas com o catálogo de produtos, propriedades físico-químicas, perigos, Fichas de Dados de Segurança, incompatibilidades, contas de utilizador, listas pessoais, armazenamento e receção de candidatos a produtos de fontes externas.
+A informação proveniente de fontes externas pode necessitar de validação, nomeadamente quando depende da concentração, pureza, estado físico, fornecedor ou forma de apresentação.
 
-O sistema permite registar e consultar quantidades e localizações dos produtos, mas não pretende abranger funcionalidades avançadas de movimentação de materiais, aprovisionamento, encomendas ou gestão logística.
+A integração com PubChem permite pesquisar e analisar candidatos para o catálogo. As funcionalidades NIST e ECHA devem ser entendidas de acordo com as operações efetivamente disponíveis na versão implementada, não como sincronização automática e completa das respetivas bases de dados.
 
-**Limitações**
+O sistema é uma ferramenta de apoio à organização e consulta de informação. Não substitui as FDS oficiais, a legislação aplicável, os procedimentos internos ou a avaliação de risco por profissionais competentes.
 
-A identificação de incompatibilidades depende dos dados documentados e registados no sistema, não sendo realizada qualquer avaliação química autónoma. Assim, a utilidade dos alertas está diretamente ligada à qualidade e à completude desses registos: incompatibilidades que não tenham sido registadas não geram qualquer alerta.
+## 1.8. Glossário
 
-O ChemSafe constitui uma ferramenta de apoio à organização e consulta de informação, não substituindo as Fichas de Dados de Segurança, os procedimentos de segurança aplicáveis ou a avaliação de profissionais responsáveis.
-
-
-## 1.8 Glossário
-
-- **Produto químico:** substância registada no sistema e identificada através dos respetivos dados de identificação.
-- **Número CAS:** identificador numérico único atribuído pelo Chemical Abstracts Service a cada substância química, composto por três blocos separados por hífenes, o último dos quais é um dígito de controlo.
-- **GHS/CLP:** sistemas de classificação e rotulagem de perigos químicos. O GHS (Sistema Globalmente Harmonizado) é o padrão internacional e o CLP é o regulamento europeu que o aplica.
-- **Perigo:** característica ou classificação de um produto químico que indica a possibilidade de causar danos à saúde, à segurança ou ao ambiente.
-- **Ficha de Dados de Segurança (FDS):** documento que reúne informação sobre as propriedades, perigos, medidas de prevenção, manuseamento, armazenamento e procedimentos de emergência relativos a um produto químico.
-- **Incompatibilidade:** relação entre dois produtos químicos cuja combinação ou armazenamento conjunto é identificado como potencialmente perigoso com base em informação documentada.
-- **Candidato a produto:** registo de um produto proveniente de uma fonte externa, pendente de aprovação por um administrador antes de integrar o catálogo.
-- **Local de armazenamento:** espaço físico destinado ao armazenamento de produtos químicos, podendo corresponder a diferentes níveis de organização, como edifícios, salas, armários ou prateleiras.
-- **Armazenamento:** associação entre um produto químico, um local físico e a respetiva quantidade registada.
+| Termo | Significado |
+|---|---|
+| CAS | Identificador numérico atribuído a substâncias químicas pelo Chemical Abstracts Service. |
+| PubChem | Base de dados pública de informação química, mantida pelo National Center for Biotechnology Information. |
+| NIST | National Institute of Standards and Technology, entidade que disponibiliza informação científica e dados de referência. |
+| ECHA | Agência Europeia dos Produtos Químicos. |
+| CAMEO | Sistema de informação química desenvolvido pela NOAA e pela EPA, incluindo informação sobre reatividade e compatibilidade. |
+| GHS | Sistema Globalmente Harmonizado de classificação e rotulagem de produtos químicos. |
+| CLP | Regulamento europeu relativo à classificação, rotulagem e embalagem de substâncias e misturas. |
+| FDS | Ficha de Dados de Segurança. |
+| JWT | JSON Web Token, utilizado para autenticação e identificação da sessão. |
+| Candidato | Registo proveniente de uma fonte externa que aguarda análise antes de entrar no catálogo. |
+| Incompatibilidade | Relação documentada entre duas substâncias que indica uma reação ou condição potencialmente perigosa. |

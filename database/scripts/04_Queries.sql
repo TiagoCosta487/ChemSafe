@@ -139,18 +139,41 @@ ORDER BY l.nome, p.nome_comum;
 -- incompatíveis, o motivo indicado e a fonte utilizada.
 -- =====================================================
 
+
+-- =====================================================
+-- 6. CONSULTAR AS INCOMPATIBILIDADES REGISTADAS
+--
+-- Apresenta a classificacao da fonte, os ambitos dos
+-- produtos e o estado de validacao da informacao.
+-- =====================================================
+
 SELECT
+    i.incompatibilidade_ID,
     pa.nome_comum AS produto_A,
+    pa.CAS AS CAS_produto_A,
     pb.nome_comum AS produto_B,
-    i.motivo,
+    pb.CAS AS CAS_produto_B,
+    i.classificacao_fonte,
+    i.ambito_produto_A,
+    i.ambito_produto_B,
+    i.estado_validacao,
     i.fonte,
+    i.motivo,
     i.data_validacao
 FROM Incompatibilidade i
-JOIN ProdutoQuimico pa
+INNER JOIN ProdutoQuimico pa
     ON i.produto_A_ID = pa.produto_ID
-JOIN ProdutoQuimico pb
+INNER JOIN ProdutoQuimico pb
     ON i.produto_B_ID = pb.produto_ID
-ORDER BY pa.nome_comum, pb.nome_comum;
+ORDER BY
+    CASE i.estado_validacao
+        WHEN 'por_verificar' THEN 1
+        WHEN 'validada' THEN 2
+        WHEN 'rejeitada' THEN 3
+    END,
+    pa.nome_comum,
+    pb.nome_comum;
+
 
 
 -- =====================================================

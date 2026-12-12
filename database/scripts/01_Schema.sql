@@ -1,18 +1,18 @@
 
 -- =====================================================
 -- CHEMSAFE
--- 01 - CRIACAO DA ESTRUTURA PRINCIPAL
+-- 01 - ESTRUTURA PRINCIPAL DA BASE DE DADOS
+-- MySQL 8.0+
 -- =====================================================
 --
--- Este documento cria as 11 entidades fundamentais
--- do modelo de dados do ChemSafe.
+-- Cria as 11 tabelas fundamentais do ChemSafe.
+-- As tabelas complementares PubChem, NIST, ECHA e
+-- referencias de armazenamento sao criadas nos scripts
+-- seguintes.
 --
--- As tabelas complementares, como PubChem, NIST e
--- ECHA, sao criadas em scripts posteriores.
---
--- IMPORTANTE:
--- Destinado a uma base de dados nova.
--- Nao elimina tabelas nem dados existentes.
+-- Destinado a uma instalacao nova.
+-- Nao utilizar para reconstruir uma base de dados
+-- que ja contenha dados.
 --
 -- =====================================================
 
@@ -46,7 +46,7 @@ CREATE TABLE Perfil (
     conta_ID INT UNSIGNED NOT NULL,
     nome_utilizador VARCHAR(100) NOT NULL,
     avatar VARCHAR(500),
-    idioma VARCHAR(10) NOT NULL,
+    idioma VARCHAR(10) NOT NULL DEFAULT 'pt',
 
     PRIMARY KEY (perfil_ID),
     UNIQUE KEY uk_perfil_conta (conta_ID),
@@ -54,6 +54,7 @@ CREATE TABLE Perfil (
     CONSTRAINT fk_perfil_conta
         FOREIGN KEY (conta_ID)
         REFERENCES Conta(conta_ID)
+        ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
 -- =====================================================
@@ -70,7 +71,8 @@ CREATE TABLE ProdutoQuimico (
     massa_molar DECIMAL(12,6) NOT NULL,
     massa_volumica DECIMAL(12,6),
     estado_fisico ENUM('solido', 'liquido', 'gasoso') NOT NULL,
-    ativo BOOLEAN NOT NULL DEFAULT TRUE,
+    ativo TINYINT(1) NOT NULL DEFAULT 1,
+    unidade_massa_volumica VARCHAR(20) NOT NULL DEFAULT 'g/cm³',
 
     PRIMARY KEY (produto_ID),
     UNIQUE KEY uk_produto_CAS (CAS),
@@ -95,6 +97,7 @@ CREATE TABLE Lista (
     CONSTRAINT fk_lista_conta
         FOREIGN KEY (conta_ID)
         REFERENCES Conta(conta_ID)
+        ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
 -- =====================================================
@@ -181,7 +184,12 @@ CREATE TABLE ProdutoPerigo (
     ATP VARCHAR(20),
     data_inicio DATE,
     data_fim DATE,
-    data_validacao DATE NOT NULL,
+    data_validacao DATE,
+    estado_validacao ENUM(
+        'por_verificar',
+        'validada',
+        'rejeitada'
+    ) DEFAULT 'por_verificar',
 
     PRIMARY KEY (produtoPerigo_ID),
     KEY idx_produtoperigo_produto (produto_ID),
@@ -193,7 +201,13 @@ CREATE TABLE ProdutoPerigo (
 
     CONSTRAINT fk_produtoperigo_perigo
         FOREIGN KEY (perigo_ID)
-        REFERENCES Perigo(perigo_ID)
+        REFERENCES Perigo(perigo_ID),
+
+    CONSTRAINT chk_produtoperigo_datas CHECK (
+        data_fim IS NULL
+        OR data_inicio IS NULL
+        OR data_fim >= data_inicio
+    )
 ) ENGINE=InnoDB;
 
 -- =====================================================
@@ -204,14 +218,19 @@ CREATE TABLE Armazenamento (
     armazenamento_ID INT UNSIGNED AUTO_INCREMENT,
     produto_ID INT UNSIGNED NOT NULL,
     local_ID INT UNSIGNED NOT NULL,
+    conta_ID INT UNSIGNED,
     quantidade DECIMAL(12,3) NOT NULL,
     unidade VARCHAR(30) NOT NULL,
     data_registo DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     data_validade DATE,
 
     PRIMARY KEY (armazenamento_ID),
-    UNIQUE KEY uk_armazenamento_produto_local (produto_ID, local_ID),
+    UNIQUE KEY uk_armazenamento_produto_local (
+        produto_ID,
+        local_ID
+    ),
     KEY idx_armazenamento_local (local_ID),
+    KEY idx_armazenamento_conta_ID (conta_ID),
 
     CONSTRAINT fk_armazenamento_produto
         FOREIGN KEY (produto_ID)
@@ -220,6 +239,11 @@ CREATE TABLE Armazenamento (
     CONSTRAINT fk_armazenamento_local
         FOREIGN KEY (local_ID)
         REFERENCES LocalArmazenamento(local_ID),
+
+    CONSTRAINT fk_armazenamento_conta
+        FOREIGN KEY (conta_ID)
+        REFERENCES Conta(conta_ID)
+        ON DELETE SET NULL,
 
     CONSTRAINT chk_quantidade CHECK (quantidade >= 0)
 ) ENGINE=InnoDB;
@@ -232,27 +256,72 @@ CREATE TABLE FichaSeguranca (
     ficha_ID INT UNSIGNED AUTO_INCREMENT,
     produto_ID INT UNSIGNED NOT NULL,
     versao VARCHAR(50) NOT NULL,
-    data_emissao DATE NOT NULL,
+    data_emissao DATE,
     data_revisao DATE,
     idioma VARCHAR(10) NOT NULL,
     fornecedor VARCHAR(150) NOT NULL,
     documento VARCHAR(500) NOT NULL,
 
+    ambito_aplicacao ENUM(
+        'substancia_pura',
+        'solucao',
+        'mistura',
+        'nao_determinado'
+    ) NOT NULL DEFAULT 'nao_determinado',
+
+    concentracao DECIMAL(10,4),
+    unidade_concentracao VARCHAR(30),
+    pureza DECIMAL(8,4),
+    forma_apresentacao VARCHAR(150),
+
+    estado_validacao ENUM(
+        'por_verificar',
+        'validada',
+        'rejeitada'
+    ) NOT NULL DEFAULT 'por_verificar',
+
+    url_fonte VARCHAR(1000),
+    data_consulta DATE,
+    observacoes_aplicabilidade TEXT,
+
+    validada_por INT UNSIGNED,
+    data_validacao DATETIME,
+    observacoes_validacao TEXT,
+    versao_anterior_ID INT UNSIGNED,
+
     PRIMARY KEY (ficha_ID),
-    UNIQUE KEY uk_ficha_versao (
-        produto_ID,
-        fornecedor,
-        versao,
-        idioma
-    ),
+    KEY idx_fichaseguranca_produto (produto_ID),
+    KEY idx_fichaseguranca_validada_por (validada_por),
+    KEY idx_fichaseguranca_versao_anterior (versao_anterior_ID),
 
     CONSTRAINT fk_ficha_produto
         FOREIGN KEY (produto_ID)
         REFERENCES ProdutoQuimico(produto_ID),
 
+    CONSTRAINT fk_ficha_validada_por
+        FOREIGN KEY (validada_por)
+        REFERENCES Conta(conta_ID)
+        ON DELETE SET NULL,
+
+    CONSTRAINT fk_ficha_versao_anterior
+        FOREIGN KEY (versao_anterior_ID)
+        REFERENCES FichaSeguranca(ficha_ID)
+        ON DELETE SET NULL,
+
     CONSTRAINT chk_datas_ficha CHECK (
-        data_revisao IS NULL
+        data_emissao IS NULL
+        OR data_revisao IS NULL
         OR data_revisao >= data_emissao
+    ),
+
+    CONSTRAINT chk_ficha_pureza CHECK (
+        pureza IS NULL
+        OR (pureza >= 0 AND pureza <= 100)
+    ),
+
+    CONSTRAINT chk_ficha_concentracao CHECK (
+        concentracao IS NULL
+        OR concentracao >= 0
     )
 ) ENGINE=InnoDB;
 
@@ -265,11 +334,45 @@ CREATE TABLE Incompatibilidade (
     produto_A_ID INT UNSIGNED NOT NULL,
     produto_B_ID INT UNSIGNED NOT NULL,
     motivo TEXT NOT NULL,
+
     fonte VARCHAR(500) NOT NULL,
     data_validacao DATE,
 
+    classificacao_fonte ENUM(
+        'incompatible',
+        'caution',
+        'compatible',
+        'unknown'
+    ) NOT NULL DEFAULT 'unknown',
+
+    ambito_produto_A ENUM(
+        'substancia_pura',
+        'solucao',
+        'mistura',
+        'nao_determinado'
+    ) NOT NULL DEFAULT 'nao_determinado',
+
+    ambito_produto_B ENUM(
+        'substancia_pura',
+        'solucao',
+        'mistura',
+        'nao_determinado'
+    ) NOT NULL DEFAULT 'nao_determinado',
+
+    estado_validacao ENUM(
+        'por_verificar',
+        'validada',
+        'rejeitada'
+    ) NOT NULL DEFAULT 'por_verificar',
+
     PRIMARY KEY (incompatibilidade_ID),
-    UNIQUE KEY uk_incompatibilidade_par (produto_A_ID, produto_B_ID),
+
+    UNIQUE KEY uk_incompatibilidade_par_fonte (
+        produto_A_ID,
+        produto_B_ID,
+        fonte
+    ),
+
     KEY idx_incompatibilidade_B (produto_B_ID),
 
     CONSTRAINT fk_incomp_produto_A
@@ -285,5 +388,5 @@ CREATE TABLE Incompatibilidade (
 ) ENGINE=InnoDB;
 
 -- =====================================================
--- FIM DA CRIACAO DAS 11 ENTIDADES FUNDAMENTAIS
+-- FIM DO ESQUEMA PRINCIPAL
 -- =====================================================

@@ -1,213 +1,300 @@
-# 05 — Casos de Uso
+# Casos de Uso do ChemSafe
 
 ## 1. Introdução
 
-Os casos de uso representam as principais interações entre os utilizadores e o sistema ChemSafe, permitindo identificar as funcionalidades disponibilizadas e as responsabilidades associadas a cada tipo de utilizador.
+Os casos de uso descrevem as principais interações entre os utilizadores e o ChemSafe.
 
-O sistema distingue dois atores principais: **Utilizador** e **Administrador**. O utilizador comum pode consultar o catálogo de produtos químicos, visualizar informação de segurança, gerir listas pessoais e consultar os registos de armazenamento. O administrador dispõe adicionalmente de permissões para gerir os produtos, os perigos, as fichas de segurança, os locais e os registos de armazenamento, bem como para importar e atualizar informação proveniente de fontes externas.
+A aplicação distingue dois atores principais: o utilizador comum e o administrador. O administrador possui as funcionalidades de consulta do utilizador comum e pode executar operações adicionais de gestão.
 
-A informação disponibilizada no catálogo pode ter origem em fontes como PubChem, NIST e ECHA. No entanto, a consulta dessa informação pelos utilizadores comuns é feita através do próprio ChemSafe. A interação com essas fontes externas, nomeadamente a importação, validação e atualização dos dados, é da responsabilidade do administrador.
+## 2. Atores
 
-## 2. Identificação dos casos de uso
+### Utilizador comum
 
-A tabela seguinte apresenta os principais casos de uso identificados para o ChemSafe.
+Pode:
+- Registar-se e iniciar sessão;
+- Consultar o catálogo;
+- Consultar os detalhes dos produtos;
+- Consultar perigos, FDS e incompatibilidades;
+- Consultar locais e armazenamento;
+- Criar e gerir listas pessoais;
+- Consultar e atualizar o seu perfil.
 
-| Código | Caso de uso | Ator(es) | Descrição |
-|---|---|---|---|
-| UC01 | Registar conta | Utilizador / Administrador | Permite criar uma conta no sistema. |
-| UC02 | Gerir sessão | Utilizador / Administrador | Permite iniciar e terminar sessão. |
-| UC03 | Gerir perfil pessoal | Utilizador / Administrador | Permite consultar e atualizar os dados do perfil. |
-| UC04 | Consultar catálogo de produtos | Utilizador / Administrador | Permite pesquisar produtos químicos e consultar as respetivas propriedades e informação de segurança. |
-| UC05 | Gerir listas pessoais | Utilizador / Administrador | Permite criar, consultar, alterar e eliminar listas pessoais de produtos. |
-| UC06 | Consultar inventário e localização | Utilizador / Administrador | Permite consultar os produtos registados em armazenamento e a respetiva localização. |
-| UC07 | Gerir registos de armazenamento | Administrador | Permite registar, atualizar e remover quantidades de produtos nos locais de armazenamento. |
-| UC08 | Gerir contas e permissões | Administrador | Permite consultar contas e gerir os respetivos papéis no sistema. |
-| UC09 | Gerir produtos químicos | Administrador | Permite criar, atualizar e desativar produtos químicos no catálogo. |
-| UC10 | Gerir perigos e classificações GHS | Administrador | Permite associar, atualizar e remover classificações de perigo dos produtos. |
-| UC11 | Gerir fichas de dados de segurança | Administrador | Permite registar, atualizar e remover fichas de dados de segurança (FDS). |
-| UC12 | Gerir incompatibilidades | Administrador | Permite registar, consultar e remover incompatibilidades entre produtos químicos. |
-| UC13 | Gerir locais de armazenamento | Administrador | Permite definir e gerir os locais e respetiva organização hierárquica. |
-| UC14 | Gerir fontes externas | Administrador | Permite ao administrador gerir a integração de informação proveniente de fontes externas, incluindo pesquisa, consulta, importação, validação e atualização de dados relevantes para o ChemSafe. |
+### Administrador
 
+Pode realizar todas as operações do utilizador comum e, adicionalmente:
+- Gerir locais de armazenamento;
+- Gerir registos de armazenamento;
+- Gerir FDS;
+- Gerir incompatibilidades;
+- Analisar e decidir sobre candidatos PubChem;
+- Executar operações administrativas de importação.
 
-## 3. Desenvolvimento dos casos de uso principais
+## 3. Identificação dos casos de uso
 
-Foram selecionados oito casos de uso para desenvolvimento mais detalhado. A seleção teve em consideração a importância de cada funcionalidade para os objetivos do ChemSafe, dando prioridade à consulta da informação química, à gestão do armazenamento, à prevenção de riscos e à integração de dados externos.
+| Código | Caso de uso | Ator principal |
+|---|---|---|
+| UC01 | Registar conta | Utilizador |
+| UC02 | Iniciar sessão | Utilizador |
+| UC03 | Consultar e atualizar perfil | Utilizador |
+| UC04 | Consultar catálogo de produtos | Utilizador |
+| UC05 | Consultar detalhe de produto | Utilizador |
+| UC06 | Gerir listas pessoais | Utilizador |
+| UC07 | Consultar armazenamento | Utilizador |
+| UC08 | Consultar perigos, FDS e incompatibilidades | Utilizador |
+| UC09 | Gerir locais de armazenamento | Administrador |
+| UC10 | Gerir registos de armazenamento | Administrador |
+| UC11 | Gerir Fichas de Segurança | Administrador |
+| UC12 | Gerir incompatibilidades | Administrador |
+| UC13 | Pesquisar e analisar candidatos PubChem | Administrador |
+| UC14 | Consultar fontes externas | Utilizador / Administrador |
 
-Os restantes casos de uso correspondem a funcionalidades complementares, como a autenticação, a gestão de perfis e a manutenção de contas, que podem ser compreendidas através da tabela de identificação.
+## 4. Descrição dos principais casos de uso
+
+### UC01 — Registar conta
+
+**Ator:** Utilizador.
+
+**Objetivo:** Criar uma conta para aceder ao ChemSafe.
+
+**Cenário principal:**
+1. O utilizador abre o ecrã de registo.
+2. Introduz os dados solicitados.
+3. O sistema valida os dados.
+4. A palavra-passe é protegida através de hash.
+5. A conta e o respetivo perfil são criados.
+6. O sistema confirma o registo.
+
+**Alternativas:**
+- Se o email já estiver registado, o sistema informa o utilizador.
+- Se existirem dados inválidos ou em falta, o registo não é concluído.
+
+### UC02 — Iniciar sessão
+
+**Ator:** Utilizador.
+
+**Objetivo:** Autenticar-se na aplicação.
+
+**Cenário principal:**
+1. O utilizador introduz o email e a palavra-passe.
+2. O sistema verifica as credenciais.
+3. Se forem válidas, é emitido um token JWT.
+4. A aplicação apresenta as funcionalidades correspondentes ao papel da conta.
+
+**Alternativas:**
+- Se as credenciais estiverem incorretas, o acesso é recusado.
+- Se a conta não existir, o sistema apresenta uma mensagem adequada.
+
+### UC03 — Consultar e atualizar perfil
+
+**Ator:** Utilizador.
+
+**Objetivo:** Consultar ou alterar as informações do próprio perfil.
+
+**Cenário principal:**
+1. O utilizador abre a área de perfil.
+2. O sistema apresenta os dados associados à conta.
+3. O utilizador altera os campos disponíveis.
+4. O sistema valida e guarda as alterações.
+
+**Alternativas:**
+- Se os dados forem inválidos, as alterações não são guardadas.
+- O utilizador não pode alterar o perfil de outra conta.
 
 ### UC04 — Consultar catálogo de produtos
 
-**Ator principal:** Utilizador / Administrador
+**Ator:** Utilizador.
 
-**Objetivo:** Permitir a pesquisa e consulta dos produtos químicos existentes no catálogo do ChemSafe.
+**Objetivo:** Pesquisar e consultar substâncias químicas.
 
-**Pré-condições:**
-- O utilizador tem sessão iniciada.
-- Existem produtos registados no catálogo.
-
-**Fluxo principal:**
-1. O utilizador acede ao catálogo de produtos químicos.
-2. Introduz um termo de pesquisa ou seleciona um produto da lista.
-3. O sistema apresenta os resultados correspondentes.
-4. O utilizador seleciona um produto.
-5. O sistema apresenta a respetiva informação, incluindo propriedades físico-químicas, classificações de perigo, fichas de segurança, incompatibilidades e informação regulamentar disponível.
-
-**Pós-condições:**
-- A informação do produto é apresentada ao utilizador.
-- Não são efetuadas alterações aos registos do catálogo.
-
-**Alternativa:** Se não existirem resultados para a pesquisa, o sistema informa o utilizador.
-
-### UC05 — Gerir listas pessoais
-
-**Ator principal:** Utilizador / Administrador
-
-**Objetivo:** Permitir a organização pessoal dos produtos químicos através de listas.
-
-**Pré-condições:**
-- O utilizador tem sessão iniciada.
-
-**Fluxo principal:**
-1. O utilizador acede à área das suas listas.
-2. Cria uma nova lista, indicando o respetivo nome e, opcionalmente, uma descrição e uma cor.
-3. O sistema regista a lista associada à conta do utilizador.
-4. O utilizador seleciona produtos do catálogo para adicionar à lista.
-5. O sistema atualiza a lista e apresenta os produtos associados.
-
-**Pós-condições:**
-- A lista fica associada à conta que a criou.
-- Os produtos adicionados ficam registados na respetiva lista.
+**Cenário principal:**
+1. O utilizador abre o catálogo.
+2. O sistema apresenta os produtos disponíveis.
+3. O utilizador pesquisa ou seleciona um produto.
+4. O sistema apresenta os resultados correspondentes.
 
 **Alternativas:**
-- O utilizador pode alterar ou eliminar uma lista.
-- O utilizador pode remover produtos de uma lista.
-- O sistema impede a criação de duas listas com o mesmo nome na mesma conta.
+- Se não existirem resultados, o sistema informa o utilizador.
+- Se ocorrer um erro de comunicação, é apresentada uma mensagem de erro.
 
-### UC07 — Gerir registos de armazenamento
+### UC05 — Consultar detalhe de produto
 
-**Ator principal:** Administrador
+**Ator:** Utilizador.
 
-**Objetivo:** Permitir a gestão das quantidades de produtos químicos existentes nos diferentes locais de armazenamento.
+**Objetivo:** Consultar a informação completa disponível sobre uma substância.
 
-**Pré-condições:**
-- O administrador tem sessão iniciada.
-- Existem produtos e locais de armazenamento registados.
-
-**Fluxo principal:**
-1. O administrador acede à gestão do armazenamento.
-2. Seleciona o produto químico e o local onde se encontra.
-3. Introduz a quantidade, a respetiva unidade e, se aplicável, a data de validade.
-4. O sistema valida os dados introduzidos.
-5. O sistema regista a associação entre o produto e o local.
-6. O registo fica disponível para consulta.
-
-**Pós-condições:**
-- O registo de armazenamento fica guardado e associado ao produto e ao local selecionados.
+**Cenário principal:**
+1. O utilizador seleciona um produto.
+2. O sistema consulta os dados associados.
+3. São apresentados os dados de identificação e propriedades.
+4. O utilizador pode consultar os perigos, FDS e incompatibilidades registados.
 
 **Alternativas:**
-- O administrador pode atualizar ou remover um registo existente.
-- A quantidade introduzida deve ser superior a zero.
-- O sistema impede a criação de registos duplicados para o mesmo produto e local.
+- Se não existir informação para uma secção, o sistema indica que não existem registos disponíveis.
+- A ausência de informação não deve ser interpretada como ausência de perigo.
 
-### UC09 — Gerir produtos químicos
+### UC06 — Gerir listas pessoais
 
-**Ator principal:** Administrador
+**Ator:** Utilizador.
 
-**Objetivo:** Permitir a manutenção do catálogo de produtos químicos.
+**Objetivo:** Organizar produtos em listas próprias.
 
-**Pré-condições:**
-- O administrador tem sessão iniciada.
-
-**Fluxo principal:**
-1. O administrador acede à gestão de produtos.
-2. Seleciona a opção de criar ou atualizar um produto.
-3. Introduz ou altera os dados disponíveis, como o nome, identificadores, fórmula química e propriedades físico-químicas.
-4. O sistema valida os dados introduzidos.
-5. O sistema guarda as alterações no catálogo.
-
-**Pós-condições:**
-- O produto fica registado ou atualizado no catálogo.
+**Cenário principal:**
+1. O utilizador abre a área de listas.
+2. Cria uma lista ou seleciona uma existente.
+3. Pode alterar o nome, descrição e cor.
+4. Adiciona ou remove produtos.
+5. O sistema guarda as alterações.
 
 **Alternativas:**
-- O administrador pode desativar um produto, em vez de o eliminar.
-- O sistema rejeita identificadores duplicados, quando sujeitos a restrições de unicidade.
-- A eliminação de produtos, quando permitida, tem de respeitar as relações e dependências existentes na base de dados.
+- Se a lista não pertencer ao utilizador, a operação é recusada.
+- Se o produto já estiver na lista, a associação duplicada é evitada.
+- O utilizador pode eliminar uma lista própria.
+
+### UC07 — Consultar armazenamento
+
+**Ator:** Utilizador.
+
+**Objetivo:** Consultar os locais e os produtos armazenados.
+
+**Cenário principal:**
+1. O utilizador abre a área de armazenamento.
+2. O sistema apresenta os locais disponíveis.
+3. O utilizador seleciona um local ou produto.
+4. O sistema apresenta os registos de armazenamento existentes.
+
+**Alternativas:**
+- Se não existirem registos, o sistema informa o utilizador.
+- O utilizador comum não pode criar, editar ou eliminar registos.
+
+### UC08 — Consultar perigos, FDS e incompatibilidades
+
+**Ator:** Utilizador.
+
+**Objetivo:** Consultar a informação de segurança associada a um produto.
+
+**Cenário principal:**
+1. O utilizador abre o detalhe de um produto.
+2. Seleciona a secção de perigos, FDS ou incompatibilidades.
+3. O sistema apresenta os registos existentes e as fontes disponíveis.
+4. O utilizador pode abrir um documento PDF quando este existe.
+
+**Alternativas:**
+- Se não existir informação, o sistema indica a ausência de registos.
+- Se um documento não estiver disponível, o sistema não apresenta um link funcional para o mesmo.
+
+### UC09 — Gerir locais de armazenamento
+
+**Ator:** Administrador.
+
+**Objetivo:** Criar e manter os locais físicos de armazenamento.
+
+**Cenário principal:**
+1. O administrador abre a área de armazenamento.
+2. Seleciona a gestão de locais.
+3. Cria ou seleciona um local.
+4. Introduz ou altera os dados.
+5. O sistema valida e guarda as alterações.
+
+**Alternativas:**
+- Se o local tiver dependências que impeçam a eliminação, a operação é recusada ou condicionada.
+- Um utilizador comum não pode executar estas operações.
+
+### UC10 — Gerir registos de armazenamento
+
+**Ator:** Administrador.
+
+**Objetivo:** Manter o inventário de produtos e respetivas localizações.
+
+**Cenário principal:**
+1. O administrador abre a área de armazenamento.
+2. Seleciona um produto e um local.
+3. Introduz a quantidade e unidade.
+4. O sistema valida os dados.
+5. O registo é guardado.
+
+**Alternativas:**
+- Se o produto ou local não existir, a operação é recusada.
+- Se a quantidade for inválida, o sistema apresenta um erro.
+- O administrador pode editar ou eliminar registos existentes.
+
+### UC11 — Gerir Fichas de Segurança
+
+**Ator:** Administrador.
+
+**Objetivo:** Manter os registos de FDS associados aos produtos.
+
+**Cenário principal:**
+1. O administrador seleciona um produto.
+2. Cria ou edita uma FDS.
+3. Introduz os dados documentais e a aplicabilidade.
+4. O sistema valida os dados.
+5. O registo fica associado ao produto.
+6. O administrador pode atualizar o estado de validação.
+
+**Alternativas:**
+- Se o documento não existir, o registo não deve apresentar um PDF inexistente.
+- Se o âmbito de aplicação não for conhecido, deve ser identificado como não determinado.
 
 ### UC12 — Gerir incompatibilidades
 
-**Ator principal:** Administrador
+**Ator:** Administrador.
 
-**Objetivo:** Permitir o registo e a manutenção das incompatibilidades químicas entre produtos, contribuindo para a prevenção de situações de risco.
+**Objetivo:** Registar e validar relações de incompatibilidade entre produtos.
 
-**Pré-condições:**
-- O administrador tem sessão iniciada.
-- Os produtos envolvidos encontram-se registados no catálogo.
-
-**Fluxo principal:**
-1. O administrador acede à gestão de incompatibilidades.
-2. Seleciona os dois produtos químicos envolvidos.
-3. Introduz o motivo da incompatibilidade e a respetiva fonte de informação.
-4. Indica, quando disponível, a data de validação.
-5. O sistema valida os dados e verifica se a associação é válida.
-6. O sistema regista a incompatibilidade.
-
-**Pós-condições:**
-- A incompatibilidade fica associada aos dois produtos.
-- A informação pode ser utilizada pelo sistema para apresentar alertas relevantes aos utilizadores.
+**Cenário principal:**
+1. O administrador seleciona os dois produtos.
+2. Introduz a classificação, motivo e fonte.
+3. Identifica o âmbito dos produtos, quando aplicável.
+4. O sistema valida o par.
+5. O registo é guardado.
+6. O administrador pode alterar o estado de validação.
 
 **Alternativas:**
-- O administrador pode atualizar ou remover uma incompatibilidade.
-- O sistema impede a associação de um produto consigo próprio.
-- O sistema impede o registo duplicado da mesma associação, independentemente da ordem dos produtos.
+- O mesmo produto não pode formar uma incompatibilidade consigo próprio.
+- O mesmo par não deve ser duplicado por inversão da ordem.
+- A falta de informação não deve ser convertida automaticamente em compatibilidade.
 
-### UC13 — Gerir locais de armazenamento
+### UC13 — Pesquisar e analisar candidatos PubChem
 
-**Ator principal:** Administrador
+**Ator:** Administrador.
 
-**Objetivo:** Permitir a criação e manutenção dos locais onde os produtos químicos podem ser armazenados.
+**Objetivo:** Analisar substâncias encontradas no PubChem antes de as adicionar ao catálogo.
 
-**Pré-condições:**
-- O administrador tem sessão iniciada.
-
-**Fluxo principal:**
-1. O administrador acede à gestão dos locais de armazenamento.
-2. Cria um novo local ou seleciona um local existente.
-3. Introduz ou atualiza os dados, incluindo o nome, tipo, capacidade máxima, unidade de capacidade, limites de temperatura e descrição.
-4. Se aplicável, associa o local a outro local, estabelecendo uma relação hierárquica.
-5. O sistema valida os dados introduzidos.
-6. O sistema guarda o local ou as alterações efetuadas.
-
-**Pós-condições:**
-- O local fica registado e disponível para associação a produtos.
+**Cenário principal:**
+1. O administrador pesquisa uma substância.
+2. O sistema consulta o PubChem.
+3. Os dados encontrados são apresentados.
+4. O candidato pode ser guardado para análise.
+5. O administrador consulta os candidatos pendentes.
+6. Revê os dados e decide aprovar ou rejeitar.
+7. Se aprovado, o produto é integrado no catálogo.
 
 **Alternativas:**
-- O sistema rejeita limites de temperatura incoerentes.
-- O sistema impede que um local seja associado a si próprio ou que sejam criados ciclos na hierarquia.
-- A remoção de um local tem de respeitar os registos de armazenamento e as referências que lhe estejam associados.
+- Se a substância já existir no catálogo, o sistema deve evitar a duplicação.
+- Se os dados forem insuficientes, o administrador pode não aprovar o candidato.
+- Um candidato rejeitado não deve ser integrado no catálogo.
 
-### UC14 — Gerir fontes externas
+### UC14 — Consultar fontes externas
 
-**Ator principal:** Administrador
+**Ator:** Utilizador ou administrador, conforme a funcionalidade.
 
-**Descrição:** Permite ao administrador gerir a integração de informação proveniente de fontes externas, nomeadamente PubChem, NIST e ECHA, bem como referências documentais relacionadas com o armazenamento seguro de produtos químicos. Inclui a pesquisa e consulta de informação, a importação e atualização de dados e a validação de novos registos antes da sua integração no catálogo do ChemSafe.
+**Objetivo:** Consultar informação disponibilizada por fontes externas.
 
-**Pré-condições:** O administrador tem sessão iniciada e dispõe das permissões necessárias.
+**Cenário principal:**
+1. O utilizador ou administrador abre a funcionalidade correspondente.
+2. Introduz os critérios de pesquisa.
+3. O sistema consulta a fonte disponível.
+4. Os resultados são apresentados.
+5. Quando aplicável, a informação pode ser associada a um produto ou analisada para importação.
 
-**Pós-condições:** A informação selecionada é registada ou atualizada na base de dados, mantendo a respetiva fonte e informação de validação.
+**Alternativas:**
+- Se a fonte externa estiver indisponível, o sistema apresenta uma mensagem.
+- Os resultados externos não devem ser tratados como dados validados apenas por terem sido recebidos.
 
+## 5. Considerações finais
 
-## 4. Justificação da seleção
+Os casos de uso representam as principais operações disponíveis no ChemSafe.
 
-O desenvolvimento detalhado dos casos de uso foi limitado às funcionalidades consideradas mais representativas dos objetivos do ChemSafe, evitando descrições repetitivas de operações semelhantes.
+As operações administrativas são protegidas no backend, enquanto as operações de consulta são disponibilizadas aos utilizadores autenticados.
 
-A seleção procura abranger diferentes dimensões do sistema:
-
-- **Consulta de informação química (UC04):** representa a principal interação do utilizador comum com o catálogo e reúne a informação proveniente das várias fontes integradas.
-- **Organização pessoal (UC05):** demonstra a possibilidade de cada utilizador organizar os produtos de acordo com as suas necessidades.
-- **Gestão do inventário (UC07 e UC13):** representa a componente operacional do sistema, permitindo organizar os locais e controlar os produtos armazenados.
-- **Manutenção do catálogo (UC09):** assegura a gestão dos produtos químicos que constituem a base de informação do sistema.
-- **Prevenção de riscos (UC12):** corresponde a uma das funcionalidades centrais do ChemSafe, permitindo identificar relações de incompatibilidade e apresentar alertas relevantes.
-- **Integração de informação externa (UC14):** demonstra como o sistema incorpora informação de fontes científicas e regulamentares.
-
-Os restantes casos de uso continuam identificados na tabela geral por serem necessários ao funcionamento do sistema, mas não justificam um desenvolvimento textual tão extenso, uma vez que correspondem a operações mais simples ou complementares.
+Os diagramas UML devem ser atualizados para acompanhar esta lista, evitando representar funcionalidades que já não existem ou que ainda não estão implementadas.

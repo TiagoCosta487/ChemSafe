@@ -1,25 +1,70 @@
 Compatibility Chart: Summary
 1. ACETONE,1. ACETONE
 2. ETHANOL,"Caution: Explosive,Unstable when heated",2. ETHANOL
-3. SODIUM HYDROXIDE SOLUTION,Incompatible: Generates heat,"Incompatible: Flammable,Generates gas,Generates heat",3. SODIUM HYDROXIDE SOLUTION
-4. METHANOL,"Caution: Explosive,Unstable when heated",Compatible: ,"Incompatible: Flammable,Generates gas,Generates heat",4. METHANOL
-"5. HYDROCHLORIC ACID, SOLUTION",Compatible: ,Caution: Generates heat,"Incompatible: Corrosive,Generates gas,Generates heat,Intense or explosive reaction,Toxic",Caution: Generates heat,"5. HYDROCHLORIC ACID, SOLUTION"
+3. METHANOL,"Caution: Explosive,Unstable when heated",Compatible: ,3. METHANOL
+"4. SODIUM HYDROXIDE, SOLID",Incompatible: Generates heat,"Incompatible: Flammable,Generates gas,Generates heat","Incompatible: Flammable,Generates gas,Generates heat","4. SODIUM HYDROXIDE, SOLID"
+"5. HYDROGEN CHLORIDE, ANHYDROUS",Compatible: ,Caution: Generates heat,Caution: Generates heat,"Incompatible: Corrosive,Generates gas,Generates heat,Intense or explosive reaction","5. HYDROGEN CHLORIDE, ANHYDROUS"
+6. SULFURIC ACID,"Incompatible: Generates gas,Intense or explosive reaction,Toxic","Incompatible: Explosive,Flammable,Generates gas,Intense or explosive reaction,Toxic","Incompatible: Explosive,Flammable,Generates gas,Intense or explosive reaction,Toxic","Incompatible: Corrosive,Generates gas,Generates heat,Intense or explosive reaction","Incompatible: Corrosive,Explosive,Flammable,Generates gas,Generates heat,Intense or explosive reaction,Toxic",6. SULFURIC ACID
+"7. NITRIC ACID, RED FUMING","Incompatible: Generates gas,Intense or explosive reaction,Toxic","Incompatible: Explosive,Flammable,Generates gas,Intense or explosive reaction,Toxic","Incompatible: Explosive,Flammable,Generates gas,Intense or explosive reaction,Toxic","Incompatible: Corrosive,Generates gas,Generates heat,Intense or explosive reaction","Incompatible: Corrosive,Explosive,Flammable,Generates gas,Generates heat,Intense or explosive reaction,Toxic",Caution: Potentially hazardous,"7. NITRIC ACID, RED FUMING"
+"8. ACETIC ACID, GLACIAL",Compatible: ,"Caution: Flammable,Generates gas,Generates heat,Intense or explosive reaction","Caution: Flammable,Generates gas,Generates heat,Intense or explosive reaction","Incompatible: Corrosive,Flammable,Generates gas,Intense or explosive reaction,Toxic","Incompatible: Flammable,Generates gas,Generates heat,Toxic","Incompatible: Flammable,Generates gas,Generates heat,Toxic","Incompatible: Flammable,Generates gas,Generates heat,Toxic","8. ACETIC ACID, GLACIAL"
+9. ISOPROPANOL,"Caution: Explosive,Unstable when heated",Compatible: ,Compatible: ,"Incompatible: Flammable,Generates gas,Generates heat",Caution: Generates heat,"Incompatible: Explosive,Flammable,Generates gas,Intense or explosive reaction,Toxic","Incompatible: Explosive,Flammable,Generates gas,Intense or explosive reaction,Toxic","Caution: Flammable,Generates gas,Generates heat,Intense or explosive reaction",9. ISOPROPANOL
+10. TOLUENE,Compatible: ,Compatible: ,Compatible: ,Compatible: ,Compatible: ,"Incompatible: Explosive,Intense or explosive reaction","Incompatible: Explosive,Intense or explosive reaction",Compatible: ,Compatible: ,10. TOLUENE
+11. N-HEXANE,Compatible: ,Compatible: ,Compatible: ,Compatible: ,Compatible: ,"Incompatible: Generates gas,Generates heat,Toxic","Incompatible: Generates gas,Generates heat,Toxic",Compatible: ,Compatible: ,Compatible: ,11. N-HEXANE
+12. ETHYL ACETATE,Compatible: ,Compatible: ,Compatible: ,"Incompatible: Flammable,Generates heat","Incompatible: Flammable,Generates gas,Generates heat,Intense or explosive reaction","Incompatible: Flammable,Generates gas,Intense or explosive reaction,Toxic","Incompatible: Flammable,Generates gas,Intense or explosive reaction,Toxic",Compatible: ,Compatible: ,Compatible: ,Compatible: ,12. ETHYL ACETATE
+13. GLYCERINE,"Caution: Explosive,Unstable when heated",Compatible: ,Compatible: ,"Incompatible: Flammable,Generates gas,Generates heat",Caution: Generates heat,"Incompatible: Explosive,Flammable,Generates gas,Intense or explosive reaction,Toxic","Incompatible: Explosive,Flammable,Generates gas,Intense or explosive reaction,Toxic","Caution: Flammable,Generates gas,Generates heat,Intense or explosive reaction",Compatible: ,Compatible: ,Compatible: ,Compatible: ,13. GLYCERINE
+14. CALCIUM CARBONATE,Compatible: ,Compatible: ,Compatible: ,Compatible: ,"Incompatible: Generates gas,Generates heat,Intense or explosive reaction","Incompatible: Generates gas,Generates heat,Intense or explosive reaction","Incompatible: Generates gas,Generates heat,Intense or explosive reaction","Caution: Generates gas,Generates heat",Compatible: ,Compatible: ,Compatible: ,Compatible: ,Compatible: ,14. CALCIUM CARBONATE
+15. SODIUM CHLORATE,"Incompatible: Explosive,Flammable,Generates gas,Generates heat,Intense or explosive reaction,Toxic","Incompatible: Corrosive,Explosive,Flammable,Generates gas,Generates heat,Intense or explosive reaction,Toxic","Incompatible: Corrosive,Explosive,Flammable,Generates gas,Generates heat,Intense or explosive reaction,Toxic","Incompatible: Generates gas,Intense or explosive reaction","Incompatible: Corrosive,Explosive,Flammable,Generates gas,Generates heat,Intense or explosive reaction,Toxic","Incompatible: Explosive,Generates gas,Intense or explosive reaction,Toxic","Incompatible: Explosive,Generates gas,Intense or explosive reaction,Toxic","Incompatible: Explosive,Flammable,Generates gas,Generates heat,Intense or explosive reaction,Toxic","Incompatible: Corrosive,Explosive,Flammable,Generates gas,Generates heat,Intense or explosive reaction,Toxic","Incompatible: Explosive,Generates gas,Generates heat,Intense or explosive reaction,Toxic","Incompatible: Flammable,Generates gas,Generates heat,Intense or explosive reaction,Toxic","Incompatible: Flammable,Generates gas,Generates heat,Intense or explosive reaction,Toxic","Incompatible: Corrosive,Explosive,Flammable,Generates gas,Generates heat,Intense or explosive reaction,Toxic","Incompatible: Generates gas,Generates heat",15. SODIUM CHLORATE
+16. COPPER SULFATE PENTAHYDRATE,Compatible: ,Compatible: ,Compatible: ,Incompatible: Generates heat,Caution: Generates heat,Caution: Generates heat,Caution: Generates heat,Caution: Generates heat,Compatible: ,Compatible: ,Compatible: ,Compatible: ,Compatible: ,"Caution: Generates gas,Generates heat","Incompatible: Explosive,Generates gas,Intense or explosive reaction",16. COPPER SULFATE PENTAHYDRATE
+17. POTASSIUM PERMANGANATE,"Incompatible: Explosive,Flammable,Generates gas,Generates heat,Intense or explosive reaction,Toxic","Incompatible: Corrosive,Explosive,Flammable,Generates gas,Generates heat,Intense or explosive reaction,Toxic","Incompatible: Corrosive,Explosive,Flammable,Generates gas,Generates heat,Intense or explosive reaction,Toxic","Incompatible: Generates gas,Intense or explosive reaction","Incompatible: Corrosive,Explosive,Flammable,Generates gas,Generates heat,Intense or explosive reaction,Toxic","Incompatible: Explosive,Generates gas,Intense or explosive reaction,Toxic","Incompatible: Explosive,Generates gas,Intense or explosive reaction,Toxic","Incompatible: Explosive,Flammable,Generates gas,Generates heat,Intense or explosive reaction,Toxic","Incompatible: Corrosive,Explosive,Flammable,Generates gas,Generates heat,Intense or explosive reaction,Toxic","Incompatible: Explosive,Generates gas,Generates heat,Intense or explosive reaction,Toxic","Incompatible: Flammable,Generates gas,Generates heat,Intense or explosive reaction,Toxic","Incompatible: Flammable,Generates gas,Generates heat,Intense or explosive reaction,Toxic","Incompatible: Corrosive,Explosive,Flammable,Generates gas,Generates heat,Intense or explosive reaction,Toxic","Incompatible: Generates gas,Generates heat",Caution: Potentially hazardous,"Incompatible: Explosive,Generates gas,Intense or explosive reaction",17. POTASSIUM PERMANGANATE
+18. SODIUM BICARBONATE,Compatible: ,Compatible: ,Compatible: ,Compatible: ,"Incompatible: Generates gas,Generates heat,Intense or explosive reaction","Incompatible: Generates gas,Generates heat,Intense or explosive reaction","Incompatible: Generates gas,Generates heat,Intense or explosive reaction","Caution: Generates gas,Generates heat",Compatible: ,Compatible: ,Compatible: ,Compatible: ,Compatible: ,Compatible: ,"Incompatible: Generates gas,Generates heat","Caution: Generates gas,Generates heat","Incompatible: Generates gas,Generates heat",18. SODIUM BICARBONATE
+"19. HYDROGEN PEROXIDE, STABILIZED","Incompatible: Explosive,Flammable,Generates gas,Generates heat,Intense or explosive reaction,Toxic","Incompatible: Corrosive,Explosive,Flammable,Generates gas,Generates heat,Intense or explosive reaction,Toxic","Incompatible: Corrosive,Explosive,Flammable,Generates gas,Generates heat,Intense or explosive reaction,Toxic","Incompatible: Generates gas,Intense or explosive reaction","Incompatible: Corrosive,Explosive,Flammable,Generates gas,Generates heat,Intense or explosive reaction,Toxic","Incompatible: Explosive,Generates gas,Intense or explosive reaction,Toxic","Incompatible: Explosive,Generates gas,Intense or explosive reaction,Toxic","Incompatible: Explosive,Flammable,Generates gas,Generates heat,Intense or explosive reaction,Toxic","Incompatible: Corrosive,Explosive,Flammable,Generates gas,Generates heat,Intense or explosive reaction,Toxic","Incompatible: Explosive,Generates gas,Generates heat,Intense or explosive reaction,Toxic","Incompatible: Flammable,Generates gas,Generates heat,Intense or explosive reaction,Toxic","Incompatible: Flammable,Generates gas,Generates heat,Intense or explosive reaction,Toxic","Incompatible: Corrosive,Explosive,Flammable,Generates gas,Generates heat,Intense or explosive reaction,Toxic","Incompatible: Generates gas,Generates heat",Caution: Potentially hazardous,"Incompatible: Explosive,Generates gas,Intense or explosive reaction",Caution: Potentially hazardous,"Incompatible: Generates gas,Generates heat","19. HYDROGEN PEROXIDE, STABILIZED"
+"20. AMMONIA, ANHYDROUS",Compatible: ,Compatible: ,Compatible: ,Compatible: ,"Incompatible: Generates heat,Intense or explosive reaction","Incompatible: Generates gas,Generates heat,Intense or explosive reaction","Incompatible: Generates gas,Generates heat,Intense or explosive reaction","Caution: Generates gas,Generates heat",Compatible: ,Compatible: ,Compatible: ,"Caution: Flammable,Generates heat",Compatible: ,Compatible: ,"Incompatible: Generates gas,Intense or explosive reaction",Incompatible: Generates heat,"Incompatible: Generates gas,Intense or explosive reaction",Compatible: ,"Incompatible: Generates gas,Intense or explosive reaction","20. AMMONIA, ANHYDROUS"
 
 Compatibility Chart: Gas Products
 1. ACETONE,1. ACETONE
 2. ETHANOL,,2. ETHANOL
-3. SODIUM HYDROXIDE SOLUTION,,H2,3. SODIUM HYDROXIDE SOLUTION
-4. METHANOL,,,H2,4. METHANOL
-"5. HYDROCHLORIC ACID, SOLUTION",,,"Acid Fumes,Base Fumes",,"5. HYDROCHLORIC ACID, SOLUTION"
+3. METHANOL,,,3. METHANOL
+"4. SODIUM HYDROXIDE, SOLID",,H2,H2,"4. SODIUM HYDROXIDE, SOLID"
+"5. HYDROGEN CHLORIDE, ANHYDROUS",,,,"Acid Fumes,Base Fumes","5. HYDROGEN CHLORIDE, ANHYDROUS"
+6. SULFURIC ACID,"CO2,ClO2,NOx,SOx","Aldehydes,ClO2,Hydrocarbons,NOx,XO2","Aldehydes,ClO2,Hydrocarbons,NOx,XO2","Acid Fumes,Base Fumes","Acid Fumes,Cl2,HCl,HX,N2,NOx,X2,X2O",6. SULFURIC ACID
+"7. NITRIC ACID, RED FUMING","CO2,ClO2,NOx,SOx","Aldehydes,ClO2,Hydrocarbons,NOx,XO2","Aldehydes,ClO2,Hydrocarbons,NOx,XO2","Acid Fumes,Base Fumes","Acid Fumes,Cl2,HCl,HX,N2,NOx,X2,X2O",,"7. NITRIC ACID, RED FUMING"
+"8. ACETIC ACID, GLACIAL",,"CO,CO2,Hydrocarbons","CO,CO2,Hydrocarbons","Acid Fumes,Base Fumes","CO,CO2","CO,CO2,ClO2,NOx,SOx,X2O","CO,CO2,ClO2,NOx,SOx,X2O","8. ACETIC ACID, GLACIAL"
+9. ISOPROPANOL,,,,H2,,"Aldehydes,ClO2,Hydrocarbons,NOx,XO2","Aldehydes,ClO2,Hydrocarbons,NOx,XO2","CO,CO2,Hydrocarbons",9. ISOPROPANOL
+10. TOLUENE,,,,,,,,,,10. TOLUENE
+11. N-HEXANE,,,,,,"CO,CO2,HX","CO,CO2,HX",,,,11. N-HEXANE
+12. ETHYL ACETATE,,,,Alcohols,Alcohols,"Alcohols,CO,CO2,Hydrocarbons","Alcohols,CO,CO2,Hydrocarbons",,,,,12. ETHYL ACETATE
+13. GLYCERINE,,,,H2,,"Aldehydes,ClO2,Hydrocarbons,NOx,XO2","Aldehydes,ClO2,Hydrocarbons,NOx,XO2","CO,CO2,Hydrocarbons",,,,,13. GLYCERINE
+14. CALCIUM CARBONATE,,,,,CO2,CO2,CO2,CO2,,,,,,14. CALCIUM CARBONATE
+15. SODIUM CHLORATE,Halocarbons,"CO,CO2,H2,HX,X2,XO2","CO,CO2,H2,HX,X2,XO2",O2,"BR2,Cl2,ClO2,X2,X2O","Acid Fumes,Cl2,ClO2,FClO4,HX,O2,XO2","Acid Fumes,Cl2,ClO2,FClO4,HX,O2,XO2","CO,CO2,ClO2,O2","CO,CO2,H2,HX,X2,XO2",CO2,"CO,CO2","CO2,SO2","CO,CO2,H2,HX,X2,XO2",CO2,15. SODIUM CHLORATE
+16. COPPER SULFATE PENTAHYDRATE,,,,"Acid Fumes,Base Fumes",Acid Fumes,,,,,,,,,CO2,Chlorinated Amines,16. COPPER SULFATE PENTAHYDRATE
+17. POTASSIUM PERMANGANATE,Halocarbons,"CO,CO2,H2,HX,X2,XO2","CO,CO2,H2,HX,X2,XO2",O2,"BR2,Cl2,ClO2,X2,X2O","Acid Fumes,Cl2,ClO2,FClO4,HX,O2,XO2","Acid Fumes,Cl2,ClO2,FClO4,HX,O2,XO2","CO,CO2,ClO2,O2","CO,CO2,H2,HX,X2,XO2",CO2,"CO,CO2","CO2,SO2","CO,CO2,H2,HX,X2,XO2",CO2,,Chlorinated Amines,17. POTASSIUM PERMANGANATE
+18. SODIUM BICARBONATE,,,,,CO2,CO2,CO2,CO2,,,,,,,CO2,CO2,CO2,18. SODIUM BICARBONATE
+"19. HYDROGEN PEROXIDE, STABILIZED",Halocarbons,"CO,CO2,H2,HX,X2,XO2","CO,CO2,H2,HX,X2,XO2",O2,"BR2,Cl2,ClO2,X2,X2O","Acid Fumes,Cl2,ClO2,FClO4,HX,O2,XO2","Acid Fumes,Cl2,ClO2,FClO4,HX,O2,XO2","CO,CO2,ClO2,O2","CO,CO2,H2,HX,X2,XO2",CO2,"CO,CO2","CO2,SO2","CO,CO2,H2,HX,X2,XO2",CO2,,Chlorinated Amines,,CO2,"19. HYDROGEN PEROXIDE, STABILIZED"
+"20. AMMONIA, ANHYDROUS",,,,,,"Acid Fumes,Base Fumes","Acid Fumes,Base Fumes",CO2,,,,Alcohols,,,"NH3,O2",,"NH3,O2",,"NH3,O2","20. AMMONIA, ANHYDROUS"
 
 Compatibility Chart: Hazard Codes
--,-,1,2,3,4,5
--,-,ACETONE,ETHANOL,SODIUM HYDROXIDE SOLUTION,METHANOL,"HYDROCHLORIC ACID, SOLUTION"
+-,-,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
+-,-,ACETONE,ETHANOL,METHANOL,"SODIUM HYDROXIDE, SOLID","HYDROGEN CHLORIDE, ANHYDROUS",SULFURIC ACID,"NITRIC ACID, RED FUMING","ACETIC ACID, GLACIAL",ISOPROPANOL,TOLUENE,N-HEXANE,ETHYL ACETATE,GLYCERINE,CALCIUM CARBONATE,SODIUM CHLORATE,COPPER SULFATE PENTAHYDRATE,POTASSIUM PERMANGANATE,SODIUM BICARBONATE,"HYDROGEN PEROXIDE, STABILIZED","AMMONIA, ANHYDROUS"
 1,ACETONE
 2,ETHANOL,"E,R2"
-3,SODIUM HYDROXIDE SOLUTION,R1,"F,G,R1"
-4,METHANOL,"E,R2",NR,"F,G,R1"
-5,"HYDROCHLORIC ACID, SOLUTION",NR,R1,"C,G,R1,R3,T",R1
+3,METHANOL,"E,R2",NR
+4,"SODIUM HYDROXIDE, SOLID",R1,"F,G,R1","F,G,R1"
+5,"HYDROGEN CHLORIDE, ANHYDROUS",NR,R1,R1,"C,G,R1,R3"
+6,SULFURIC ACID,"G,R3,T","E,F,G,R3,T","E,F,G,R3,T","C,G,R1,R3","C,E,F,G,R1,R3,T"
+7,"NITRIC ACID, RED FUMING","G,R3,T","E,F,G,R3,T","E,F,G,R3,T","C,G,R1,R3","C,E,F,G,R1,R3,T",UR
+8,"ACETIC ACID, GLACIAL",NR,"F,G,R1,R3","F,G,R1,R3","C,F,G,R3,T","F,G,R1,T","F,G,R1,T","F,G,R1,T"
+9,ISOPROPANOL,"E,R2",NR,NR,"F,G,R1",R1,"E,F,G,R3,T","E,F,G,R3,T","F,G,R1,R3"
+10,TOLUENE,NR,NR,NR,NR,NR,"E,R3","E,R3",NR,NR
+11,N-HEXANE,NR,NR,NR,NR,NR,"G,R1,T","G,R1,T",NR,NR,NR
+12,ETHYL ACETATE,NR,NR,NR,"F,R1","F,G,R1,R3","F,G,R3,T","F,G,R3,T",NR,NR,NR,NR
+13,GLYCERINE,"E,R2",NR,NR,"F,G,R1",R1,"E,F,G,R3,T","E,F,G,R3,T","F,G,R1,R3",NR,NR,NR,NR
+14,CALCIUM CARBONATE,NR,NR,NR,NR,"G,R1,R3","G,R1,R3","G,R1,R3","G,R1",NR,NR,NR,NR,NR
+15,SODIUM CHLORATE,"E,F,G,R1,R3,T","C,E,F,G,R1,R3,T","C,E,F,G,R1,R3,T","G,R3","C,E,F,G,R1,R3,T","E,G,R3,T","E,G,R3,T","E,F,G,R1,R3,T","C,E,F,G,R1,R3,T","E,G,R1,R3,T","F,G,R1,R3,T","F,G,R1,R3,T","C,E,F,G,R1,R3,T","G,R1"
+16,COPPER SULFATE PENTAHYDRATE,NR,NR,NR,R1,R1,R1,R1,R1,NR,NR,NR,NR,NR,"G,R1","E,G,R3"
+17,POTASSIUM PERMANGANATE,"E,F,G,R1,R3,T","C,E,F,G,R1,R3,T","C,E,F,G,R1,R3,T","G,R3","C,E,F,G,R1,R3,T","E,G,R3,T","E,G,R3,T","E,F,G,R1,R3,T","C,E,F,G,R1,R3,T","E,G,R1,R3,T","F,G,R1,R3,T","F,G,R1,R3,T","C,E,F,G,R1,R3,T","G,R1",UR,"E,G,R3"
+18,SODIUM BICARBONATE,NR,NR,NR,NR,"G,R1,R3","G,R1,R3","G,R1,R3","G,R1",NR,NR,NR,NR,NR,NR,"G,R1","G,R1","G,R1"
+19,"HYDROGEN PEROXIDE, STABILIZED","E,F,G,R1,R3,T","C,E,F,G,R1,R3,T","C,E,F,G,R1,R3,T","G,R3","C,E,F,G,R1,R3,T","E,G,R3,T","E,G,R3,T","E,F,G,R1,R3,T","C,E,F,G,R1,R3,T","E,G,R1,R3,T","F,G,R1,R3,T","F,G,R1,R3,T","C,E,F,G,R1,R3,T","G,R1",UR,"E,G,R3",UR,"G,R1"
+20,"AMMONIA, ANHYDROUS",NR,NR,NR,NR,"R1,R3","G,R1,R3","G,R1,R3","G,R1",NR,NR,NR,"F,R1",NR,NR,"G,R3",R1,"G,R3",NR,"G,R3"
 
 Key to Hazard Codes
 C,Reaction products may be corrosive
@@ -31,9 +76,32 @@ R1,Exothermic reaction at ambient temperatures (releases heat)
 R2,Reaction products may be unstable above ambient temperatures
 R3,"Reaction may be particularly intense, violent, or explosive"
 T,Reaction products may be toxic
+UR,May be hazardous but unknown
 -,Empty cells indicate no reaction.
 
 Key to Gas Products
 Acid Fumes,Acid Fumes
+Alcohols,Alcohols
+Aldehydes,Aldehydes
+BR2,Bromine
 Base Fumes,Base Fumes
+CO,Carbon Monoxide
+CO2,Carbon Dioxide
+Chlorinated Amines,Chlorinated Amines
+Cl2,Chlorine
+ClO2,Chlorine Dioxide
+FClO4,Fluorine Perchlorate
 H2,Hydrogen
+HCl,Hydrogen Chloride
+HX,Hydrogen Halide
+Halocarbons,Halocarbons
+Hydrocarbons,Hydrocarbons
+N2,Nitrogen
+NH3,Ammonia
+NOx,Nitrogen Oxides
+O2,Oxygen
+SO2,Sulfur Dioxide
+SOx,Sulfur Oxides
+X2,Halogen Gas
+X2O,Halogen Oxides
+XO2,Halogen Oxides

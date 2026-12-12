@@ -1,99 +1,155 @@
-# 09 — Processo de Desenvolvimento
+# Processo de Desenvolvimento
 
 ## 1. Introdução
 
-O desenvolvimento do ChemSafe teve como objetivo criar uma aplicação para apoiar a gestão de produtos químicos, permitindo consultar informação físico-química e regulamentar, acompanhar o inventário e identificar incompatibilidades relevantes para o armazenamento seguro.
+O ChemSafe foi desenvolvido com o objetivo de criar uma aplicação web para organizar e consultar informação sobre substâncias químicas, incluindo propriedades físico-químicas, perigos, Fichas de Dados de Segurança, incompatibilidades e armazenamento.
 
-O projeto foi desenvolvido de forma progressiva, começando pela definição dos requisitos e modelação da informação, seguindo-se a implementação da base de dados, do backend e do frontend. Ao longo do processo, foram realizadas alterações e melhorias com base nos testes e nos problemas identificados.
+O desenvolvimento decorreu de forma progressiva, com várias fases de análise, implementação, teste e correção.
 
 ## 2. Metodologia de desenvolvimento
 
-Foi adotada uma abordagem incremental e iterativa. Em vez de implementar todas as funcionalidades de uma só vez, o desenvolvimento foi dividido em etapas, permitindo testar e melhorar cada componente antes de avançar.
+Foi seguida uma abordagem incremental e iterativa.
+
+Em vez de desenvolver todas as funcionalidades de uma só vez, o projeto foi dividido em etapas. Cada etapa permitiu implementar uma parte da aplicação, testar o seu comportamento e corrigir problemas antes de avançar.
 
 As principais etapas foram:
 
-1. **Levantamento de requisitos:** identificação dos problemas a resolver, dos utilizadores previstos e das funcionalidades necessárias.
-2. **Modelação do sistema:** definição das entidades, relações, regras de negócio e estrutura da base de dados.
-3. **Implementação da base de dados:** criação das tabelas, chaves, restrições e triggers em MySQL.
-4. **Desenvolvimento do backend:** implementação das rotas, operações, autenticação e controlo de permissões.
-5. **Desenvolvimento do frontend:** criação da interface e dos mecanismos de interação com o utilizador.
-6. **Integração e testes:** ligação dos diferentes componentes, verificação das funcionalidades e correção de erros.
+1. **Análise do problema e requisitos:** identificação das necessidades dos utilizadores e definição das funcionalidades.
+2. **Modelação dos dados:** identificação das entidades, atributos, relações e regras de integridade.
+3. **Implementação da base de dados:** criação das tabelas, chaves, restrições, procedimentos, funções e triggers.
+4. **Desenvolvimento do backend:** implementação das rotas, operações de acesso aos dados, autenticação e autorização.
+5. **Desenvolvimento do frontend:** criação da interface, páginas, navegação e comunicação com a API.
+6. **Integração:** ligação entre a interface, o servidor e a base de dados.
+7. **Testes e correções:** verificação das funcionalidades, identificação de erros e melhoria da aplicação.
+8. **Documentação:** atualização dos documentos técnicos e das instruções de utilização.
 
-Esta metodologia permitiu acompanhar a evolução do projeto e adaptar a implementação sempre que foram identificadas necessidades ou limitações.
+Esta abordagem permitiu adaptar o projeto à medida que surgiam novas necessidades.
 
-## 3. Tecnologias e ferramentas utilizadas
+## 3. Tecnologias e ferramentas
 
-Para o desenvolvimento do ChemSafe foram utilizadas várias tecnologias, cada uma com uma função específica:
-
-| Tecnologia ou ferramenta | Aplicação no projeto |
+| Tecnologia ou ferramenta | Utilização |
 |---|---|
-| React | Desenvolvimento da interface gráfica. |
-| JavaScript | Implementação da lógica do frontend e do backend. |
-| Node.js | Ambiente de execução do backend. |
-| Express | Criação e organização das rotas da API. |
-| MySQL | Gestão e armazenamento dos dados. |
+| React | Desenvolvimento da interface. |
+| JavaScript | Lógica do frontend e backend. |
+| Node.js | Ambiente de execução do servidor. |
+| Express | Implementação da API e das rotas. |
+| MySQL | Armazenamento dos dados. |
 | MySQL Workbench | Administração e consulta da base de dados. |
-| Visual Studio Code | Ambiente principal de desenvolvimento. |
-| PowerShell | Execução do servidor e testes de pedidos HTTP. |
-| Git | Controlo de versões do projeto. |
-| GitHub | Alojamento do repositório e gestão do código-fonte. |
-
-A utilização destas ferramentas permitiu organizar o desenvolvimento e separar as diferentes responsabilidades da aplicação.
+| mysql2 | Comunicação entre backend e MySQL. |
+| JSON Web Token | Autenticação e identificação da sessão. |
+| bcryptjs | Proteção das palavras-passe através de hash. |
+| Axios | Pedidos HTTP a serviços externos. |
+| Vite | Ferramenta de desenvolvimento e compilação do frontend. |
+| Visual Studio Code | Ambiente de desenvolvimento. |
+| PowerShell | Execução de comandos e testes. |
+| Git | Controlo de versões. |
+| GitHub | Alojamento do repositório. |
 
 ## 4. Arquitetura da aplicação
 
-O ChemSafe segue uma arquitetura dividida em três componentes principais: frontend, backend e base de dados.
+O ChemSafe está dividido em três componentes principais: frontend, backend e base de dados.
 
 ### 4.1. Frontend
 
-O frontend foi desenvolvido em React e corresponde à interface através da qual os utilizadores interagem com o sistema.
+O frontend foi desenvolvido em React e é responsável pela interface apresentada ao utilizador.
 
-É responsável pela apresentação da informação, navegação entre funcionalidades e envio de pedidos ao backend. Inclui as áreas de autenticação, consulta do catálogo, listas pessoais, armazenamento e gestão administrativa.
+A estrutura principal inclui:
+- Autenticação;
+- Catálogo;
+- Detalhe dos produtos;
+- Incompatibilidades;
+- Armazenamento;
+- Listas pessoais;
+- Perfil;
+- Componentes de navegação;
+- Traduções e preferências de idioma.
+
+A comunicação com o backend é centralizada nos serviços de API.
 
 ### 4.2. Backend
 
-O backend foi desenvolvido em Node.js com Express e funciona como camada intermédia entre a interface e a base de dados.
+O backend utiliza Node.js e Express.
 
-É responsável por processar os pedidos recebidos, executar as regras de negócio, validar os dados e controlar o acesso às operações. Também gere a comunicação com serviços e fontes externas utilizados pelo projeto.
+É responsável por:
+- Receber os pedidos do frontend;
+- Validar os dados;
+- Aplicar as regras de negócio;
+- Controlar a autenticação e as permissões;
+- Consultar e atualizar a base de dados;
+- Comunicar com fontes externas.
+
+As rotas estão organizadas por áreas funcionais, como autenticação, produtos, armazenamento, locais, listas, FDS, incompatibilidades e integrações externas.
 
 ### 4.3. Base de dados
 
-A base de dados MySQL armazena a informação necessária ao funcionamento da aplicação, incluindo contas, perfis, produtos químicos, perigos, fichas de segurança, locais, inventário e dados complementares provenientes de fontes externas.
+A base de dados utiliza MySQL.
 
-A comunicação com a base de dados é realizada pelo backend, evitando o acesso direto a partir do frontend.
+Guarda a informação das contas, produtos, perigos, documentos de segurança, incompatibilidades, listas e armazenamento.
 
-## 5. Organização e controlo de versões
+A comunicação é feita exclusivamente através do backend, que utiliza as credenciais configuradas no ficheiro de ambiente.
 
-O código-fonte foi organizado num repositório Git, alojado no GitHub. Esta organização permite manter os diferentes componentes do projeto separados e acompanhar as alterações realizadas ao longo do desenvolvimento.
+## 5. Organização do repositório
 
-A estrutura principal do repositório inclui:
+O repositório encontra-se organizado em diferentes pastas:
 
-- `backend/` — código do servidor, rotas, middleware e lógica de negócio.
-- `frontend/` — interface gráfica e respetivos componentes.
-- `database/` — scripts SQL, estrutura da base de dados e dados de apoio.
-- `docs/` — documentação técnica e de análise do projeto.
-- `README.md` — apresentação geral e instruções de referência do projeto.
+- `backend/` – servidor, rotas, middleware, configuração e dados de apoio;
+- `frontend/` – interface React, páginas, componentes, serviços e estilos;
+- `database/` – scripts SQL e estrutura de apoio à base de dados;
+- `docs/` – documentação de análise, requisitos, modelação, testes e utilização;
+- `README.md` – apresentação geral do projeto;
+- `IniciarChemSafe.bat` – inicializador para ambiente Windows.
 
-O Git foi utilizado para registar alterações através de commits, enquanto o GitHub permite manter uma cópia remota do projeto e facilitar a sua consulta e partilha.
+Esta separação permite manter cada componente organizado e facilita a manutenção do projeto.
 
-Foram também adotadas medidas para evitar a inclusão de informação privada no repositório, nomeadamente credenciais e ficheiros de configuração com dados sensíveis.
+## 6. Autenticação e permissões
 
-## 6. Dificuldades e melhorias realizadas
+A autenticação utiliza JSON Web Tokens.
 
-Ao longo do desenvolvimento foram surgindo dificuldades técnicas que exigiram alterações à implementação inicial.
+Depois de iniciar sessão, o backend valida o token e identifica a conta autenticada. O papel da conta é utilizado para determinar se a operação pode ser executada.
 
-Uma das principais áreas de trabalho foi a autenticação e o controlo de permissões. Foi necessário garantir que as operações administrativas fossem protegidas e que os utilizadores comuns apenas tivessem acesso às funcionalidades correspondentes ao seu papel.
+Existem dois papéis:
+- Utilizador comum;
+- Administrador.
 
-A estrutura da base de dados também foi sendo ajustada para acompanhar a evolução dos requisitos, incluindo novas tabelas e atributos destinados à integração de informação proveniente do PubChem, NIST e ECHA.
+As operações administrativas são protegidas no backend através de middleware próprio. A interface também adapta os elementos apresentados ao papel do utilizador, mas a autorização efetiva é sempre verificada no servidor.
 
-Outra área importante foi a organização das incompatibilidades e dos locais de armazenamento, onde foram acrescentadas validações para evitar associações incorretas e estruturas hierárquicas inválidas.
+## 7. Integração de fontes externas
 
-Estas alterações resultaram de um processo contínuo de desenvolvimento, teste e correção, contribuindo para uma aplicação mais consistente e funcional.
+Ao longo do desenvolvimento foram consideradas várias fontes de informação química e regulamentar.
 
-## 7. Considerações finais
+- **PubChem:** pesquisa de substâncias e criação de candidatos sujeitos a aprovação administrativa.
+- **NIST:** pesquisa de informação de referência e estruturas para guardar dados associados.
+- **ECHA:** pesquisa e estruturas para informação regulamentar.
+- **CAMEO:** informação de reatividade e compatibilidade utilizada no contexto das incompatibilidades.
 
-O desenvolvimento do ChemSafe foi um processo gradual, que envolveu a análise dos requisitos, a modelação da informação, a implementação dos diferentes componentes e a sua integração.
+A integração de cada fonte tem um grau de implementação próprio. A existência de uma rota ou tabela não significa que todos os dados dessa fonte estejam automaticamente sincronizados com o catálogo.
 
-A utilização de tecnologias distintas para a interface, lógica de negócio e armazenamento permitiu estruturar a aplicação de forma modular. A adoção de uma metodologia incremental facilitou a identificação de problemas e a introdução de melhorias ao longo do projeto.
+## 8. Dificuldades e melhorias
 
-O resultado é uma aplicação organizada em diferentes componentes, preparada para apoiar a consulta e gestão de informação sobre produtos químicos e para permitir a evolução futura das suas funcionalidades.
+Durante o desenvolvimento foram surgindo dificuldades relacionadas com:
+- Autenticação e utilização dos tokens;
+- Separação entre permissões de utilizador e administrador;
+- Relações e restrições da base de dados;
+- Importação e correspondência de dados externos;
+- Associação de FDS ao âmbito correto de aplicação;
+- Normalização dos pares de produtos nas incompatibilidades;
+- Organização dos locais e registos de armazenamento;
+- Comunicação entre a interface e o backend.
+
+As correções foram sendo introduzidas ao longo do desenvolvimento, acompanhadas por verificações das funcionalidades afetadas.
+
+## 9. Controlo de versões
+
+O projeto utiliza Git para acompanhar as alterações ao código.
+
+O GitHub aloja o repositório remoto, permitindo manter o histórico de versões e consultar a evolução do trabalho.
+
+Os ficheiros com credenciais, configurações privadas e dados sensíveis não devem ser incluídos no repositório.
+
+## 10. Considerações finais
+
+O desenvolvimento do ChemSafe foi um processo gradual, que permitiu passar de uma definição inicial de requisitos para uma aplicação web com funcionalidades de consulta e gestão.
+
+A separação entre frontend, backend e base de dados facilita a manutenção e permite continuar a melhorar o sistema.
+
+A documentação e os scripts SQL devem acompanhar a implementação real, para evitar diferenças entre o que está descrito e o que a aplicação executa.

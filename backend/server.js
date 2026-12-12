@@ -1,78 +1,178 @@
 
+// ============================================================
+// CHEMSAFE - SERVIDOR PRINCIPAL
+// ============================================================
+
+// Carrega as variáveis de ambiente do ficheiro .env do backend.
 require('dotenv').config();
 
+// Módulos principais.
 const express = require('express');
 const cors = require('cors');
+
+// Ligação à base de dados MySQL.
 const pool = require('./src/config/database');
 
+// Middleware de autenticação.
+// Verifica o token e identifica o utilizador em cada pedido.
 const autenticar = require('./src/middleware/auth');
 
+// ============================================================
+// ROTAS
+// ============================================================
+
+const authRoutes = require('./src/routes/auth');
 const produtosRoutes = require('./src/routes/produtos');
 const incompatibilidadesRoutes = require('./src/routes/incompatibilidades');
 const armazenamentoRoutes = require('./src/routes/armazenamento');
 const locaisRoutes = require('./src/routes/locais');
-const referenciasArmazenamentoRoutes = require('./src/routes/referenciasArmazenamento');
+const referenciasArmazenamentoRoutes =
+    require('./src/routes/referenciasArmazenamento');
+
 const pubchemRoutes = require('./src/routes/pubchem');
 const nistRoutes = require('./src/routes/nist');
-const authRoutes = require('./src/routes/auth');
-const deeplRoutes = require('./src/routes/deepl');
 const echaRoutes = require('./src/routes/echa');
 const cameoRoutes = require('./src/routes/cameo');
-const fichasSegurancaRoutes = require('./src/routes/fichaseguranca');
+
+const fichasSegurancaRoutes =
+    require('./src/routes/fichaseguranca');
+
 const listasRoutes = require('./src/routes/listas');
+
+// ============================================================
+// CONFIGURAÇÃO DA APLICAÇÃO
+// ============================================================
 
 const app = express();
 
+// Permite pedidos provenientes do frontend.
 app.use(cors());
-app.use(express.json());
 
-// Rota inicial
+// Permite receber dados em formato JSON.
+app.use(express.json({ limit: '2mb' }));
+
+// Permite receber dados enviados através de formulários.
+app.use(express.urlencoded({
+    extended: true,
+    limit: '2mb'
+}));
+
+// ============================================================
+// ROTAS PÚBLICAS
+// ============================================================
+
+// Página inicial: confirma que o servidor está ativo.
 app.get('/', (req, res) => {
     res.json({
-        mensagem: 'Backend do ChemSafe a funcionar!'
+        sucesso: true,
+        mensagem: 'Backend do ChemSafe a funcionar!',
+        versao: '1.0.0'
     });
 });
 
-// Testar ligação ao MySQL (apenas utilizadores autenticados)
+// Autenticação: registo, login e gestão do perfil.
+app.use('/auth', authRoutes);
+
+// ============================================================
+// TESTE DA LIGAÇÃO À BASE DE DADOS
+// ============================================================
+
+// Esta rota exige autenticação para não expor informações
+// da infraestrutura a utilizadores não autenticados.
 app.get('/teste-database', autenticar, async (req, res) => {
     try {
-        const [resultado] = await pool.query(
-            'SELECT DATABASE() AS base_dados'
-        );
+        const [resultado] = await pool.query('SELECT 1 AS ligado');
 
         res.json({
-            mensagem: 'Ligação ao MySQL realizada com sucesso!',
-            base_dados: resultado[0].base_dados
+            sucesso: true,
+            mensagem: 'Ligação à base de dados estabelecida.',
+            resultado: resultado[0]
         });
 
     } catch (erro) {
-        console.error('Erro na ligação ao MySQL:', erro.message);
+        console.error('Erro no teste da base de dados:', erro);
 
         res.status(500).json({
-            mensagem: 'Não foi possível ligar ao MySQL.'
+            sucesso: false,
+            mensagem: 'Não foi possível estabelecer ligação à base de dados.'
         });
     }
 });
 
-// Autenticação
-app.use('/auth', authRoutes);
+// ============================================================
+// ROTAS PROTEGIDAS
+// ============================================================
 
-// Rotas protegidas
+// Catálogo de produtos químicos.
 app.use('/produtos', autenticar, produtosRoutes);
+
+// Consulta e gestão de incompatibilidades químicas.
 app.use('/incompatibilidades', autenticar, incompatibilidadesRoutes);
+
+// Consulta e gestão do armazenamento.
 app.use('/armazenamento', autenticar, armazenamentoRoutes);
+
+// Consulta e gestão dos locais de armazenamento.
 app.use('/locais', autenticar, locaisRoutes);
-app.use('/referencias-armazenamento', autenticar, referenciasArmazenamentoRoutes);
+
+// Referências e recomendações para armazenamento.
+app.use(
+    '/referencias-armazenamento',
+    autenticar,
+    referenciasArmazenamentoRoutes
+);
+
+// Integração com PubChem.
 app.use('/pubchem', autenticar, pubchemRoutes);
+
+// Integração com NIST.
 app.use('/nist', autenticar, nistRoutes);
-app.use('/deepl', deeplRoutes);
+
+// Integração com ECHA.
 app.use('/echa', autenticar, echaRoutes);
+
+// Integração com CAMEO.
 app.use('/cameo', autenticar, cameoRoutes);
+
+// Fichas de dados de segurança.
 app.use('/fichas-seguranca', autenticar, fichasSegurancaRoutes);
+
+// Listas pessoais de produtos químicos.
 app.use('/listas', autenticar, listasRoutes);
 
-// Iniciar servidor
-const PORT = 3000;
+// ============================================================
+// TRATAMENTO DE ROTAS INEXISTENTES
+// ============================================================
+
+app.use((req, res) => {
+    res.status(404).json({
+        sucesso: false,
+        mensagem: 'A rota solicitada não existe.'
+    });
+});
+
+// ============================================================
+// TRATAMENTO GLOBAL DE ERROS
+// ============================================================
+
+app.use((erro, req, res, next) => {
+    console.error('Erro no servidor:', erro);
+
+    if (res.headersSent) {
+        return next(erro);
+    }
+
+    res.status(500).json({
+        sucesso: false,
+        mensagem: 'Ocorreu um erro interno no servidor.'
+    });
+});
+
+// ============================================================
+// ARRANQUE DO SERVIDOR
+// ============================================================
+
+const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
     console.log(`Backend do ChemSafe ativo em http://localhost:${PORT}`);

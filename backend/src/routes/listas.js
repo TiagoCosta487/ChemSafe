@@ -4,50 +4,149 @@ const pool = require('../config/database');
 
 const router = express.Router();
 
-  router.use((req, res, next) => {
-    console.log('LISTAS RECEBEU:', req.method, req.originalUrl);
-    next();
-});
+// =====================================================
+// FUNÇÕES AUXILIARES
+// =====================================================
 
-// Consultar todas as listas do utilizador autenticado
+// Validar IDs recebidos através dos parâmetros ou do body.
+function validarID(valor) {
+    const id = Number(valor);
+
+    return Number.isInteger(id) && id > 0
+        ? id
+        : null;
+}
+
+// Validar e normalizar os dados de uma lista.
+function validarDadosLista(body) {
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+        return {
+            erro: 'Os dados enviados são inválidos.'
+        };
+    }
+
+    if (
+        typeof body.nome !== 'string' ||
+        !body.nome.trim()
+    ) {
+        return {
+            erro: 'O nome da lista é obrigatório.'
+        };
+    }
+
+    const nome = body.nome.trim();
+
+    if (nome.length > 150) {
+        return {
+            erro: 'O nome da lista não pode ultrapassar 150 caracteres.'
+        };
+    }
+
+    // A descrição é opcional, mas, quando indicada,
+    // tem de ser texto.
+    if (
+        body.descricao !== undefined &&
+        body.descricao !== null &&
+        typeof body.descricao !== 'string'
+    ) {
+        return {
+            erro: 'A descrição da lista deve ser texto.'
+        };
+    }
+
+    const descricao = body.descricao
+        ? body.descricao.trim() || null
+        : null;
+
+    // A cor deve ser um código hexadecimal de seis dígitos.
+    const cor = body.cor || '#2F855A';
+
+    if (
+        typeof cor !== 'string' ||
+        !/^#[0-9A-Fa-f]{6}$/.test(cor)
+    ) {
+        return {
+            erro: 'A cor indicada não é válida.'
+        };
+    }
+
+    return {
+        dados: {
+            nome,
+            descricao,
+            cor
+        }
+    };
+}
+
+// =====================================================
+// CONSULTAR TODAS AS LISTAS DO UTILIZADOR
+// =====================================================
+
 router.get('/', async (req, res) => {
     try {
-        const [listas] = await pool.query(
-            `SELECT
+        const conta_ID = req.utilizador.conta_ID;
+
+        // A condição conta_ID garante que cada utilizador
+        // apenas consulta as listas da sua própria conta.
+        const [listas] = await pool.query(`
+            SELECT
                 l.lista_ID,
                 l.nome,
                 l.descricao,
                 l.cor,
                 l.data_criacao,
                 COUNT(lp.produto_ID) AS total_produtos
-             FROM Lista l
-             LEFT JOIN ListaProduto lp
+            FROM Lista l
+            LEFT JOIN ListaProduto lp
                 ON lp.lista_ID = l.lista_ID
-             WHERE l.conta_ID = ?
-             GROUP BY l.lista_ID
-             ORDER BY l.data_criacao DESC`,
-            [req.utilizador.conta_ID]
-        );
+            WHERE l.conta_ID = ?
+            GROUP BY l.lista_ID
+            ORDER BY l.data_criacao DESC
+        `, [conta_ID]);
 
-        res.json(listas);
+        return res.json(listas);
 
     } catch (erro) {
-        console.error('Erro ao consultar listas:', erro.message);
-        res.status(500).json({
+        console.error('Erro ao consultar listas:', erro);
+
+        return res.status(500).json({
             mensagem: 'Erro ao consultar listas.'
         });
     }
 });
 
-// Consultar uma lista e os respetivos produtos
+// =====================================================
+// CONSULTAR UMA LISTA E OS SEUS PRODUTOS
+// =====================================================
+
 router.get('/:id', async (req, res) => {
     try {
-        const [listas] = await pool.query(
-            `SELECT lista_ID, nome, descricao, cor, data_criacao
-             FROM Lista
-             WHERE lista_ID = ? AND conta_ID = ?`,
-            [req.params.id, req.utilizador.conta_ID]
-        );
+        const lista_ID = validarID(req.params.id);
+
+        if (!lista_ID) {
+            return res.status(400).json({
+                mensagem: 'ID de lista inválido.'
+            });
+        }
+
+        const conta_ID = req.utilizador.conta_ID;
+
+        // Confirmar primeiro que a lista pertence ao utilizador.
+        const [listas] = await pool.query(`
+            SELECT
+                lista_ID,
+                nome,
+                descricao,
+                cor,
+                data_criacao
+            FROM Lista
+            WHERE lista_ID = ?
+              AND conta_ID = ?
+        `, [
+            lista_ID,
+            conta_ID
+        ]);
 
         if (listas.length === 0) {
             return res.status(404).json({
@@ -55,8 +154,8 @@ router.get('/:id', async (req, res) => {
             });
         }
 
-        const [produtos] = await pool.query(
-            `SELECT
+        const [produtos] = await pool.query(`
+            SELECT
                 p.produto_ID,
                 p.nome_comum,
                 p.nome_IUPAC,
@@ -66,56 +165,55 @@ router.get('/:id', async (req, res) => {
                 p.massa_volumica,
                 p.estado_fisico,
                 lp.data_adicao
-             FROM ListaProduto lp
-             INNER JOIN ProdutoQuimico p
+            FROM ListaProduto lp
+            INNER JOIN ProdutoQuimico p
                 ON p.produto_ID = lp.produto_ID
-             WHERE lp.lista_ID = ?
-             ORDER BY lp.data_adicao DESC`,
-            [req.params.id]
-        );
+            WHERE lp.lista_ID = ?
+            ORDER BY lp.data_adicao DESC
+        `, [lista_ID]);
 
-        res.json({
+        return res.json({
             ...listas[0],
             produtos
         });
 
     } catch (erro) {
-        console.error('Erro ao consultar lista:', erro.message);
-        res.status(500).json({
+        console.error('Erro ao consultar lista:', erro);
+
+        return res.status(500).json({
             mensagem: 'Erro ao consultar lista.'
         });
     }
 });
 
-// Criar uma lista
+// =====================================================
+// CRIAR LISTA
+// =====================================================
+
 router.post('/', async (req, res) => {
-    const { nome, descricao , cor} = req.body;
-
-    if (!nome || !nome.trim()) {
-        return res.status(400).json({
-            mensagem: 'O nome da lista é obrigatório.'
-        });
-    }
-
-    if (nome.trim().length > 150) {
-        return res.status(400).json({
-            mensagem: 'O nome não pode ultrapassar 150 caracteres.'
-        });
-    }
-
     try {
-        const [resultado] = await pool.query(
-            `INSERT INTO Lista (conta_ID, nome, descricao,cor)
-             VALUES (?, ?, ?,?)`,
-            [
-                req.utilizador.conta_ID,
-                nome.trim(),
-                descricao || null,
-                cor || '#2F855A'
-            ]
-        );
+        const validacao = validarDadosLista(req.body);
 
-        res.status(201).json({
+        if (validacao.erro) {
+            return res.status(400).json({
+                mensagem: validacao.erro
+            });
+        }
+
+        const { nome, descricao, cor } = validacao.dados;
+
+        const [resultado] = await pool.query(`
+            INSERT INTO Lista
+                (conta_ID, nome, descricao, cor)
+            VALUES (?, ?, ?, ?)
+        `, [
+            req.utilizador.conta_ID,
+            nome,
+            descricao,
+            cor
+        ]);
+
+        return res.status(201).json({
             mensagem: 'Lista criada com sucesso.',
             lista_ID: resultado.insertId
         });
@@ -127,56 +225,66 @@ router.post('/', async (req, res) => {
             });
         }
 
-        console.error('Erro ao criar lista:', erro.message);
-        res.status(500).json({
+        console.error('Erro ao criar lista:', erro);
+
+        return res.status(500).json({
             mensagem: 'Erro ao criar lista.'
         });
     }
 });
 
+// =====================================================
+// EDITAR LISTA
+// =====================================================
 
-// Editar uma lista
 router.put('/:id', async (req, res) => {
-    const { nome, descricao, cor } = req.body;
-
-    if (!nome || !nome.trim()) {
-        return res.status(400).json({
-            mensagem: 'O nome da lista é obrigatório.'
-        });
-    }
-
-    if (nome.trim().length > 150) {
-        return res.status(400).json({
-            mensagem: 'O nome não pode ultrapassar 150 caracteres.'
-        });
-    }
-
-    if (cor && !/^#[0-9A-Fa-f]{6}$/.test(cor)) {
-        return res.status(400).json({
-            mensagem: 'A cor indicada não é válida.'
-        });
-    }
-
     try {
-        const [resultado] = await pool.query(
-            `UPDATE Lista
-             SET nome = ?, descricao = ?, cor = ?
-             WHERE lista_ID = ? AND conta_ID = ?`,
-            [
-                nome.trim(),
-                descricao || null,
-                cor || '#2F855A',
-                req.params.id,
-                req.utilizador.conta_ID
-            ]
-        );
+        const lista_ID = validarID(req.params.id);
 
+        if (!lista_ID) {
+            return res.status(400).json({
+                mensagem: 'ID de lista inválido.'
+            });
+        }
+
+        const validacao = validarDadosLista(req.body);
+
+        if (validacao.erro) {
+            return res.status(400).json({
+                mensagem: validacao.erro
+            });
+        }
+
+        const { nome, descricao, cor } = validacao.dados;
+
+        const [resultado] = await pool.query(`
+            UPDATE Lista
+            SET
+                nome = ?,
+                descricao = ?,
+                cor = ?
+            WHERE lista_ID = ?
+              AND conta_ID = ?
+        `, [
+            nome,
+            descricao,
+            cor,
+            lista_ID,
+            req.utilizador.conta_ID
+        ]);
+
+        // Um UPDATE pode não alterar linhas quando os valores
+        // enviados são iguais aos que já estavam guardados.
         if (resultado.affectedRows === 0) {
-            const [listas] = await pool.query(
-                `SELECT lista_ID FROM Lista
-                 WHERE lista_ID = ? AND conta_ID = ?`,
-                [req.params.id, req.utilizador.conta_ID]
-            );
+            const [listas] = await pool.query(`
+                SELECT lista_ID
+                FROM Lista
+                WHERE lista_ID = ?
+                  AND conta_ID = ?
+            `, [
+                lista_ID,
+                req.utilizador.conta_ID
+            ]);
 
             if (listas.length === 0) {
                 return res.status(404).json({
@@ -185,7 +293,7 @@ router.put('/:id', async (req, res) => {
             }
         }
 
-        res.json({
+        return res.json({
             mensagem: 'Lista atualizada com sucesso.'
         });
 
@@ -196,29 +304,45 @@ router.put('/:id', async (req, res) => {
             });
         }
 
-        console.error('Erro ao editar lista:', erro.message);
+        console.error('Erro ao editar lista:', erro);
 
-        res.status(500).json({
+        return res.status(500).json({
             mensagem: 'Erro ao editar lista.'
         });
     }
 });
 
-// Adicionar produto a uma lista
+// =====================================================
+// ADICIONAR PRODUTO A UMA LISTA
+// =====================================================
+
 router.post('/:id/produtos', async (req, res) => {
-    const { produto_ID } = req.body;
-
-    if (!produto_ID) {
-        return res.status(400).json({
-            mensagem: 'O identificador do produto é obrigatório.'
-        });
-    }
-
     try {
-        const [listas] = await pool.query(
-            'SELECT lista_ID FROM Lista WHERE lista_ID = ? AND conta_ID = ?',
-            [req.params.id, req.utilizador.conta_ID]
-        );
+        const lista_ID = validarID(req.params.id);
+        const produto_ID = validarID(req.body?.produto_ID);
+
+        if (!lista_ID) {
+            return res.status(400).json({
+                mensagem: 'ID de lista inválido.'
+            });
+        }
+
+        if (!produto_ID) {
+            return res.status(400).json({
+                mensagem: 'O identificador do produto é inválido.'
+            });
+        }
+
+        // Confirmar que a lista pertence ao utilizador.
+        const [listas] = await pool.query(`
+            SELECT lista_ID
+            FROM Lista
+            WHERE lista_ID = ?
+              AND conta_ID = ?
+        `, [
+            lista_ID,
+            req.utilizador.conta_ID
+        ]);
 
         if (listas.length === 0) {
             return res.status(404).json({
@@ -226,10 +350,12 @@ router.post('/:id/produtos', async (req, res) => {
             });
         }
 
-        const [produtos] = await pool.query(
-            'SELECT produto_ID FROM ProdutoQuimico WHERE produto_ID = ?',
-            [produto_ID]
-        );
+        // Confirmar que o produto existe no catálogo.
+        const [produtos] = await pool.query(`
+            SELECT produto_ID
+            FROM ProdutoQuimico
+            WHERE produto_ID = ?
+        `, [produto_ID]);
 
         if (produtos.length === 0) {
             return res.status(404).json({
@@ -237,13 +363,16 @@ router.post('/:id/produtos', async (req, res) => {
             });
         }
 
-        await pool.query(
-            `INSERT INTO ListaProduto (lista_ID, produto_ID)
-             VALUES (?, ?)`,
-            [req.params.id, produto_ID]
-        );
+        await pool.query(`
+            INSERT INTO ListaProduto
+                (lista_ID, produto_ID)
+            VALUES (?, ?)
+        `, [
+            lista_ID,
+            produto_ID
+        ]);
 
-        res.status(201).json({
+        return res.status(201).json({
             mensagem: 'Produto adicionado à lista.'
         });
 
@@ -254,28 +383,45 @@ router.post('/:id/produtos', async (req, res) => {
             });
         }
 
-        console.error('Erro ao adicionar produto:', erro.message);
-        res.status(500).json({
+        console.error('Erro ao adicionar produto:', erro);
+
+        return res.status(500).json({
             mensagem: 'Erro ao adicionar produto à lista.'
         });
     }
 });
 
-// Remover produto de uma lista
+// =====================================================
+// REMOVER PRODUTO DE UMA LISTA
+// =====================================================
+
 router.delete('/:id/produtos/:produtoID', async (req, res) => {
     try {
-        const [resultado] = await pool.query(
-            `DELETE lp FROM ListaProduto lp
-             INNER JOIN Lista l ON l.lista_ID = lp.lista_ID
-             WHERE lp.lista_ID = ?
-             AND lp.produto_ID = ?
-             AND l.conta_ID = ?`,
-            [
-                req.params.id,
-                req.params.produtoID,
-                req.utilizador.conta_ID
-            ]
-        );
+        const lista_ID = validarID(req.params.id);
+        const produto_ID = validarID(req.params.produtoID);
+
+        if (!lista_ID || !produto_ID) {
+            return res.status(400).json({
+                mensagem: 'ID de lista ou de produto inválido.'
+            });
+        }
+
+        // A eliminação é feita através de uma junção com Lista.
+        // Assim, não é possível remover produtos de listas
+        // pertencentes a outras contas.
+        const [resultado] = await pool.query(`
+            DELETE lp
+            FROM ListaProduto lp
+            INNER JOIN Lista l
+                ON l.lista_ID = lp.lista_ID
+            WHERE lp.lista_ID = ?
+              AND lp.produto_ID = ?
+              AND l.conta_ID = ?
+        `, [
+            lista_ID,
+            produto_ID,
+            req.utilizador.conta_ID
+        ]);
 
         if (resultado.affectedRows === 0) {
             return res.status(404).json({
@@ -283,67 +429,105 @@ router.delete('/:id/produtos/:produtoID', async (req, res) => {
             });
         }
 
-        res.json({
+        return res.json({
             mensagem: 'Produto removido da lista.'
         });
 
     } catch (erro) {
-        console.error('Erro ao remover produto:', erro.message);
-        res.status(500).json({
-            mensagem: 'Erro ao remover produto.'
+        console.error('Erro ao remover produto:', erro);
+
+        return res.status(500).json({
+            mensagem: 'Erro ao remover produto da lista.'
         });
     }
 });
 
-// Apagar uma lista
+// =====================================================
+// ELIMINAR LISTA
+// =====================================================
+
 router.delete('/:id', async (req, res) => {
     let conexao;
+    let transacaoIniciada = false;
 
     try {
-        conexao = await pool.getConnection();
-        await conexao.beginTransaction();
+        const lista_ID = validarID(req.params.id);
 
-        const [listas] = await conexao.query(
-            'SELECT lista_ID FROM Lista WHERE lista_ID = ? AND conta_ID = ?',
-            [req.params.id, req.utilizador.conta_ID]
-        );
+        if (!lista_ID) {
+            return res.status(400).json({
+                mensagem: 'ID de lista inválido.'
+            });
+        }
+
+        conexao = await pool.getConnection();
+
+        await conexao.beginTransaction();
+        transacaoIniciada = true;
+
+        // Confirmar a propriedade da lista antes de eliminar
+        // qualquer registo associado.
+        const [listas] = await conexao.query(`
+            SELECT lista_ID
+            FROM Lista
+            WHERE lista_ID = ?
+              AND conta_ID = ?
+            FOR UPDATE
+        `, [
+            lista_ID,
+            req.utilizador.conta_ID
+        ]);
 
         if (listas.length === 0) {
             await conexao.rollback();
+            transacaoIniciada = false;
 
             return res.status(404).json({
                 mensagem: 'Lista não encontrada.'
             });
         }
 
+        // Remover primeiro os produtos associados.
         await conexao.query(
             'DELETE FROM ListaProduto WHERE lista_ID = ?',
-            [req.params.id]
+            [lista_ID]
         );
 
-        await conexao.query(
-            'DELETE FROM Lista WHERE lista_ID = ? AND conta_ID = ?',
-            [req.params.id, req.utilizador.conta_ID]
-        );
+        // Remover a lista depois de eliminar as associações.
+        await conexao.query(`
+            DELETE FROM Lista
+            WHERE lista_ID = ?
+              AND conta_ID = ?
+        `, [
+            lista_ID,
+            req.utilizador.conta_ID
+        ]);
 
         await conexao.commit();
+        transacaoIniciada = false;
 
-        res.json({
+        return res.json({
             mensagem: 'Lista eliminada com sucesso.'
         });
 
-        } catch (erro) {
-        if (conexao) {
+    } catch (erro) {
+        // Reverter apenas quando a transação foi iniciada
+        // e ainda não foi concluída.
+        if (conexao && transacaoIniciada) {
             await conexao.rollback();
+            transacaoIniciada = false;
         }
 
-        console.error('Erro ao apagar lista:', erro.message);
-        res.status(500).json({
+        console.error('Erro ao apagar lista:', erro);
+
+        return res.status(500).json({
             mensagem: 'Erro ao apagar lista.'
         });
 
     } finally {
-        conexao.release();
+        // Libertar a ligação mesmo quando ocorre um erro.
+        if (conexao) {
+            conexao.release();
+        }
     }
 });
 

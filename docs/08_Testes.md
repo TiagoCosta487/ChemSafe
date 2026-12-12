@@ -1,79 +1,107 @@
-# 08 — Testes e Validação
+# Testes e Validação do ChemSafe
 
 ## 1. Introdução
 
-Os testes realizados no ChemSafe têm como objetivo verificar o funcionamento das principais funcionalidades da aplicação, a consistência dos dados armazenados e o cumprimento das regras de acesso definidas.
+Os testes do ChemSafe têm como objetivo verificar o funcionamento das funcionalidades implementadas, a comunicação entre os diferentes componentes e o cumprimento das regras de acesso.
 
-A validação é importante para identificar erros, confirmar o comportamento esperado das operações e garantir que as funcionalidades destinadas aos administradores não podem ser executadas por utilizadores sem as permissões necessárias.
+A validação é especialmente importante nas operações de administração, uma vez que a aplicação distingue utilizadores comuns de administradores.
+
+Os testes descritos neste documento correspondem a verificações realizadas durante o desenvolvimento e a verificações que ainda devem ser executadas antes da entrega final.
 
 ## 2. Estratégia de testes
 
-A validação do ChemSafe foi organizada em diferentes áreas:
+Foram consideradas quatro áreas principais:
 
-- **Testes funcionais:** verificam se as funcionalidades principais executam corretamente as operações previstas.
-- **Testes de validação de dados:** verificam se os dados introduzidos respeitam as condições definidas.
-- **Testes de autenticação e autorização:** confirmam a identificação dos utilizadores e a aplicação das permissões associadas aos diferentes papéis.
-- **Testes de integração:** verificam a comunicação entre o frontend, o backend e a base de dados, bem como a interação com fontes externas.
-
-Os testes são realizados no ambiente de desenvolvimento, recorrendo a pedidos HTTP, à consulta da base de dados e à utilização da aplicação.
+- **Testes funcionais:** verificam se as funcionalidades executam as operações previstas.
+- **Testes de validação:** verificam se os dados introduzidos respeitam as regras definidas.
+- **Testes de autenticação e autorização:** verificam o acesso e as permissões de cada papel.
+- **Testes de integração:** verificam a comunicação entre frontend, backend, base de dados e fontes externas.
 
 ## 3. Ambiente de testes
 
-O ambiente utilizado para o desenvolvimento e validação do ChemSafe inclui:
-
 | Tecnologia ou ferramenta | Utilização |
 |---|---|
-| MySQL | Armazenamento e consulta dos dados. |
-| MySQL Workbench | Verificação da estrutura e dos registos da base de dados. |
+| MySQL Server | Execução da base de dados. |
+| MySQL Workbench | Consulta e verificação dos dados. |
 | Node.js | Execução do backend. |
-| Express | Gestão das rotas e dos pedidos HTTP. |
-| React | Desenvolvimento e teste da interface. |
-| PowerShell | Envio de pedidos HTTP e verificação das respostas do backend. |
-| Visual Studio Code | Desenvolvimento e análise do código. |
+| Express | Gestão das rotas da API. |
+| React | Interface da aplicação. |
+| PowerShell | Pedidos HTTP e testes do backend. |
+| Visual Studio Code | Análise e desenvolvimento do código. |
+| Navegador web | Testes de utilização da interface. |
 
-## 4. Testes funcionais
-
-A tabela seguinte apresenta os principais testes realizados ou previstos para validar o comportamento do sistema.
+## 4. Testes funcionais e de integração
 
 | ID | Funcionalidade | Procedimento | Resultado esperado | Estado |
 |---|---|---|---|---|
-| T01 | Inicialização do backend | Executar `node server.js`. | O servidor inicia e fica disponível na porta configurada. | Verificado |
-| T02 | Autenticação | Efetuar login com credenciais válidas. | A conta é autenticada e é disponibilizado um token de acesso. | Verificado |
-| T03 | Controlo de permissões | Tentar executar uma operação administrativa sem as permissões necessárias. | A operação é recusada. | Verificado |
-| T04 | Gestão de listas | Criar uma lista pessoal e adicionar ou remover um produto. | A lista e os respetivos produtos são atualizados corretamente. | Verificado |
-| T05 | Incompatibilidades | Tentar associar um produto a si próprio. | A associação é rejeitada. | Verificado |
-| T06 | Validação de produtos | Tentar associar uma incompatibilidade a um produto inexistente. | A operação é rejeitada. | Verificado |
-| T07 | Integração PubChem | Pesquisar um composto e criar um candidato para validação. | O composto é registado como candidato pendente. | Verificado |
-| T08 | Aprovação PubChem | Aprovar um candidato através de uma conta administradora. | O produto é adicionado ao catálogo principal. | Verificado |
-| T09 | Validação de quantidades | Tentar registar uma quantidade nula ou negativa. | A aplicação rejeita valores que não sejam positivos. | Por validar |
-| T10 | Duplicação de listas | Criar duas listas com o mesmo nome na mesma conta. | A duplicação é impedida. | Por validar |
-| T11 | Hierarquia de locais | Tentar criar uma relação hierárquica que origine um ciclo. | A operação é rejeitada. | Por validar |
-| T12 | Gestão de FDS | Consultar e verificar os documentos associados aos produtos. | São apresentados os documentos e respetivos metadados. | Por validar |
+| T01 | Inicialização do backend | Executar o servidor. | O backend fica disponível na porta configurada. | Confirmado durante o desenvolvimento |
+| T02 | Autenticação | Iniciar sessão com credenciais válidas. | É emitido um token e o utilizador acede à aplicação. | Confirmado durante o desenvolvimento |
+| T03 | Perfil | Consultar o perfil autenticado. | São apresentados os dados da conta. | Confirmado durante o desenvolvimento |
+| T04 | Autorização administrativa | Executar uma operação administrativa com uma conta sem permissões. | A operação é recusada. | Confirmado durante o desenvolvimento |
+| T05 | Gestão de locais | Consultar locais como utilizador comum. | Os locais são apresentados sem permitir a sua gestão. | Confirmado durante o desenvolvimento |
+| T06 | Gestão de locais | Criar ou editar locais como administrador. | A operação é permitida. | Confirmado durante o desenvolvimento |
+| T07 | Armazenamento | Consultar os registos como utilizador comum. | Os registos são apresentados em modo de consulta. | Confirmado durante o desenvolvimento |
+| T08 | Armazenamento | Criar ou editar registos como administrador. | A operação é permitida. | Confirmado durante o desenvolvimento |
+| T09 | Listas pessoais | Criar e alterar uma lista. | A lista é guardada e atualizada. | Confirmado durante o desenvolvimento |
+| T10 | Incompatibilidades | Tentar criar uma incompatibilidade de um produto consigo próprio. | A operação é rejeitada. | Confirmado durante o desenvolvimento |
+| T11 | PubChem | Pesquisar e guardar um candidato. | O candidato fica disponível para análise. | Confirmado durante o desenvolvimento |
+| T12 | Aprovação PubChem | Aprovar um candidato como administrador. | O produto é integrado no catálogo, quando os dados são válidos. | Confirmado durante o desenvolvimento |
+| T13 | FDS | Consultar os documentos associados a produtos. | São apresentados os metadados e documentos disponíveis. | Confirmado durante o desenvolvimento |
+| T14 | Quantidades | Introduzir uma quantidade negativa. | A operação é rejeitada. | Por validar nesta revisão |
+| T15 | Hierarquia de locais | Criar uma relação hierárquica circular. | A operação é rejeitada. | Por validar nesta revisão |
+| T16 | CAMEO | Importar informação de compatibilidade. | Os registos são processados e associados aos produtos correspondentes. | Por validar integralmente |
+| T17 | NIST | Pesquisar um composto. | São apresentados os dados encontrados na fonte. | Confirmado durante o desenvolvimento |
+| T18 | ECHA | Executar uma pesquisa. | São apresentados os resultados disponibilizados pelo serviço. | Por validar integralmente |
+| T19 | Alertas | Colocar no mesmo local produtos com incompatibilidades registadas. | O sistema apresenta o alerta correspondente. | Por validar nesta revisão |
+| T20 | Idiomas | Alterar o idioma da interface. | Os textos da interface são apresentados no idioma selecionado. | Por validar integralmente |
 
-Os testes assinalados como verificados correspondem a funcionalidades já experimentadas durante o desenvolvimento. Os restantes devem ser executados e confirmados antes da entrega final.
+O estado dos testes deve ser atualizado apenas depois da respetiva execução.
 
-## 5. Resultados e observações
+## 5. Testes de autorização
 
-Os testes realizados permitiram confirmar o funcionamento de várias funcionalidades do backend, nomeadamente a inicialização do servidor, a autenticação, o controlo de permissões, a gestão de listas pessoais e a validação de incompatibilidades.
+As operações administrativas são protegidas no backend através de middleware de autorização.
 
-Foi também verificado o fluxo de integração com o PubChem, desde a pesquisa de compostos até à criação de candidatos e respetiva aprovação administrativa.
+A interface também adapta os elementos apresentados ao papel da conta, mas esta separação visual não substitui a validação do servidor.
 
-Durante o desenvolvimento foram identificados e corrigidos problemas relacionados com a autenticação, a utilização de tokens e a aplicação das permissões administrativas.
+Foram consideradas as seguintes situações:
 
-A realização destes testes permitiu melhorar a estabilidade do backend e confirmar o funcionamento de operações importantes para o projeto.
+- Utilizador comum a consultar locais;
+- Utilizador comum a consultar armazenamento;
+- Utilizador comum a tentar executar operações administrativas;
+- Administrador a criar e editar locais;
+- Administrador a criar e editar registos de armazenamento;
+- Administrador a gerir informação de segurança.
 
-## 6. Limitações dos testes
+O objetivo é garantir que uma operação não autorizada é recusada mesmo quando o pedido é enviado diretamente para a API.
 
-Apesar das validações realizadas, nem todas as funcionalidades foram ainda submetidas a uma bateria completa de testes.
+## 6. Resultados e observações
 
-Em particular, é necessário aprofundar a validação da interface, da integração entre frontend e backend, da gestão de Fichas de Dados de Segurança e das operações relacionadas com os locais e registos de armazenamento.
+Durante o desenvolvimento foram identificados e corrigidos problemas relacionados com a autenticação, utilização do token JWT, permissões administrativas e comunicação entre frontend e backend.
 
-Também é importante testar diferentes situações de erro, incluindo dados inválidos, campos em falta, acessos não autorizados e tentativas de duplicação de registos.
+Foram também realizadas verificações às operações de consulta e gestão de locais e armazenamento, distinguindo o acesso de utilizadores comuns do acesso administrativo.
 
-Assim, os resultados apresentados devem ser entendidos como uma validação do estado de desenvolvimento do projeto, e não como uma certificação de ausência de erros.
+A integração PubChem foi desenvolvida com um processo de análise e aprovação de candidatos.
 
-## 7. Considerações finais
+A implementação das restantes fontes externas e a validação de todos os cenários de incompatibilidade devem ser consideradas separadamente, uma vez que a existência de uma rota ou tabela não comprova, por si só, o funcionamento completo da integração.
 
-Os testes constituem uma etapa essencial do desenvolvimento do ChemSafe, permitindo verificar se as funcionalidades implementadas correspondem aos requisitos definidos.
+## 7. Limitações dos testes
 
-A validação realizada até ao momento confirmou o funcionamento de várias operações fundamentais, mas continua a ser necessário executar testes adicionais, sobretudo na interface e na integração global dos diferentes componentes.
+Os testes realizados durante o desenvolvimento não constituem uma certificação de ausência de erros.
+
+Continuam a ser importantes:
+- Testes completos da interface;
+- Testes com diferentes contas e papéis;
+- Testes de dados inválidos;
+- Testes de integridade da base de dados;
+- Testes de importação e correspondência de nomes;
+- Testes de alertas de incompatibilidade;
+- Testes de instalação num computador sem ambiente de desenvolvimento;
+- Testes de recuperação através de backup.
+
+A estrutura real da base de dados deve também ser comparada com os scripts SQL, em particular nas tabelas FichaSeguranca e Incompatibilidade.
+
+## 8. Considerações finais
+
+Os testes permitiram validar várias funcionalidades fundamentais do ChemSafe e corrigir problemas identificados durante a implementação.
+
+A validação deve continuar a acompanhar a evolução da aplicação, mantendo uma distinção clara entre testes executados, testes pendentes e funcionalidades ainda não verificadas.

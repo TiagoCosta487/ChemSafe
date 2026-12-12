@@ -67,10 +67,13 @@ WHERE NOT EXISTS (
 -- classificacoes oficiais verificadas para cada fornecedor.
 INSERT INTO ProdutoPerigo
 (produto_ID, perigo_ID, classe_perigo, categoria_perigo,
- tipo_classificacao, fonte, data_validacao)
+ tipo_classificacao, fonte, data_validacao, estado_validacao)
 SELECT p.produto_ID, h.perigo_ID,
        h.classe_perigo, h.categoria_perigo,
-       'demonstrativa', 'Dados demonstrativos de teste', CURRENT_DATE()
+       'demonstrativa',
+'Dados demonstrativos de teste',
+NULL,
+'por_verificar'
 FROM (
     SELECT '64-17-5' CAS, 'H225' codigo_H
     UNION ALL SELECT '64-17-5', 'H319'
