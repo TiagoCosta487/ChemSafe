@@ -104,7 +104,7 @@ WHERE estado IN ('aceite', 'rejeitado')
   AND administrador_ID IS NULL;
 
 -- 6. REGISTOS NIST SEM PROPRIEDADES
-SELECT n.nist_ID, n.produto_ID, n.identificador_NIST
+SELECT n.nist_ID, n.produto_ID, n.identifier_NIST
 FROM ProdutoNIST n
 LEFT JOIN PropriedadeNIST p ON p.nist_ID = n.nist_ID
 WHERE p.propriedade_NIST_ID IS NULL;

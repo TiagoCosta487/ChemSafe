@@ -2,9 +2,40 @@
 USE chemsafe;
 
 -- =========================================================
--- PROCEDURE 1 - Pesquisar produtos químicos
--- Permite pesquisar produtos pelo nome comum ou pelo
--- número CAS, apresentando os respetivos dados principais.
+-- CHEMSAFE
+-- 05 - PROCEDIMENTOS ARMAZENADOS
+-- Compatibilidade: MySQL 8.0+
+-- =========================================================
+--
+-- Este ficheiro define procedimentos armazenados para
+-- executar operações de consulta diretamente na base
+-- de dados.
+--
+-- Os procedimentos permitem centralizar consultas
+-- reutilizáveis, evitando repetir a mesma instrução SQL
+-- em diferentes operações.
+--
+-- Procedimentos incluídos:
+--   1. sp_pesquisar_produto
+--   2. sp_consultar_inventario_local
+--
+-- Este ficheiro não cria tabelas nem insere dados.
+-- Deve ser executado depois da criação do esquema.
+-- =========================================================
+
+
+-- =========================================================
+-- 1. PESQUISAR PRODUTOS QUÍMICOS
+-- =========================================================
+--
+-- Permite pesquisar produtos através do nome comum
+-- ou do número CAS.
+--
+-- O parâmetro recebido é tratado com TRIM para remover
+-- espaços no início e no fim.
+--
+-- A pesquisa pelo nome utiliza correspondência parcial,
+-- enquanto o número CAS é comparado integralmente.
 -- =========================================================
 
 DROP PROCEDURE IF EXISTS sp_pesquisar_produto;
@@ -19,10 +50,12 @@ BEGIN
 
     SET v_termo = TRIM(p_termo);
 
-    -- Impede pesquisas sem um termo válido.
+    -- Uma pesquisa vazia não deve devolver todo o catálogo.
+    -- O erro explícito obriga o utilizador a fornecer um termo.
     IF v_termo IS NULL OR v_termo = '' THEN
         SIGNAL SQLSTATE '45000'
-            SET MESSAGE_TEXT = 'Indique um nome ou número CAS para pesquisar.';
+            SET MESSAGE_TEXT =
+                'Indique um nome ou número CAS para pesquisar.';
     END IF;
 
     SELECT
@@ -37,16 +70,27 @@ BEGIN
     WHERE nome_comum LIKE CONCAT('%', v_termo, '%')
        OR CAS = v_termo
     ORDER BY nome_comum;
+
 END $$
 
 DELIMITER ;
 
 
 -- =========================================================
--- PROCEDURE 2 - Consultar o inventário de um local
--- Apresenta os produtos armazenados num determinado local,
--- incluindo quantidades, unidades e datas de registo
--- e validade, quando disponíveis.
+-- 2. CONSULTAR O INVENTÁRIO DE UM LOCAL
+-- =========================================================
+--
+-- Recebe o identificador de um local de armazenamento
+-- e apresenta os produtos aí registados.
+--
+-- A consulta relaciona três tabelas:
+--   - Armazenamento: quantidade e datas;
+--   - ProdutoQuimico: identificação da substância;
+--   - LocalArmazenamento: identificação do local.
+--
+-- A utilização de INNER JOIN garante que apenas são
+-- apresentados registos com correspondências nas três
+-- tabelas relacionadas.
 -- =========================================================
 
 DROP PROCEDURE IF EXISTS sp_consultar_inventario_local;
@@ -58,10 +102,11 @@ CREATE PROCEDURE sp_consultar_inventario_local(
 )
 BEGIN
 
-    -- Verifica se foi indicado um identificador de local.
+    -- O identificador do local é obrigatório.
     IF p_local_ID IS NULL THEN
         SIGNAL SQLSTATE '45000'
-            SET MESSAGE_TEXT = 'É necessário indicar um local de armazenamento.';
+            SET MESSAGE_TEXT =
+                'É necessário indicar um local de armazenamento.';
     END IF;
 
     SELECT
@@ -74,10 +119,10 @@ BEGIN
         a.unidade,
         a.data_registo,
         a.data_validade
-    FROM Armazenamento a
-    INNER JOIN ProdutoQuimico p
+    FROM Armazenamento AS a
+    INNER JOIN ProdutoQuimico AS p
         ON a.produto_ID = p.produto_ID
-    INNER JOIN LocalArmazenamento l
+    INNER JOIN LocalArmazenamento AS l
         ON a.local_ID = l.local_ID
     WHERE l.local_ID = p_local_ID
     ORDER BY p.nome_comum;
@@ -88,52 +133,20 @@ DELIMITER ;
 
 
 -- =========================================================
--- PROCEDURE 3 - Consultar os perigos de um produto químico
--- Apresenta os perigos GHS associados a um produto,
--- incluindo a respetiva classificação, código H,
--- pictograma, palavra-sinal e fonte da informação.
+-- 3. VERIFICAÇÃO DOS PROCEDIMENTOS
+-- =========================================================
+--
+-- A consulta seguinte permite confirmar os procedimentos
+-- armazenados existentes no esquema atual.
+-- Não altera a estrutura nem os dados.
 -- =========================================================
 
-DROP PROCEDURE IF EXISTS sp_consultar_perigos_produto;
-
-DELIMITER $$
-
-CREATE PROCEDURE sp_consultar_perigos_produto(
-    IN p_produto_ID INT UNSIGNED
-)
-BEGIN
-
-    -- Verifica se foi indicado um identificador de produto.
-    IF p_produto_ID IS NULL THEN
-        SIGNAL SQLSTATE '45000'
-            SET MESSAGE_TEXT = 'É necessário indicar um produto químico.';
-    END IF;
-
-    SELECT
-        p.produto_ID,
-        p.nome_comum AS produto,
-        per.perigo_ID,
-        per.codigo_H,
-        per.classe_perigo,
-        per.categoria_perigo,
-        per.pictograma_GHS,
-        per.palavra_sinal,
-        per.descricao,
-        pp.tipo_classificacao,
-        pp.fonte,
-        pp.ATP,
-        pp.data_inicio,
-        pp.data_fim,
-        pp.data_validacao
-    FROM ProdutoPerigo pp
-    INNER JOIN ProdutoQuimico p
-        ON pp.produto_ID = p.produto_ID
-    INNER JOIN Perigo per
-        ON pp.perigo_ID = per.perigo_ID
-    WHERE p.produto_ID = p_produto_ID
-    ORDER BY per.codigo_H;
-
-END $$
-
-DELIMITER ;
-
+SELECT
+    ROUTINE_NAME,
+    ROUTINE_TYPE,
+    CREATED,
+    LAST_ALTERED
+FROM information_schema.ROUTINES
+WHERE ROUTINE_SCHEMA = DATABASE()
+  AND ROUTINE_TYPE = 'PROCEDURE'
+ORDER BY ROUTINE_NAME;
