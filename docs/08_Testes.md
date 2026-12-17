@@ -61,13 +61,13 @@ Para interpretar corretamente os resultados, são utilizados quatro estados:
 | T11 | Pesquisa PubChem | Pesquisar uma substância e guardar o candidato encontrado. | O candidato fica registado para análise administrativa. | Confirmado |
 | T12 | Aprovação PubChem | Aprovar um candidato através de uma conta administradora. | O candidato é aprovado e associado ao catálogo quando os dados necessários são válidos. | Confirmado |
 | T13 | Fichas de Dados de Segurança | Consultar as FDS associadas aos produtos. | São apresentados os metadados e disponibilizados os documentos PDF existentes. | Confirmado |
-| T14 | Validação de quantidades | Tentar introduzir uma quantidade negativa num registo de armazenamento. | A operação é rejeitada. | Por validar |
-| T15 | Hierarquia de locais | Tentar criar uma relação hierárquica circular entre locais. | A operação é rejeitada. | Por validar |
-| T16 | Importação CAMEO | Importar dados de compatibilidade e analisar a correspondência com os produtos do catálogo. | Os registos são classificados e associados aos produtos correspondentes. | Parcialmente validado |
-| T17 | Pesquisa NIST | Pesquisar um composto na fonte NIST. | São apresentados os dados de identificação encontrados. | Confirmado |
-| T18 | Integração ECHA | Executar as operações de pesquisa e importação das listas regulatórias. | Os registos são analisados e associados aos produtos correspondentes. | Parcialmente validado |
+| T14 | Validação de quantidades | Tentar introduzir uma quantidade negativa num registo de armazenamento. | A operação é rejeitada. | Confirmado |
+| T15 | Hierarquia de locais | Tentar criar uma relação hierárquica circular entre locais. | A operação é rejeitada. | Confirmado |
+| T16 | Importação CAMEO | Importar dados de compatibilidade e analisar a correspondência com os produtos do catálogo. | Os registos são classificados e associados aos produtos correspondentes. | Não implementado |
+| T17 | Pesquisa NIST | Pesquisar um composto na fonte NIST. | São apresentados os dados de identificação encontrados. | Não implementado |
+| T18 | Integração ECHA | Executar as operações de pesquisa e importação das listas regulatórias. | Os registos são analisados e associados aos produtos correspondentes. | Não implementado |
 | T19 | Alertas automáticos de incompatibilidade | Colocar no mesmo local produtos que tenham uma incompatibilidade registada. | A aplicação apresenta um alerta informativo sem bloquear o armazenamento. | Não implementado |
-| T20 | Idiomas | Alterar o idioma da interface. | Os textos da interface são apresentados no idioma selecionado. | Por validar |
+| T20 | Idiomas | Alterar o idioma da interface. | Os textos da interface são apresentados no idioma selecionado. | Confirmado |
 
 ### 4.1. Síntese dos resultados
 
@@ -115,23 +115,15 @@ Durante o desenvolvimento foram confirmadas operações de pesquisa, armazenamen
 
 ### 6.2. CAMEO Chemicals
 
-A integração CAMEO utiliza um ficheiro CSV de compatibilidade para analisar relações entre substâncias.
-
-Foi executada uma importação de demonstração que analisou 10 relações, classificadas entre incompatíveis, de precaução e compatíveis. O processamento permitiu inserir e atualizar registos, mas a correspondência entre todas as designações da fonte e os produtos do catálogo necessita de validação adicional.
-
-A classificação proveniente da fonte e o estado de validação administrativa são conceitos distintos. Um registo importado não deve ser automaticamente interpretado como uma incompatibilidade validada.
+A aplicação permite consultar o ficheiro de compatibilidade. A importação automática não está disponível nesta versão.
 
 ### 6.3. NIST
 
-A pesquisa NIST foi verificada através da consulta de informação de identificação de compostos, incluindo identificador, CAS, fórmula química e massa molar.
-
-Foi também testada a associação de informação NIST a um produto do catálogo. No entanto, a pesquisa e a associação de dados não significam que todas as propriedades adicionais disponibilizadas pela fonte estejam importadas ou apresentadas na aplicação.
+A aplicação permite pesquisar informação de identificação. A importação e a associação a produtos não estão disponíveis nesta versão.
 
 ### 6.4. ECHA
 
-Foram executadas operações de análise e importação de dados relativos às listas SVHC, de autorização e de restrições.
-
-Os resultados obtidos demonstraram a capacidade de processar os conjuntos de dados e identificar correspondências com produtos do catálogo. Contudo, nem todos os registos externos encontram correspondência direta com os produtos existentes, pelo que a integração não deve ser descrita como uma sincronização integral da base de dados ECHA.
+A aplicação disponibiliza a ligação à pesquisa do portal oficial. A importação automática não está disponível nesta versão.
 
 ## 7. Limitações identificadas
 
@@ -139,10 +131,7 @@ Apesar dos resultados obtidos, existem limitações que devem ser consideradas n
 
 - A validação foi predominantemente manual e não foi implementada uma suite automatizada de testes de regressão.
 - Nem todos os cenários de introdução de dados inválidos foram executados.
-- A prevenção de ciclos na hierarquia dos locais necessita de validação específica.
-- A integração CAMEO exige atenção à correspondência entre nomes externos e designações internas.
-- A integração ECHA não garante correspondência de todos os registos externos com o catálogo.
-- A pesquisa NIST foi verificada, mas isso não significa que todas as propriedades adicionais da fonte estejam integradas na interface.
+- A importação automática de dados pelas fontes do CAMEO Chemicals, NIST e ECHA não foram implementadas.
 - A deteção automática de incompatibilidades entre produtos colocados no mesmo local ainda não está implementada.
 - A instalação e execução num computador sem o ambiente de desenvolvimento utilizado no projeto necessitam de um teste independente.
 - A recuperação da base de dados através de uma cópia de segurança não foi considerada um cenário de teste concluído.
@@ -152,8 +141,6 @@ Além disso, a validação de informação química exige uma análise documenta
 ## 8. Considerações finais
 
 Os testes realizados permitiram confirmar o funcionamento de várias funcionalidades essenciais do ChemSafe, em particular a autenticação, a separação de permissões, a consulta e gestão de locais e armazenamento, as listas pessoais e o processo de análise de candidatos PubChem.
-
-As integrações CAMEO e ECHA demonstraram capacidade de processamento de dados, mas permanecem parcialmente validadas. Outras situações, como a validação de determinadas regras de negócio e a interface multilingue, necessitam de testes adicionais.
 
 A deteção automática de incompatibilidades no mesmo local permanece como uma funcionalidade não implementada. Esta limitação deve ser considerada na avaliação do âmbito efetivamente concluído.
 
