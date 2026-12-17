@@ -270,7 +270,6 @@ router.get('/teste', async (req, res) => {
 
         return res.status(502).json({
             mensagem: 'Não foi possível contactar o PubChem.',
-            detalhe: erro.message
         });
     }
 });
@@ -309,7 +308,6 @@ router.get('/pesquisar', async (req, res) => {
 
         res.status(502).json({
             mensagem: 'Não foi possível consultar o PubChem neste momento.',
-            detalhe: erro.message
         });
     }
 });

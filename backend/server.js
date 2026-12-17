@@ -6,6 +6,15 @@
 // Carrega as variáveis de ambiente do ficheiro .env do backend.
 require('dotenv').config();
 
+// A chave dos tokens tem de ser própria e suficientemente longa.
+const segredo = process.env.JWT_SECRET || '';
+
+if (segredo.length < 32 || segredo.startsWith('substituir')) {
+    throw new Error(
+        'Define no .env um JWT_SECRET próprio, com pelo menos 32 caracteres.'
+    );
+}
+
 // Módulos principais.
 const express = require('express');
 const cors = require('cors');
@@ -46,7 +55,12 @@ const listasRoutes = require('./src/routes/listas');
 const app = express();
 
 // Permite pedidos provenientes do frontend.
-app.use(cors());
+const origens = (
+    process.env.CORS_ORIGIN ||
+    'http://localhost:5173,http://127.0.0.1:5173'
+).split(',').map(origem => origem.trim());
+
+app.use(cors({ origin: origens }));
 
 // Permite receber dados em formato JSON.
 app.use(express.json({ limit: '2mb' }));
@@ -174,6 +188,8 @@ app.use((erro, req, res, next) => {
 
 const PORT = process.env.PORT || 3000;
 
-app.listen(PORT, () => {
+const HOST = process.env.HOST || '127.0.0.1';
+
+app.listen(PORT, HOST, () => {
     console.log(`Backend do ChemSafe ativo em http://localhost:${PORT}`);
 });

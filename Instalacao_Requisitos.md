@@ -113,6 +113,15 @@ Os scripts de dados demonstrativos devem ser utilizados apenas quando se pretend
 
 **Nota:** Os comandos `CREATE TABLE IF NOT EXISTS` não atualizam automaticamente estruturas que já existam. Por esse motivo, estes scripts destinam-se à instalação das estruturas em bases de dados novas e não substituem procedimentos de migração. Não se devem executar novamente scripts de criação ou inserção de dados indiscriminadamente numa base de dados que já contenha informação.
 
+### 5.4. Criar o primeiro administrador
+
+Depois de registar a conta na aplicação, executar no MySQL:
+
+```sql
+USE chemsafe;
+UPDATE Conta SET papel = 'administrador' WHERE email = 'o_teu_email@exemplo.pt';
+```
+
 ## 6. Configuração do backend
 
 O backend utiliza um ficheiro de configuração .env, localizado na diretoria backend, para armazenar os parâmetros de ligação à base de dados e as definições de autenticação.

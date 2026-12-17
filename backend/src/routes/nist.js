@@ -67,7 +67,6 @@ router.get('/teste', async (req, res) => {
 
         return res.status(502).json({
             mensagem: 'Não foi possível contactar o NIST.',
-            detalhe: erro.message
         });
     }
 });
@@ -132,7 +131,6 @@ router.get('/pesquisar', async (req, res) => {
 
         return res.status(502).json({
             mensagem: 'Não foi possível concluir a pesquisa no NIST.',
-            detalhe: erro.message
         });
     }
 });
