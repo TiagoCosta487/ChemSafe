@@ -1,4 +1,4 @@
-@'
+
 @echo off
 setlocal
 cd /d "%~dp0"
@@ -55,4 +55,3 @@ echo Frontend: http://localhost:5173
 echo Mantem as janelas do backend e frontend abertas.
 echo.
 exit /b 0
-'@ | Set-Content -Encoding ASCII .\Iniciar_ChemSafe.bat

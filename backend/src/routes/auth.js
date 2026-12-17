@@ -2,11 +2,20 @@
 const express = require('express');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
+const { rateLimit } = require('express-rate-limit');
 
 const pool = require('../config/database');
 const autenticar = require('../middleware/auth');
 
 const router = express.Router();
+const limitarTentativas = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 10,
+    skipSuccessfulRequests: true,
+    standardHeaders: 'draft-8',
+    legacyHeaders: false,
+    message: { mensagem: 'Demasiadas tentativas. Tenta novamente mais tarde.' }
+});
 
 // Idiomas atualmente suportados pelo perfil.
 const IDIOMAS_VALIDOS = ['pt', 'en', 'es'];
@@ -43,7 +52,7 @@ function textoValido(valor) {
 // REGISTAR CONTA
 // =====================================================
 
-router.post('/registar', async (req, res) => {
+router.post('/registar', limitarTentativas, async (req, res) => {
     let conexao;
     let transacaoIniciada = false;
 
@@ -67,7 +76,7 @@ router.post('/registar', async (req, res) => {
 
         // Limitar os comprimentos para evitar valores
         // incompatíveis com as colunas da base de dados.
-        if (emailNormalizado.length > 255) {
+        if (emailNormalizado.length > 254) {
             return res.status(400).json({
                 mensagem: 'O endereço de email é demasiado longo.'
             });
@@ -191,7 +200,7 @@ router.post('/registar', async (req, res) => {
 // INICIAR SESSÃO
 // =====================================================
 
-router.post('/login', async (req, res) => {
+router.post('/login', limitarTentativas, async (req, res) => {
     try {
         const { email, password } = req.body || {};
 

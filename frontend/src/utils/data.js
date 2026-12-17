@@ -36,33 +36,3 @@ export const EMPTY_AUTH = {
   idioma: 'pt',
 }
 
-export const ECHA_IMPORTS = [
-  {
-    path: '/echa/importar',
-    title: 'Classificações harmonizadas CLP',
-    description:
-      'Importa classificações, categorias de perigo e informação harmonizada da lista CLP.',
-    tag: 'CLP',
-  },
-  {
-    path: '/echa/svhc/importar',
-    title: 'Candidate List — SVHC',
-    description:
-      'Importa substâncias que suscitam elevada preocupação.',
-    tag: 'SVHC',
-  },
-  {
-    path: '/echa/anexo-xiv/importar',
-    title: 'REACH — Anexo XIV',
-    description:
-      'Importa substâncias sujeitas a autorização.',
-    tag: 'ANEXO XIV',
-  },
-  {
-    path: '/echa/anexo-xvii/importar',
-    title: 'REACH — Anexo XVII',
-    description:
-      'Importa substâncias sujeitas a restrições.',
-    tag: 'ANEXO XVII',
-  },
-]

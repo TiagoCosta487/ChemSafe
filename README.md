@@ -43,9 +43,9 @@ A aplicação procura facilitar a organização da informação e apoiar a consu
 ### Integração de fontes externas
 - Pesquisa de substâncias no PubChem;
 - Gestão, análise, aprovação e rejeição administrativa de candidatos PubChem;
-- Consulta e associação de informação proveniente do NIST;
-- Operações de consulta e importação de dados provenientes da ECHA;
-- Importação de dados de incompatibilidade provenientes do CAMEO Chemicals.
+- Pesquisa de informação de identificação no NIST;
+- Ligação à pesquisa do portal oficial da ECHA (sem importação automática);
+- Consulta do ficheiro de compatibilidade do CAMEO Chemicals (sem importação automática).
 
 **Nota:** As integrações externas apresentam diferentes níveis de implementação. Nem todas as fontes disponibilizam sincronização completa ou importação de todos os dados. A informação importada deve ser interpretada de acordo com a respetiva origem e estado de validação.
 

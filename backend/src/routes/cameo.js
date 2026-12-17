@@ -86,9 +86,8 @@ router.get('/informacao', (req, res) => {
 // execute uma segunda importação com regras diferentes.
 router.post('/importar', (req, res) => {
     return res.status(410).json({
-        mensagem: 'A importação CAMEO foi centralizada no módulo de incompatibilidades.',
-        utilizar: 'POST /incompatibilidades/importar',
-        aviso: 'Confirma a correspondência entre as substâncias CAMEO e os produtos ChemSafe antes de importar.'
+        mensagem: 'A importação CAMEO não está disponível nesta versão.',
+        aviso: 'As incompatibilidades são registadas em POST /incompatibilidades.'
     });
 });
 
