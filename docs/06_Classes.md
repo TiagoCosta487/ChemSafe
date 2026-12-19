@@ -1,241 +1,299 @@
-# Classes do ChemSafe
 
-## 1. Introdução
+# 6. Classes do Sistema
 
-O modelo de classes do ChemSafe representa os principais conceitos da aplicação e as relações entre eles.
+## 6.1. Introdução
 
-A modelação acompanha a separação entre contas, produtos químicos, informação de segurança, listas pessoais, armazenamento e integração de fontes externas.
+O modelo de classes representa os principais conceitos do domínio do ChemSafe, os seus atributos, responsabilidades e relações.
 
-As classes principais correspondem às entidades centrais do sistema. As classes auxiliares representam informação complementar ou processos específicos.
+O modelo é constituído por **18 classes**, divididas em:
 
-## 2. Classes principais
+- 11 classes principais, correspondentes às entidades centrais do sistema.
+- 7 classes auxiliares, destinadas à integração e organização de informação complementar.
 
-### Conta
-Representa uma conta registada.
-- conta_ID
-- email
-- password_hash
-- papel
-- data_criacao
+A classe `ProdutoQuimico` ocupa uma posição central, uma vez que se relaciona com a informação de segurança, armazenamento, listas pessoais e fontes externas.
 
-Responsabilidades:
-- Identificar a conta;
-- Permitir a autenticação;
-- Definir o papel e as permissões.
+O modelo de classes representa os conceitos e responsabilidades do domínio, não correspondendo necessariamente à implementação literal de classes de programação no código JavaScript.
 
-### Perfil
-Representa os dados de apresentação e preferências da conta.
-- perfil_ID
-- conta_ID
-- nome_utilizador
-- avatar
-- idioma
+## 6.2. Classes principais
 
-Responsabilidades:
-- Guardar o nome apresentado;
-- Guardar as preferências disponíveis.
+| Classe | Responsabilidade |
+|---|---|
+| Conta | Identificar uma conta, permitir a autenticação e definir o papel e as permissões. |
+| Perfil | Guardar o nome apresentado, o avatar e o idioma. |
+| ProdutoQuimico | Identificar uma substância e disponibilizar os seus dados físico-químicos. |
+| Lista | Organizar produtos, pertencer a uma conta e permitir personalização. |
+| ListaProduto | Associar produtos às listas e evitar associações repetidas. |
+| Perigo | Descrever classificações de perigo GHS/CLP reutilizáveis. |
+| ProdutoPerigo | Associar produtos a perigos e registar a origem e validação da classificação. |
+| LocalArmazenamento | Representar espaços físicos e as respetivas hierarquias. |
+| Armazenamento | Registar a presença de produtos em locais e as respetivas quantidades. |
+| FichaSeguranca | Guardar os dados das FDS, o âmbito de aplicação e a validação. |
+| Incompatibilidade | Registar relações documentadas entre dois produtos químicos. |
 
-### ProdutoQuimico
-Representa uma substância química do catálogo.
-- produto_ID
-- nome_comum
-- nome_IUPAC
-- CAS
-- pubchem_ID
-- formula_quimica
-- massa_molar
-- massa_volumica
-- estado_fisico
-- ativo
+### 6.2.1. Conta
 
-Responsabilidades:
-- Identificar uma substância;
-- Disponibilizar os seus dados físico-químicos;
-- Servir de elemento central para as restantes relações.
+**Atributos principais:**
+- `conta_ID`
+- `email`
+- `password_hash`
+- `papel`
+- `data_criacao`
 
-### Lista
-Representa uma lista pessoal.
-- lista_ID
-- conta_ID
-- nome
-- descricao
-- data_criacao
-- cor
+**Responsabilidades:**
+- Representar a identidade de um utilizador.
+- Permitir a autenticação.
+- Definir o papel da conta.
+- Controlar o acesso às funcionalidades administrativas.
 
-Responsabilidades:
-- Organizar produtos;
-- Pertencer a uma conta;
-- Permitir a personalização da lista.
+### 6.2.2. Perfil
 
-### ListaProduto
-Representa a associação entre uma lista e um produto.
-- lista_ID
-- produto_ID
-- data_adicao
+**Atributos principais:**
+- `perfil_ID`
+- `conta_ID`
+- `nome_utilizador`
+- `avatar`
+- `idioma`
 
-Responsabilidades:
-- Associar produtos às listas;
-- Evitar associações repetidas.
+**Responsabilidades:**
+- Guardar os dados de apresentação.
+- Permitir a personalização do idioma.
+- Associar as preferências à respetiva conta.
 
-### Perigo
-Representa uma classificação de perigo GHS/CLP.
-- perigo_ID
-- codigo_H
-- classe_perigo
-- categoria_perigo
-- pictograma_GHS
-- palavra_sinal
-- descricao
+### 6.2.3. ProdutoQuimico
 
-Responsabilidades:
-- Descrever um perigo;
-- Disponibilizar informação reutilizável por vários produtos.
+**Atributos principais:**
+- `produto_ID`
+- `nome_comum`
+- `nome_IUPAC`
+- `CAS`
+- `pubchem_ID`
+- `formula_quimica`
+- `massa_molar`
+- `massa_volumica`
+- `estado_fisico`
+- `ativo`
 
-### ProdutoPerigo
-Associa um produto a um perigo.
-- produtoPerigo_ID
-- produto_ID
-- perigo_ID
-- classe_perigo
-- categoria_perigo
-- tipo_classificacao
-- fonte
-- ATP
-- data_inicio
-- data_fim
-- data_validacao
+**Responsabilidades:**
+- Representar uma substância química.
+- Disponibilizar informação de identificação.
+- Guardar propriedades físico-químicas.
+- Servir de referência às entidades de segurança, armazenamento e listas.
 
-Responsabilidades:
-- Registar os perigos associados a um produto;
-- Guardar a origem e o contexto da classificação.
+### 6.2.4. Lista
 
-### LocalArmazenamento
-Representa um local físico.
-- local_ID
-- nome
-- tipo_local
-- capacidade_maxima
-- temperatura_min
-- temperatura_max
-- descricao
-- local_pai_ID
-- unidade_capacidade
+**Atributos principais:**
+- `lista_ID`
+- `conta_ID`
+- `nome`
+- `descricao`
+- `data_criacao`
+- `cor`
 
-Responsabilidades:
-- Organizar os espaços de armazenamento;
-- Permitir hierarquias entre locais.
+**Responsabilidades:**
+- Representar uma lista pessoal.
+- Identificar a conta proprietária.
+- Organizar produtos químicos.
+- Permitir a personalização visual.
 
-### Armazenamento
-Representa a presença de um produto num local.
-- armazenamento_ID
-- produto_ID
-- local_ID
-- quantidade
-- unidade
-- data_registo
-- data_validade
+### 6.2.5. ListaProduto
 
-Responsabilidades:
-- Registar quantidades;
-- Associar produtos a locais;
-- Permitir a consulta do inventário.
+**Atributos principais:**
+- `lista_ID`
+- `produto_ID`
+- `data_adicao`
 
-### FichaSeguranca
-Representa uma Ficha de Dados de Segurança associada a um produto.
-- ficha_ID
-- produto_ID
-- versao
-- data_emissao
-- data_revisao
-- idioma
-- fornecedor
-- documento
-- ambito_aplicacao
-- concentracao
-- unidade_concentracao
-- pureza
-- forma_apresentacao
-- estado_validacao
-- url_fonte
-- observacoes_aplicabilidade
+**Responsabilidades:**
+- Concretizar a relação N:N entre listas e produtos.
+- Registar a data de associação.
+- Impedir a duplicação de um produto na mesma lista.
 
-Responsabilidades:
-- Guardar os metadados da FDS;
-- Identificar o âmbito de aplicação;
-- Permitir a consulta do documento;
+### 6.2.6. Perigo
+
+**Atributos principais:**
+- `perigo_ID`
+- `codigo_H`
+- `classe_perigo`
+- `categoria_perigo`
+- `pictograma_GHS`
+- `palavra_sinal`
+- `descricao`
+
+**Responsabilidades:**
+- Representar classificações de perigo GHS/CLP.
+- Disponibilizar informação reutilizável.
+- Permitir a associação de um perigo a diferentes substâncias.
+
+### 6.2.7. ProdutoPerigo
+
+**Atributos principais:**
+- `produtoPerigo_ID`
+- `produto_ID`
+- `perigo_ID`
+- `classe_perigo`
+- `categoria_perigo`
+- `tipo_classificacao`
+- `fonte`
+- `ATP`
+- `data_inicio`
+- `data_fim`
+- `estado_validacao`
+
+**Responsabilidades:**
+- Associar substâncias a classificações de perigo.
+- Registar a fonte documental.
+- Conservar o contexto da classificação.
 - Registar o estado de validação.
 
-### Incompatibilidade
-Representa uma relação documentada entre dois produtos.
-- incompatibilidade_ID
-- produto_A_ID
-- produto_B_ID
-- motivo
-- fonte
-- data_validacao
-- classificacao_fonte
-- ambito_produto_A
-- ambito_produto_B
-- estado_validacao
+### 6.2.8. LocalArmazenamento
 
-Responsabilidades:
-- Registar a classificação e o motivo;
-- Identificar a fonte;
-- Permitir a consulta de incompatibilidades;
-- Apoiar a apresentação de alertas informativos.
+**Atributos principais:**
+- `local_ID`
+- `nome`
+- `tipo_local`
+- `capacidade_maxima`
+- `unidade_capacidade`
+- `temperatura_min`
+- `temperatura_max`
+- `descricao`
+- `local_pai_ID`
 
-## 3. Classes auxiliares
+**Responsabilidades:**
+- Representar os espaços físicos.
+- Organizar os locais hierarquicamente.
+- Definir características e condições de armazenamento.
 
-### CandidatoPubChem
-Representa uma substância obtida através de pesquisa no PubChem que aguarda análise administrativa.
+### 6.2.9. Armazenamento
 
-Inclui os dados químicos recebidos, o estado do processo, a decisão administrativa e a ligação ao produto criado após aprovação.
+**Atributos principais:**
+- `armazenamento_ID`
+- `produto_ID`
+- `local_ID`
+- `quantidade`
+- `unidade`
+- `validade`
 
-### ProdutoNIST
-Representa a associação entre um produto e a informação geral identificada no NIST.
+**Responsabilidades:**
+- Associar substâncias a locais.
+- Registar quantidades.
+- Manter a informação do inventário.
+- Permitir a consulta da localização dos produtos.
 
-### PropriedadeNIST
-Representa uma propriedade adicional associada a um registo NIST, incluindo valor, unidade, fase e condições.
+### 6.2.10. FichaSeguranca
 
-### ProdutoSVHC
-Representa informação regulamentar relativa a substâncias SVHC associadas a um produto.
+**Atributos principais:**
+- `ficha_ID`
+- `produto_ID`
+- `ambito_aplicacao`
+- `concentracao`
+- `unidade_concentracao`
+- `pureza`
+- `forma_apresentacao`
+- `estado_validacao`
+- `url_fonte`
+- `data_consulta`
+- `validada_por`
+- `data_validacao`
+- `versao_anterior_ID`
 
-### ProdutoAutorizacao
-Representa informação sobre substâncias sujeitas a autorização.
+**Responsabilidades:**
+- Associar FDS a substâncias.
+- Identificar o âmbito de aplicação.
+- Conservar a concentração e pureza quando aplicáveis.
+- Registar a validação administrativa.
+- Permitir a conservação do histórico de versões.
 
-### ProdutoRestricao
-Representa informação sobre substâncias abrangidas por restrições.
+### 6.2.11. Incompatibilidade
 
-### ReferenciaArmazenamento
-Representa uma referência documental ou recomendação associada a um local de armazenamento.
+**Atributos principais:**
+- `incompatibilidade_ID`
+- `produto_A_ID`
+- `produto_B_ID`
+- `motivo`
+- `fonte`
+- `data_validacao`
+- `classificacao_fonte`
+- `ambito_produto_A`
+- `ambito_produto_B`
+- `estado_validacao`
 
-## 4. Relações principais
+**Responsabilidades:**
+- Relacionar dois produtos distintos.
+- Registar a classificação indicada pela fonte.
+- Conservar o motivo e a origem da informação.
+- Permitir a validação administrativa.
 
-- Uma Conta possui um Perfil.
-- Uma Conta pode criar várias Listas.
-- Uma Lista pode conter vários ProdutosQuimicos através de ListaProduto.
-- Um ProdutoQuimico pode ter vários registos ProdutoPerigo.
-- Um Perigo pode estar associado a vários produtos.
-- Um ProdutoQuimico pode ter várias FichasSeguranca.
-- Um ProdutoQuimico pode participar em várias Incompatibilidades.
-- Um ProdutoQuimico pode ter vários registos de Armazenamento.
-- Um LocalArmazenamento pode conter vários registos de Armazenamento.
-- Um LocalArmazenamento pode conter outros locais.
-- Um ProdutoQuimico pode estar associado a um registo ProdutoNIST.
-- Um ProdutoNIST pode possuir várias PropriedadesNIST.
-- Um ProdutoQuimico pode ter registos regulamentares ECHA.
-- Um LocalArmazenamento pode ter várias ReferenciasArmazenamento.
+## 6.3. Classes auxiliares
 
-## 5. Relação com a implementação
+As classes auxiliares permitem representar dados externos e documentais sem misturar toda a informação com as entidades centrais.
 
-As classes representam os conceitos do domínio e as responsabilidades da aplicação. O backend implementa as operações sobre estes conceitos através das rotas e serviços de acesso à base de dados.
+| Classe | Responsabilidade |
+|---|---|
+| CandidatoPubChem | Reter os dados obtidos no PubChem até à decisão administrativa e associá-los ao produto criado, quando aprovados. |
+| ProdutoNIST | Associar um produto químico à informação geral do NIST. |
+| PropriedadeNIST | Registar propriedades adicionais, incluindo valor, unidade, fase e condições. |
+| ProdutoSVHC | Registar informação sobre substâncias que suscitam elevada preocupação. |
+| ProdutoAutorizacao | Representar informação sobre substâncias sujeitas a autorização. |
+| ProdutoRestricao | Representar informação sobre substâncias abrangidas por restrições. |
+| ReferenciaArmazenamento | Guardar referências documentais e recomendações associadas a locais. |
 
-O frontend apresenta os dados e permite executar as operações autorizadas.
+Estas classes foram previstas para permitir a integração progressiva de informação externa e aumentar a rastreabilidade dos dados.
 
-A estrutura SQL constitui a representação física dos dados. Como a implementação evoluiu ao longo do desenvolvimento, o diagrama de classes e os scripts SQL devem ser mantidos coerentes com os campos efetivamente utilizados pelo backend.
+## 6.4. Relações entre classes
 
-## 6. Considerações finais
+As principais relações do modelo são apresentadas na tabela seguinte.
 
-O modelo de classes permite compreender a organização lógica do ChemSafe e a relação entre os seus principais elementos.
+| Relação | Cardinalidade | Descrição |
+|---|---|---|
+| Conta – Perfil | 1:1 | Uma conta possui um único perfil. |
+| Conta – Lista | 1:N | Uma conta pode possuir várias listas. |
+| Lista – ListaProduto | 1:N | Uma lista pode ter várias associações a produtos. |
+| ProdutoQuimico – ListaProduto | 1:N | Um produto pode surgir em várias listas. |
+| ProdutoQuimico – ProdutoPerigo | 1:N | Um produto pode ter várias classificações associadas. |
+| Perigo – ProdutoPerigo | 1:N | Um perigo pode estar associado a vários produtos. |
+| ProdutoQuimico – FichaSeguranca | 1:N | Uma substância pode possuir várias FDS. |
+| ProdutoQuimico – Armazenamento | 1:N | Uma substância pode ter vários registos de armazenamento. |
+| LocalArmazenamento – Armazenamento | 1:N | Um local pode conter vários registos de armazenamento. |
+| LocalArmazenamento – LocalArmazenamento | 1:N | Um local pode conter outros locais subordinados. |
+| ProdutoQuimico – Incompatibilidade | 1:N | Um produto pode participar em várias incompatibilidades. |
 
-A separação entre classes principais e auxiliares facilita a compreensão do sistema e permite acrescentar novas fontes de informação sem alterar o conceito central de produto químico.
+A classe Incompatibilidade possui duas associações distintas com ProdutoQuimico, correspondentes ao produto A e ao produto B.
+
+As classes associativas ListaProduto, ProdutoPerigo e Armazenamento concretizam relações muitos-para-muitos entre as respetivas classes principais.
+
+## 6.5. Tipos enumerados
+
+Alguns atributos do modelo possuem conjuntos fechados de valores.
+
+| Atributo | Valores possíveis |
+|---|---|
+| Conta.papel | `utilizador`, `administrador` |
+| Perfil.idioma | `pt`, `en`, `es` |
+| ProdutoQuimico.estado_fisico | `solido`, `liquido`, `gasoso` |
+| ProdutoPerigo.estado_validacao | `por_verificar`, `validada`, `rejeitada` |
+| FichaSeguranca.ambito_aplicacao | `substancia_pura`, `solucao`, `mistura`, `nao_determinado` |
+| FichaSeguranca.estado_validacao | `por_verificar`, `validada`, `rejeitada` |
+| Incompatibilidade.estado_validacao | `por_verificar`, `validada`, `rejeitada` |
+| Incompatibilidade.classificacao_fonte | `incompatible`, `caution`, `compatible`, `unknown` |
+
+## 6.6. Regras de negócio relevantes
+
+O modelo de classes deve respeitar as seguintes regras:
+
+1. Uma conta possui um perfil e pode criar várias listas.
+2. Cada lista pertence exclusivamente a uma conta.
+3. Um produto não pode ser repetido na mesma lista.
+4. Uma incompatibilidade deve envolver dois produtos diferentes.
+5. Um par de incompatibilidade não pode ser duplicado por inversão da ordem.
+6. Cada FDS deve identificar o seu âmbito de aplicação.
+7. A informação de segurança deve conservar a respetiva fonte.
+8. A hierarquia dos locais não pode conter ciclos.
+9. As quantidades de armazenamento não podem ser negativas.
+10. A ausência de uma incompatibilidade registada não representa compatibilidade confirmada.
+
+## 6.7. Considerações finais
+
+O modelo de classes permite representar de forma estruturada os principais conceitos do ChemSafe e as relações existentes entre eles.
+
+A separação entre classes principais e auxiliares facilita a manutenção do modelo e permite acrescentar informação externa sem comprometer a organização das entidades centrais.
+
+O modelo constitui uma representação conceptual do domínio e serve de referência à implementação da base de dados relacional e da lógica de negócio.
