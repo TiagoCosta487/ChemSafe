@@ -1,374 +1,240 @@
-# Entidades e Modelo de Dados do ChemSafe
+# Entidades do Sistema
 
 ## 1. Introdução
 
-A base de dados do ChemSafe utiliza o modelo relacional do MySQL para organizar a informação relativa às contas, produtos químicos, perigos, documentação de segurança, incompatibilidades, listas e armazenamento.
+O ChemSafe utiliza um modelo de dados relacional para organizar a informação relativa às contas dos utilizadores, substâncias químicas, perigos, fichas de dados de segurança, incompatibilidades, listas pessoais e locais de armazenamento.
 
-O modelo foi dividido em entidades principais e estruturas complementares. As entidades principais representam as funcionalidades centrais da aplicação. As estruturas complementares suportam a integração ou o registo de informação proveniente de fontes externas.
+O modelo conceptual é constituído por **11 entidades principais**, responsáveis pelas funcionalidades centrais da aplicação, e **7 entidades auxiliares**, destinadas à integração e organização de informação complementar proveniente de fontes externas.
 
-O modelo conceptual prevê 18 tabelas funcionais:
-- 11 entidades principais;
-- 7 estruturas complementares.
+A entidade `ProdutoQuimico` constitui o núcleo do modelo, uma vez que a maioria da informação do sistema se encontra direta ou indiretamente associada a uma substância química.
 
-A existência de uma tabela no modelo não significa, por si só, que exista uma integração externa totalmente operacional. O estado de cada integração deve ser considerado separadamente.
+O catálogo procura representar substâncias químicas individuais, e não produtos comerciais. Quando uma Ficha de Dados de Segurança (FDS) corresponde a uma solução ou mistura, essa diferença é identificada na própria ficha.
 
-## 2. Identificação das entidades
+## 3. Entidades principais
 
-### Entidades principais
+As 11 entidades principais encontram-se distribuídas por quatro áreas funcionais.
 
-1. Conta
-2. Perfil
-3. ProdutoQuimico
-4. Lista
-5. ListaProduto
-6. Perigo
-7. ProdutoPerigo
-8. LocalArmazenamento
-9. Armazenamento
-10. FichaSeguranca
-11. Incompatibilidade
-
-### Estruturas complementares
-
-12. CandidatoPubChem
-13. ProdutoNIST
-14. PropriedadeNIST
-15. ProdutoSVHC
-16. ProdutoAutorizacao
-17. ProdutoRestricao
-18. ReferenciaArmazenamento
-
-## 3. Descrição das entidades
+| Área funcional | Entidades | Finalidade |
+|---|---|---|
+| Utilizadores | Conta, Perfil | Autenticação, identificação e preferências. |
+| Catálogo e segurança | ProdutoQuimico, Perigo, ProdutoPerigo, FichaSeguranca, Incompatibilidade | Gestão das substâncias e respetiva informação de segurança. |
+| Armazenamento | LocalArmazenamento, Armazenamento | Organização dos espaços físicos e inventário. |
+| Organização pessoal | Lista, ListaProduto | Organização individual das substâncias. |
 
 ### 3.1. Conta
 
-Representa uma conta registada no ChemSafe.
+Representa uma conta registada no ChemSafe. Contém os dados necessários à autenticação e define o papel do utilizador, que determina as operações permitidas.
 
-A conta contém os dados necessários à autenticação e à identificação do papel do utilizador.
+**Principais atributos:**
 
-Principais atributos:
-- `conta_ID` – identificador único da conta;
-- `email` – endereço de email utilizado para identificar a conta;
-- `password_hash` – hash da palavra-passe;
-- `papel` – papel da conta, utilizador ou administrador;
-- `data_criacao` – data de criação da conta.
+| Atributo | Tipo | Descrição |
+|---|---|---|
+| conta_ID | INT | Identificador único da conta (PK). |
+| email | VARCHAR(254) | Endereço de email utilizado na autenticação (único). |
+| password_hash | VARCHAR(255) | Hash da palavra-passe. |
+| papel | ENUM | Papel da conta: `utilizador` ou `administrador`. |
+| data_criacao | DATETIME | Data e hora de criação da conta. |
 
-Cada conta possui um perfil associado e pode ter várias listas pessoais.
+A palavra-passe nunca é armazenada em texto simples. O sistema utiliza hashing através da biblioteca bcryptjs.
+
+Cada conta possui um perfil e pode criar várias listas pessoais. As contas com permissões administrativas podem também gerir locais, registos de armazenamento e dados de segurança.
 
 ### 3.2. Perfil
 
-Contém as informações de apresentação e preferências associadas a uma conta.
+Guarda os dados de apresentação e as preferências de uma conta, separando-os da informação utilizada na autenticação.
 
-Principais atributos:
-- `perfil_ID` – identificador do perfil;
-- `conta_ID` – conta a que pertence;
-- `nome_utilizador` – nome apresentado na aplicação;
-- `avatar` – referência opcional para um avatar;
-- `idioma` – idioma selecionado.
+| Atributo | Tipo | Descrição |
+|---|---|---|
+| perfil_ID | INT | Identificador único do perfil (PK). |
+| conta_ID | INT | Conta a que pertence (FK e único). |
+| nome_utilizador | VARCHAR(100) | Nome apresentado na aplicação. |
+| avatar | VARCHAR(500) | Referência opcional para uma imagem de perfil. |
+| idioma | VARCHAR(10) | Idioma selecionado: português, inglês ou espanhol. |
 
-Cada perfil pertence a uma única conta.
+A relação entre Conta e Perfil é de 1:1. Cada perfil pertence exclusivamente a uma conta.
 
 ### 3.3. ProdutoQuimico
 
-Representa uma substância química do catálogo principal.
+Representa uma substância química existente no catálogo. É a entidade central do modelo, uma vez que se relaciona com os perigos, FDS, incompatibilidades, armazenamento e listas pessoais.
 
-O catálogo procura representar substâncias químicas individuais, e não produtos comerciais ou preparações genéricas. Quando a informação de uma FDS corresponde a uma solução ou mistura, essa diferença deve ficar registada na própria FDS.
+| Atributo | Tipo | Descrição |
+|---|---|---|
+| produto_ID | INT | Identificador interno (PK). |
+| nome_comum | VARCHAR(200) | Nome comum da substância. |
+| nome_IUPAC | VARCHAR(255) | Designação segundo a nomenclatura IUPAC. |
+| CAS | VARCHAR(30) | Número CAS, quando disponível (único). |
+| pubchem_ID | INT | Identificador CID do PubChem (único). |
+| formula_quimica | VARCHAR(100) | Fórmula molecular. |
+| massa_molar | DECIMAL(12,6) | Massa molar da substância. |
+| massa_volumica | DECIMAL(12,6) | Massa volúmica, quando disponível. |
+| estado_fisico | ENUM | Estado físico: sólido, líquido ou gasoso. |
+| ativo | TINYINT(1) | Indica se o produto está ativo no catálogo. |
+| unidade_massa_volumica | VARCHAR(20) | Unidade da massa volúmica. |
 
-Principais atributos:
-- `produto_ID` – identificador interno;
-- `nome_comum` – nome pelo qual a substância é conhecida;
-- `nome_IUPAC` – designação segundo a nomenclatura IUPAC, quando disponível;
-- `CAS` – número de identificação CAS, quando aplicável;
-- `pubchem_ID` – identificador da substância no PubChem, quando disponível;
-- `formula_quimica` – fórmula molecular;
-- `massa_molar` – massa molar;
-- `massa_volumica` – massa volúmica ou densidade, quando disponível;
-- `estado_fisico` – sólido, líquido ou gasoso;
-- `ativo` – indica se o produto está ativo no catálogo.
-
-Um produto pode estar associado a perigos, FDS, incompatibilidades, registos de armazenamento e listas.
+O CAS e o identificador PubChem possuem restrições de unicidade quando preenchidos, evitando a duplicação de substâncias.
 
 ### 3.4. Lista
 
-Representa uma lista pessoal criada por um utilizador.
+Representa uma lista pessoal de produtos químicos criada por uma conta.
 
-Principais atributos:
-- `lista_ID` – identificador da lista;
-- `conta_ID` – conta proprietária;
-- `nome` – nome da lista;
-- `descricao` – descrição opcional;
-- `data_criacao` – data de criação;
-- `cor` – cor escolhida para a lista.
+| Atributo | Tipo | Descrição |
+|---|---|---|
+| lista_ID | INT | Identificador da lista (PK). |
+| conta_ID | INT | Conta proprietária (FK). |
+| nome | VARCHAR(150) | Nome da lista. |
+| descricao | TEXT | Descrição opcional. |
+| data_criacao | DATETIME | Data de criação. |
+| cor | VARCHAR(20) | Cor escolhida para identificação visual. |
 
-Cada lista pertence a uma conta e pode conter vários produtos.
+A combinação entre `conta_ID` e `nome` é única. Cada utilizador apenas pode consultar e modificar as suas próprias listas.
 
 ### 3.5. ListaProduto
 
-Tabela de associação entre listas e produtos.
+Entidade associativa que concretiza a relação muitos-para-muitos entre Lista e ProdutoQuimico.
 
-Permite representar a relação muitos-para-muitos entre `Lista` e `ProdutoQuimico`.
+| Atributo | Tipo | Descrição |
+|---|---|---|
+| lista_ID | INT | Lista a que pertence (PK e FK). |
+| produto_ID | INT | Produto associado (PK e FK). |
+| data_adicao | DATETIME | Data em que o produto foi adicionado. |
 
-Principais atributos:
-- `lista_ID` – lista associada;
-- `produto_ID` – produto incluído;
-- `data_adicao` – data em que o produto foi adicionado.
-
-A combinação de `lista_ID` e `produto_ID` identifica a associação.
+A chave primária é composta por `lista_ID` e `produto_ID`, impedindo a repetição do mesmo produto na mesma lista.
 
 ### 3.6. Perigo
 
-Representa uma categoria de perigo do sistema GHS/CLP.
+Representa uma classificação de perigo segundo o sistema GHS/CLP.
 
-Principais atributos:
-- `perigo_ID` – identificador do perigo;
-- `codigo_H` – código de advertência de perigo;
-- `classe_perigo` – classe de perigo;
-- `categoria_perigo` – categoria dentro da classe;
-- `pictograma_GHS` – pictograma associado, quando aplicável;
-- `palavra_sinal` – palavra-sinal;
-- `descricao` – descrição do perigo.
+| Atributo | Tipo | Descrição |
+|---|---|---|
+| perigo_ID | INT | Identificador do perigo (PK). |
+| codigo_H | VARCHAR(10) | Código da advertência de perigo (único). |
+| classe_perigo | VARCHAR(150) | Classe de perigo. |
+| categoria_perigo | VARCHAR(50) | Categoria dentro da classe. |
+| pictograma_GHS | VARCHAR(100) | Pictograma associado. |
+| palavra_sinal | VARCHAR(20) | Palavra-sinal: Perigo ou Atenção. |
+| descricao | TEXT | Descrição do perigo. |
 
-A entidade contém a informação geral do perigo. A sua associação a uma substância é feita através de `ProdutoPerigo`.
+Esta entidade permite reutilizar classificações de perigo em diferentes substâncias.
 
 ### 3.7. ProdutoPerigo
 
-Associa produtos químicos aos perigos aplicáveis.
+Associa uma substância química a uma classificação de perigo, conservando informação sobre a origem e o contexto dessa classificação.
 
-Principais atributos:
-- `produtoPerigo_ID` – identificador da associação;
-- `produto_ID` – produto químico;
-- `perigo_ID` – perigo associado;
-- `classe_perigo` – classe registada para a associação;
-- `categoria_perigo` – categoria registada;
-- `tipo_classificacao` – natureza ou origem da classificação;
-- `fonte` – fonte documental;
-- `ATP` – referência à adaptação ao progresso técnico, quando aplicável;
-- `data_inicio` – início de aplicação, quando conhecido;
-- `data_fim` – fim de aplicação, quando conhecido;
-- `data_validacao` – data de validação registada.
+| Atributo | Tipo | Descrição |
+|---|---|---|
+| produtoPerigo_ID | BIGINT | Identificador da associação (PK). |
+| produto_ID | INT | Produto classificado (FK). |
+| perigo_ID | INT | Perigo associado (FK). |
+| classe_perigo | VARCHAR(150) | Classe registada para a associação. |
+| categoria_perigo | VARCHAR(50) | Categoria registada. |
+| tipo_classificacao | VARCHAR(30) | Natureza ou origem da classificação. |
+| fonte | VARCHAR(500) | Fonte documental da classificação. |
+| ATP | VARCHAR(20) | Adaptação ao progresso técnico aplicável. |
+| data_inicio | DATE | Início da aplicação da classificação. |
+| data_fim | DATE | Fim da aplicação da classificação. |
+| data_validacao | DATE | Data de validação. |
+| estado_validacao | ENUM | Estado: por_verificar, validada ou rejeitada. |
 
-Esta entidade permite associar vários perigos a um produto e reutilizar os mesmos códigos de perigo em diferentes produtos.
-
-A classificação de uma substância pode depender da concentração, forma física, pureza, fornecedor e enquadramento regulamentar. Por isso, a fonte e o tipo de classificação são importantes.
+A origem da classificação é importante porque os perigos podem depender da concentração, pureza, estado físico, fornecedor e enquadramento regulamentar.
 
 ### 3.8. LocalArmazenamento
 
-Representa um local físico onde podem existir produtos químicos.
+Representa um espaço físico onde podem existir produtos químicos. Permite organizar os locais através de uma estrutura hierárquica.
 
-Os locais podem ser organizados hierarquicamente, por exemplo, um laboratório pode conter armários ou zonas de armazenamento.
+| Atributo | Tipo | Descrição |
+|---|---|---|
+| local_ID | INT | Identificador do local (PK). |
+| nome | VARCHAR(150) | Nome do local. |
+| tipo_local | VARCHAR(100) | Tipo de espaço: laboratório, armário, prateleira, etc. |
+| capacidade_maxima | DECIMAL(12,3) | Capacidade máxima. |
+| unidade_capacidade | VARCHAR(30) | Unidade da capacidade. |
+| temperatura_min | DECIMAL(8,2) | Temperatura mínima permitida ou indicada. |
+| temperatura_max | DECIMAL(8,2) | Temperatura máxima permitida ou indicada. |
+| descricao | TEXT | Descrição do local. |
+| local_pai_ID | INT | Local hierarquicamente superior (FK autorreferenciada). |
 
-Principais atributos:
-- `local_ID` – identificador do local;
-- `nome` – nome do local;
-- `tipo_local` – tipo de espaço;
-- `capacidade_maxima` – capacidade máxima registada;
-- `temperatura_min` – temperatura mínima indicada;
-- `temperatura_max` – temperatura máxima indicada;
-- `descricao` – descrição do local;
-- `local_pai_ID` – local hierarquicamente superior;
-- `unidade_capacidade` – unidade utilizada para a capacidade.
-
-A relação hierárquica é autorreferenciada: um local pode ter um local pai e pode conter outros locais.
+A autorreferência permite representar estruturas como um laboratório que contém armários e estes, por sua vez, contêm prateleiras.
 
 ### 3.9. Armazenamento
 
-Regista a associação entre um produto químico e um local de armazenamento.
+Regista a presença de uma substância química num determinado local, incluindo a quantidade existente.
 
-Principais atributos:
-- `armazenamento_ID` – identificador do registo;
-- `produto_ID` – produto armazenado;
-- `local_ID` – local onde se encontra;
-- `quantidade` – quantidade registada;
-- `unidade` – unidade da quantidade;
-- `data_registo` – data de criação do registo;
-- `data_validade` – data de validade, quando aplicável.
+| Atributo | Tipo | Descrição |
+|---|---|---|
+| armazenamento_ID | INT | Identificador do registo (PK). |
+| produto_ID | INT | Produto armazenado (FK). |
+| local_ID | INT | Local onde se encontra (FK). |
+| quantidade | DECIMAL | Quantidade registada. |
+| unidade | VARCHAR | Unidade da quantidade. |
+| validade | DATE | Data de validade, quando aplicável. |
 
-A combinação entre produto e local é única na estrutura SQL de referência. Assim, para o mesmo produto e local, existe um registo de armazenamento que representa a quantidade aí registada.
+Esta entidade permite consultar o inventário e identificar onde se encontra cada substância.
 
 ### 3.10. FichaSeguranca
 
 Representa uma Ficha de Dados de Segurança associada a um produto químico.
 
-A FDS contém informação importante sobre perigos, manuseamento, armazenamento e medidas de emergência.
+| Atributo | Tipo | Descrição |
+|---|---|---|
+| ficha_ID | INT | Identificador da ficha (PK). |
+| produto_ID | INT | Produto associado (FK). |
+| âmbito_aplicacao | ENUM | Substância pura, solução, mistura ou não determinado. |
+| concentracao | DECIMAL(10,4) | Concentração, quando aplicável. |
+| unidade_concentracao | VARCHAR(30) | Unidade da concentração. |
+| pureza | DECIMAL(8,4) | Pureza indicada em percentagem. |
+| forma_apresentacao | VARCHAR(150) | Forma de apresentação do produto. |
+| estado_validacao | ENUM | Por verificar, validada ou rejeitada. |
+| url_fonte | VARCHAR(1000) | Endereço da fonte original. |
+| data_consulta | DATE | Data de consulta da fonte. |
+| observacoes_aplicabilidade | TEXT | Notas sobre a aplicabilidade da ficha. |
+| validada_por | INT | Administrador responsável pela validação (FK). |
+| data_validacao | DATETIME | Data e hora da validação. |
+| observacoes_validacao | TEXT | Notas sobre a decisão de validação. |
+| versao_anterior_ID | INT | Referência para uma versão anterior (FK). |
 
-A implementação atual do backend trabalha também com a aplicabilidade da ficha, para distinguir a informação relativa à substância pura de documentos relativos a soluções ou misturas.
+A identificação do âmbito de aplicação é essencial para evitar que uma FDS relativa a uma solução ou mistura seja interpretada como aplicável a uma substância pura.
 
-Campos utilizados pelo backend:
-- `ficha_ID` – identificador da ficha;
-- `produto_ID` – produto associado;
-- `versao` – versão do documento;
-- `data_emissao` – data de emissão;
-- `data_revisao` – data da revisão;
-- `idioma` – idioma do documento;
-- `fornecedor` – entidade responsável pelo documento;
-- `documento` – localização ou referência do ficheiro;
-- `ambito_aplicacao` – substância pura, solução, mistura ou âmbito não determinado;
-- `concentracao` – concentração, quando aplicável;
-- `unidade_concentracao` – unidade da concentração;
-- `pureza` – pureza indicada;
-- `forma_apresentacao` – forma de apresentação do produto;
-- `estado_validacao` – estado de validação;
-- `url_fonte` – endereço da fonte original;
-- `observacoes_aplicabilidade` – notas sobre a aplicabilidade da ficha.
-
-A informação de aplicabilidade é importante porque uma FDS de uma solução não deve ser automaticamente interpretada como se descrevesse a substância pura.
-
-**Nota de coerência:** os campos de aplicabilidade acima são utilizados pelo backend atual, mas não estão todos presentes na definição original de `FichaSeguranca` em `01_Schema.sql`. O script de criação necessita de revisão antes de ser considerado uma representação completa da estrutura atual.
+A entidade permite ainda conservar o histórico de versões e o estado de validação de cada ficha.
 
 ### 3.11. Incompatibilidade
 
-Regista uma relação de incompatibilidade entre dois produtos químicos.
+Representa uma relação documentada de incompatibilidade entre dois produtos químicos distintos.
 
-Principais atributos utilizados pelo backend:
-- `incompatibilidade_ID` – identificador do registo;
-- `produto_A_ID` – primeiro produto;
-- `produto_B_ID` – segundo produto;
-- `motivo` – descrição da incompatibilidade;
-- `fonte` – fonte da informação;
-- `data_validacao` – data de validação, quando disponível;
-- `classificacao_fonte` – classificação indicada pela fonte;
-- `ambito_produto_A` – âmbito ou forma do primeiro produto;
-- `ambito_produto_B` – âmbito ou forma do segundo produto;
-- `estado_validacao` – estado de validação do registo.
+| Atributo | Tipo | Descrição |
+|---|---|---|
+| incompatibilidade_ID | INT | Identificador do registo (PK). |
+| produto_A_ID | INT | Primeiro produto envolvido (FK). |
+| produto_B_ID | INT | Segundo produto envolvido (FK). |
+| motivo | TEXT | Descrição da incompatibilidade. |
+| fonte | VARCHAR(500) | Fonte da informação. |
+| data_validacao | DATE | Data de validação, quando disponível. |
+| classificacao_fonte | ENUM | incompatible, caution, compatible ou unknown. |
+| ambito_produto_A | ENUM | Âmbito de aplicação do primeiro produto. |
+| ambito_produto_B | ENUM | Âmbito de aplicação do segundo produto. |
+| estado_validacao | ENUM | Por verificar, validada ou rejeitada. |
 
-A classificação pode distinguir situações como incompatibilidade, precaução ou compatibilidade, de acordo com os valores aceites pela implementação e pela fonte.
+Cada incompatibilidade liga dois produtos diferentes. O mesmo par não pode ser registado duas vezes em ordem inversa.
 
-O registo de uma incompatibilidade não constitui uma avaliação química independente do sistema.
+A classificação representa a informação disponibilizada pela fonte documental, não uma avaliação química autónoma realizada pelo ChemSafe.
 
-**Nota de coerência:** os campos `classificacao_fonte`, `ambito_produto_A`, `ambito_produto_B` e `estado_validacao` são utilizados pelo backend atual, mas não constam todos da definição original da tabela em `01_Schema.sql`.
+## 4. Entidades auxiliares
 
-## 4. Estruturas complementares
+Para complementar as 11 entidades principais, o sistema possui sete entidades auxiliares.
 
-### 4.1. CandidatoPubChem
+| Entidade | Fonte / área | Responsabilidade |
+|---|---|---|
+| CandidatoPubChem | PubChem | Guardar substâncias pesquisadas até à decisão do administrador. |
+| ProdutoNIST | NIST | Associar um produto à informação geral do NIST. |
+| PropriedadeNIST | NIST | Registar propriedades adicionais, valores, unidades, fases e condições. |
+| ProdutoSVHC | ECHA | Registar informação sobre substâncias que suscitam elevada preocupação. |
+| ProdutoAutorizacao | ECHA | Registar informação sobre substâncias sujeitas a autorização. |
+| ProdutoRestricao | ECHA | Registar informação sobre substâncias abrangidas por restrições. |
+| ReferenciaArmazenamento | Documentação | Guardar referências documentais e recomendações associadas aos locais. |
 
-Armazena substâncias encontradas através da pesquisa no PubChem que ainda não foram integradas no catálogo principal.
+Estas estruturas permitem separar a informação principal do catálogo dos dados complementares obtidos através de fontes externas.
 
-Principais atributos:
-- `candidato_ID`;
-- `pubchem_CID`;
-- `nome_comum`;
-- `nome_IUPAC`;
-- `CAS`;
-- `formula_quimica`;
-- `massa_molar`;
-- `massa_volumica`;
-- `estado_fisico`;
-- `estado`;
-- `motivo_rejeicao`;
-- `administrador_ID`;
-- `data_decisao`;
-- `produto_ID`;
-- `data_consulta`;
-- `ultima_atualizacao`;
-- `dados_originais`.
+Na versão atual, a gestão de candidatos PubChem e de referências de armazenamento encontra-se integrada no backend. As estruturas NIST e ECHA estão preparadas na base de dados, mas não são preenchidas pelas respetivas rotas.
 
-O estado do candidato pode ser pendente, aceite ou rejeitado.
-
-A tabela permite manter a informação recebida da fonte e registar a decisão administrativa.
-
-### 4.2. ProdutoNIST
-
-Associa um produto do catálogo a um registo de referência NIST.
-
-Principais atributos:
-- `nist_ID`;
-- `produto_ID`;
-- `identificador_NIST`;
-- `nome_NIST`;
-- `formula_NIST`;
-- `massa_molar_NIST`;
-- `inchi`;
-- `inchikey`;
-- `url_fonte`;
-- `data_consulta`;
-- `data_importacao`.
-
-Cada produto pode ter um registo principal NIST.
-
-### 4.3. PropriedadeNIST
-
-Armazena propriedades adicionais associadas a um registo de `ProdutoNIST`.
-
-Principais atributos:
-- `propriedade_NIST_ID`;
-- `nist_ID`;
-- `secao`;
-- `propriedade`;
-- `valor`;
-- `unidade`;
-- `fase`;
-- `condicoes`;
-- `metodo`;
-- `referencia`;
-- `comentario`.
-
-A tabela foi prevista para guardar propriedades complementares. A sua existência não significa que existam atualmente propriedades importadas para todos os produtos.
-
-### 4.4. ProdutoSVHC
-
-Regista a associação de um produto a informação relativa a substâncias que suscitam elevada preocupação (SVHC), no contexto regulamentar da ECHA.
-
-Principais atributos:
-- `produtoSVHC_ID`;
-- `produto_ID`;
-- `nome_substancia`;
-- `numero_EC`;
-- `CAS`;
-- `data_inclusao`;
-- `motivo_inclusao`;
-- `decisao_url`;
-- `fonte`;
-- `data_validacao`.
-
-### 4.5. ProdutoAutorizacao
-
-Regista informação relativa a substâncias sujeitas a autorização.
-
-Principais atributos:
-- `produtoAutorizacao_ID`;
-- `produto_ID`;
-- `nome_substancia`;
-- `descricao`;
-- `numero_EC`;
-- `CAS`;
-- `numero_entrada`;
-- `ultima_data_pedido`;
-- `data_sunset`;
-- `motivo_inclusao`;
-- `fonte`;
-- `data_validacao`.
-
-### 4.6. ProdutoRestricao
-
-Regista informação relativa a substâncias sujeitas a restrições.
-
-Principais atributos:
-- `produtoRestricao_ID`;
-- `produto_ID`;
-- `nome_substancia`;
-- `descricao`;
-- `numero_EC`;
-- `CAS`;
-- `numero_entrada`;
-- `condicoes_url`;
-- `fonte`;
-- `data_validacao`.
-
-### 4.7. ReferenciaArmazenamento
-
-Guarda referências documentais associadas a locais de armazenamento.
-
-Principais atributos:
-- `referencia_ID`;
-- `local_ID`;
-- `entidade`;
-- `titulo`;
-- `url`;
-- `secao`;
-- `recomendacao`;
-- `data_consulta`.
-
-Esta entidade permite associar recomendações e referências documentais aos locais, mantendo a origem da informação.
 
 ## 5. Relações e cardinalidades
 
@@ -410,18 +276,3 @@ A tabela `ListaProduto` utiliza uma chave primária composta, evitando que o mes
 
 A tabela `Incompatibilidade` deve manter apenas uma representação de cada par de produtos, independentemente da ordem.
 
-## 7. Observação sobre a versão dos scripts SQL
-
-O ficheiro `01_Schema.sql` cria as 11 entidades principais numa versão inicial do modelo.
-
-As estruturas complementares são criadas por scripts posteriores:
-- `08_Importacao_PubChem.sql`;
-- `10_Dados_NIST.sql`;
-- `11_Estruturas_ECHA.sql`;
-- `12_Referencias_Armazenamento.sql`.
-
-Contudo, a definição inicial de `FichaSeguranca` e `Incompatibilidade` não contém todos os campos utilizados atualmente pelo backend.
-
-Por esse motivo, o conjunto de scripts não deve ser considerado, sem revisão, uma reprodução exata da estrutura da base de dados atualmente utilizada pela aplicação.
-
-Esta diferença deve ser resolvida numa revisão própria dos scripts SQL, sem executar alterações diretamente na base de dados em funcionamento.
