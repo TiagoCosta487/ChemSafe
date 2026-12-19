@@ -31,9 +31,9 @@ O sistema permite consultar um catálogo de substâncias químicas, visualizar p
 
 Também disponibiliza funcionalidades para criar listas pessoais de produtos, gerir informação de armazenamento e analisar dados provenientes de fontes externas.
 
-A aplicação inclui mecanismos de validação e controlo de permissões. Por exemplo, os candidatos provenientes do PubChem não são adicionados automaticamente ao catálogo: ficam sujeitos à análise e decisão de um administrador.
+A aplicação inclui mecanismos de validação e controlo de permissões. Por exemplo, os candidatos provenientes do PubChem não são adicionados automaticamente ao catálogo: ficam sujeitos à análise e decisão de um administrador (nesta versão, através da API do backend).
 
-No caso das incompatibilidades, o sistema apresenta informação e alertas com base nos registos existentes. Estes alertas são informativos e não bloqueiam automaticamente as operações.
+No caso das incompatibilidades, o sistema permite consultar as relações documentadas de cada produto, com a respetiva classificação, fonte e estado de validação. Está prevista a apresentação de alertas informativos quando dois produtos com incompatibilidade registada ficam associados ao mesmo local, sem bloquear a operação. Esta funcionalidade não está implementada nesta versão.
 
 ## 1.4. Utilizadores e papéis
 
@@ -57,9 +57,9 @@ Dispõe das funcionalidades de consulta do utilizador comum e, adicionalmente, p
 - Gerir locais de armazenamento;
 - Criar, editar, eliminar e importar locais;
 - Criar, editar e eliminar registos de armazenamento;
-- Gerir Fichas de Dados de Segurança e o respetivo estado de validação;
-- Registar e validar incompatibilidades;
-- Analisar e aprovar ou rejeitar candidatos provenientes do PubChem;
+- Gerir Fichas de Dados de Segurança e o respetivo estado de validação (nesta versão, através da API);
+- Registar e validar incompatibilidades (nesta versão, através da API);
+- Analisar e aprovar ou rejeitar candidatos provenientes do PubChem (nesta versão, através da API);
 - Executar operações administrativas sobre a informação disponibilizada pelo sistema.
 
 As operações de administração são protegidas no backend, não dependendo apenas da apresentação ou ocultação de elementos na interface.
@@ -88,18 +88,6 @@ As operações de administração são protegidas no backend, não dependendo ap
 - **O7** – Desenvolver uma interface web organizada e adaptada aos diferentes papéis.
 - **O8** – Permitir a organização de produtos através de listas pessoais.
 
-### Relação entre necessidades e objetivos
-
-| Necessidade | Objetivos associados |
-|---|---|
-| N01 – Centralização da informação | O1, O2 |
-| N02 – Consulta de propriedades | O3 |
-| N03 – Informação de segurança | O4, O6 |
-| N04 – Inventário e armazenamento | O5 |
-| N05 – Incompatibilidades | O4, O6 |
-| N06 – Validação da informação | O6 |
-| N07 – Separação de permissões | O2, O7 |
-| N08 – Listas pessoais | O8 |
 
 ## 1.6. Regras e validações
 
@@ -117,7 +105,7 @@ O funcionamento do ChemSafe considera as seguintes regras:
 - A informação das FDS deve indicar o âmbito de aplicação, quando conhecido, para evitar confundir substâncias puras com soluções ou misturas.
 - Os registos pendentes de validação não devem ser apresentados como informação confirmada.
 
-O sistema pode apresentar alertas quando existem incompatibilidades registadas entre produtos associados ao mesmo local. Estes alertas são informativos e não substituem a avaliação de segurança.
+Está prevista a apresentação de alertas quando existem incompatibilidades registadas entre produtos associados ao mesmo local. Esta funcionalidade ainda não está implementada. Quando existir, os alertas serão informativos, não bloquearão operações e não substituirão a avaliação de segurança.
 
 ## 1.7. Âmbito e limitações
 
