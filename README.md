@@ -25,7 +25,8 @@ A aplicação procura facilitar a organização da informação e apoiar a consu
 - Acesso aos documentos PDF disponíveis;
 - Registo do âmbito de aplicação das FDS, distinguindo substâncias puras, soluções e misturas;
 - Consulta de incompatibilidades químicas documentadas;
-- Registo da origem e do estado de validação da informação.
+- Registo da origem e do estado de validação da informação;
+- Gestão administrativa de FDS e de incompatibilidades disponível, nesta versão, através da API do backend.
 
 ### Gestão de armazenamento
 - Consulta dos locais de armazenamento e da respetiva hierarquia;
@@ -41,11 +42,10 @@ A aplicação procura facilitar a organização da informação e apoiar a consu
 - Separação das listas por conta de utilizador.
 
 ### Integração de fontes externas
-- Pesquisa de substâncias no PubChem;
-- Gestão, análise, aprovação e rejeição administrativa de candidatos PubChem;
-- Pesquisa de informação de identificação no NIST;
+- Pesquisa de substâncias no PubChem e análise administrativa (aprovação ou rejeição) de candidatos, disponíveis nesta versão através da API do backend, sem ecrã dedicado na interface;
+- Pesquisa de informação de identificação no NIST (apenas informativa, sem importação);
 - Ligação à pesquisa do portal oficial da ECHA (sem importação automática);
-- Consulta do ficheiro de compatibilidade do CAMEO Chemicals (sem importação automática).
+- Consulta do ficheiro de compatibilidade do CAMEO Chemicals (importação automática desativada).
 
 **Nota:** As integrações externas apresentam diferentes níveis de implementação. Nem todas as fontes disponibilizam sincronização completa ou importação de todos os dados. A informação importada deve ser interpretada de acordo com a respetiva origem e estado de validação.
 
@@ -141,11 +141,12 @@ ChemSafe/
 
 1. Obter o código-fonte através do repositório GitHub ou descarregar o projeto em formato ZIP.
 2. Configurar a base de dados MySQL com o nome `chemsafe`.
-3. Executar os scripts SQL necessários para preparar a estrutura e os dados.
+3. Executar os scripts de `database/scripts/`, começando por `01_Schema.sql` (a ordem e os scripts opcionais estão descritos na secção 5 de [`Instalacao_Requisitos.md`](Instalacao_Requisitos.md)).
 4. Executar o ficheiro `Iniciar_ChemSafe.bat`, localizado na diretoria principal do projeto.
 5. Na primeira execução, caso `backend/.env` não exista, o launcher cria-o a partir de `backend/.env.example` e termina para permitir a configuração.
 6. Configurar `backend/.env` com as credenciais do MySQL e uma chave JWT secreta.
 7. Executar novamente `Iniciar_ChemSafe.bat` para iniciar a aplicação.
+8. 8. Registar uma conta na aplicação e, para criar o primeiro administrador, seguir a secção 5.4 de [`Instalacao_Requisitos.md`](Instalacao_Requisitos.md).
 
 Após a inicialização, os serviços ficam disponíveis nos seguintes endereços:
 
@@ -160,7 +161,7 @@ As instruções completas de instalação, configuração e resolução de probl
 
 ## 5. Base de dados
 
-A base de dados MySQL organiza a informação através de tabelas principais e auxiliares, contemplando:
+A base de dados MySQL tem 18 tabelas (11 principais e 7 complementares) e organiza a informação, contemplando:
 
 - Contas e perfis de utilizador;
 - Catálogo de substâncias químicas;
@@ -180,17 +181,18 @@ A documentação técnica da base de dados e dos seus componentes encontra-se na
 
 ## 6. Documentação
 
-A documentação complementar do projeto encontra-se organizada na diretoria `docs`, incluindo:
+A documentação complementar do projeto encontra-se na diretoria `docs`:
 
-- Descrição do problema e dos objetivos;
-- Requisitos funcionais e não funcionais;
-- Identificação e descrição das entidades;
-- Entradas e saídas do sistema;
-- Casos de utilização;
-- Descrição das classes;
-- Estrutura e funcionamento da base de dados;
-- Testes e respetivos resultados;
-- Descrição dos diagramas do projeto.
+- [Descrição do problema e dos objetivos](docs/01_Descricao_Problema.md);
+- [Requisitos funcionais e não funcionais](docs/02_Requisitos.md);
+- [Entidades e modelo de dados](docs/03_Entidades.md);
+- [Entradas e saídas do sistema](docs/04_Entradas_Saidas.md);
+- [Casos de utilização](docs/05_Casos_Uso.md);
+- [Classes](docs/06_Classes.md);
+- [Base de dados](docs/07_Base_Dados.md);
+- [Testes e resultados](docs/08_Testes.md);
+- [Processo de desenvolvimento](docs/09_Processo_Desenvolvimento.md);
+- [Descrição dos diagramas](docs/diagrams/descricao_diagramas.md).
 
 ---
 
@@ -199,6 +201,8 @@ A documentação complementar do projeto encontra-se organizada na diretoria `do
 O ChemSafe é um projeto académico e uma ferramenta de apoio à consulta e organização de informação química. Não substitui a avaliação de risco, a consulta das FDS oficiais nem os procedimentos de segurança definidos para cada instalação.
 
 A existência de um registo de compatibilidade não garante, por si só, a segurança de qualquer condição de armazenamento. Do mesmo modo, a ausência de uma incompatibilidade registada não deve ser interpretada como confirmação de compatibilidade.
+
+A deteção automática de incompatibilidades entre produtos registados no mesmo local (alertas) está prevista, mas não está implementada nesta versão. As incompatibilidades documentadas podem ser consultadas por produto.
 
 A informação proveniente de fontes externas pode necessitar de validação adicional, nomeadamente quando a classificação depende da concentração, pureza, composição ou condições de utilização.
 
