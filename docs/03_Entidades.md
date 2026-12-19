@@ -1,4 +1,4 @@
-# 3. Entidades do Sistema
+# Entidades do Sistema
 
 ## 1. Introdução
 
